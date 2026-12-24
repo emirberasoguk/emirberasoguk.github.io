@@ -55,7 +55,7 @@ h1,h2{font-family:Shrikhand,serif;line-height:.98}b{font-weight:700}
 const $=i=>document.getElementById(i),azalt=matchMedia('(prefers-reduced-motion:reduce)').matches,{PI,cos,sin,hypot,min,max,abs,atan2,random}=Math;
 const LIM='#ffd02e',DOM='#f2401b',GOK='#5cc3e6',MUR='#12302f',LEY='#0c5a55',BF='"Barlow Semi Condensed"';
 // masada ne yaptığı
-const DAV={retroproc:'Üstteki dört şerit bir yazmacın bitleri. Top geçtikçe bit tersine döner, dördü birden 1 olunca ikramiye var.',willitboot:'Vurunca topun gideceği yolu önceden çizer. Yol deliğe iniyorsa kırmızı, kurtuluyorsa beyaz.',hotspotd:'Topu iter ve dalga yayar.',lwh:'Yol / işaretiyle kapalı. Yıldızın üstünden geçersen ikinci yıldız yanar ve kapı açılır.',picracker:'Her vuruş π’nin sıradaki basamağı kadar puan verir.',lidar:'Vurunca ışını döner ve masayı gerçekten tarar; değdiği yerler noktalanır.',omarchy:'Yedi hedef, yedi kurulum aşaması. Hepsi düşünce masaüstü hazır.',metor:'Üstünden her geçiş bir geri alma hakkı biriktirir. Top düşerse zaman geri sarılır.',garage:'Zırhlı kamyon garaja gidip geliyor. Üç vuruşta durur.',cryptfile:'Topu yutar, küçültüp şifreler, geri verir.'};
+const DAV={retroproc:'Üstteki dört şerit bir yazmacın bitleri. Top geçtikçe bit tersine döner, dördü birden 1 olunca ikramiye var.',willitboot:'Vurunca topun gideceği yolu önceden çizer. Yol deliğe iniyorsa kırmızı, kurtuluyorsa beyaz.',hotspotd:'Topu iter ve dalga yayar.',lwh:'Yol / işaretiyle kapalı; yıldız tek başına geçemez. Üstünden geçersen izinli yol açılır.',picracker:'Her vuruş π’nin sıradaki basamağı kadar puan verir.',lidar:'Vurunca ışını döner ve masayı gerçekten tarar; değdiği yerler noktalanır.',omarchy:'Yedi hedef, yedi kurulum aşaması. Hepsi düşünce masaüstü hazır.',metor:'Üstünden her geçiş bir geri alma hakkı biriktirir. Top düşerse zaman geri sarılır.',garage:'Zırhlı kamyon garaja gidip geliyor. Üç vuruşta durur.',cryptfile:'Topu yutar, küçültüp şifreler, geri verir.'};
 // ---------- yazılar ----------
 $('el').innerHTML=EBS.projeler.map(p=>`<li id="p-${p.id}"><div><h3>${p.ad}</h3><div class="bg"><a href="${p.url}">${p.id==='lwh'?'PR #532':'Kaynak kodu'}</a>${p.demo?`<a href="${p.demo}">Tarayıcıda dene</a>`:''}</div></div><div><b>${p.kisa}</b>${p.uzun} <span>(${p.dil.join(', ')})</span></div><p class="dav">${DAV[p.id]}</p></li>`).join('');
 const ay=s=>s.slice(0,4)*12+ +s.slice(5),bu=new Date(),by=bu.getFullYear()*12+bu.getMonth()+1,AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],tr=s=>AY[s.slice(5)-1]+' '+s.slice(0,4);
@@ -122,7 +122,7 @@ function vur(id,k){isik[id]=1;kart(id);lis[id].classList.add('y');clearTimeout(l
  if(id==='picracker'){k.p=1;const d=+piS[piI];piI=(piI+1)%piS.length;n=(d||1)*100;yaz(d,k.x+(random()-.5)*50,k.y-56);cal(392+d*40)}
  if(id==='lidar'){k.p=1;if(!tara)tara={a:atan2(TOP.y-k.y,TOP.x-k.x),k:0};cal(587)}
  if(id==='omarchy'){n=300;cal(300+k*50);if(dus.every(s=>!s.on)){n=7000;yaz('Masaüstü hazır',130,dus[3].b);setTimeout(()=>dus.forEach(s=>s.on=1),2500)}}
- if(id==='lwh'){if(k==='yildiz'){n=500;yaz('**',yild.x,yild.y-34)}else{n=kapiAc?5320:200;yaz('PR #532',484,380)}cal(880)}
+ if(id==='lwh'){if(k==='yildiz'){n=500;yaz('izinli',yild.x,yild.y-34)}else{n=kapiAc?5320:200;yaz('PR #532',484,380)}cal(880)}
  if(id==='metor'){n=200;cal(660)}
  if(id==='garage'){kam0.v*=-1;kam0.can--;n=400;cal(180);if(kam0.can<1){n=4000;yaz('Garaj kurtuldu',281,kam0.y-26);kam0.yok=7;kam0.can=3}}
  if(id==='cryptfile'){n=800;cal(220);cal(160,.25)}
@@ -186,7 +186,7 @@ function ciz(){const w=c.width,h=c.height;const hy=TOP?max(0,min(H-VH,TOP.y-VH*.
   if(b.id==='picracker')etik(x,'π',b.x,b.y+2,50,MUR,'Shrikhand, '+BF)}
  {const s='3,'+piS.slice(0,piI);etik(x,s.length>13?'…'+s.slice(-12):s,292,428,20,MUR,BF,500)}
  // hostapd kapısı
- {const b=yild;daire(x,b.x,b.y,b.r,yan('lwh','#fff',LIM),MUR,4);etik(x,kapiAc?'**':'*',b.x,b.y+10,42,DOM);if(kapiAc){x.globalAlpha=.3;x.setLineDash([3,14])}cizg(x,kapi,MUR,14);cizg(x,kapi,'#fff',7);x.setLineDash([]);x.globalAlpha=1;cizg(x,hedP,MUR,17);cizg(x,hedP,yan('lwh',LIM,'#fff'),9);if(!kapiAc){x.save();x.translate(494,346);x.rotate(-.742);x.restore()}etik(x,'#532',496,416,24,'#fff')}
+ {const b=yild;daire(x,b.x,b.y,b.r,yan('lwh','#fff',LIM),MUR,4);etik(x,'*',b.x,b.y+10,42,DOM);if(kapiAc){x.globalAlpha=.3;x.setLineDash([3,14])}cizg(x,kapi,MUR,14);cizg(x,kapi,'#fff',7);x.setLineDash([]);x.globalAlpha=1;cizg(x,hedP,MUR,17);cizg(x,hedP,yan('lwh',LIM,'#fff'),9);if(!kapiAc){x.save();x.translate(494,346);x.rotate(-.742);x.restore()}etik(x,'#532',496,416,24,'#fff')}
  // hedefler
  dus.forEach((s,i)=>{if(s.on){cizg(x,s,MUR,16);cizg(x,s,yan('omarchy','#fff',DOM),9)}else cizg(x,s,'#2b7f9c',4);daire(x,44,(s.b+s.d)/2,4.5,s.on?'#2b7f9c':'#fff')});
  cizg(x,hedW,MUR,18);cizg(x,hedW,yan('willitboot','#fff',DOM),10);x.save();x.translate(504,(hedW.b+hedW.d)/2);x.strokeStyle=ongoru?'#fff':MUR;x.lineWidth=6;x.beginPath();x.arc(0,0,17,-PI/2+.7,1.5*PI-.7);x.moveTo(0,-20);x.lineTo(0,-3);x.stroke();x.restore();
