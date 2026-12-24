@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emir Bera Soğuk Takvimi</title>
+<meta name="description" content="Emir Bera Soğuk'un portfolyosu, duvardaki koparmalı takvim olarak. Her yaprak gerçek bir tarih, arkasında o günün hikâyesi.">
+<link rel="stylesheet" href="ortak/fontlar.css">
+<style>
+:root{--duvar:#2f8f83;--duvar2:#277a70;--kirmizi:#c4161c;--murekkep:#17161a;--kagit:#fbfaf6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--murekkep);font:17px/1.5 'PT Serif',Georgia,serif;overflow:hidden;
+ background:linear-gradient(100deg,#fff2,#0000 40%,#0003),repeating-linear-gradient(90deg,var(--duvar) 0 34px,var(--duvar2) 34px 68px)}
+h1,h2,p,ul{margin:0;padding:0}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid #ffd84a;outline-offset:3px}
+.oda{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,56px);padding:0 clamp(16px,3vw,56px)}
+.sol{color:#fff;justify-self:end;max-width:330px}
+.sol h1{font:400 clamp(38px,4.4vw,66px)/.95 'Abril Fatface',serif}
+.sol p{margin-top:16px;font-size:18px}
+.sol nav{display:flex;flex-direction:column;align-items:start;margin-top:14px;font:700 19px 'PT Sans Narrow',sans-serif}
+.sol nav a{white-space:nowrap;padding:9px 0;text-underline-offset:4px}
+
+/* takvim */
+.takvim{position:relative;width:min(400px,calc(100vw - 40px),58svh);aspect-ratio:400/628;font-size:calc(min(400px,100vw - 40px,58svh)/25);perspective:1600px;filter:drop-shadow(0 1.2em .9em #0006)}
+.civi{position:absolute;left:50%;top:-1.5em;width:1.1em;height:1.1em;margin-left:-.55em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9a9a9a 45%,#4a4a4a);z-index:9}
+.karton{position:absolute;inset:-.5em -.9em auto;height:8.2em;background:var(--kirmizi);color:#fff;text-align:center;border-radius:.3em .3em 0 0;display:grid;align-content:center;gap:.1em}
+.karton b{font:400 2.05em/1 'Abril Fatface',serif}
+.karton span{font:700 1.05em 'PT Sans Narrow',sans-serif}
+.karton i{position:absolute;left:0;right:0;bottom:0;height:.7em;background:repeating-linear-gradient(90deg,#d8b24c 0 1.4em,#a8842d 1.4em 1.55em)}
+.arka{position:absolute;inset:7.4em -.9em -1em;background:#8d1015;border-radius:0 0 .3em .3em}
+.blok{position:absolute;inset:7.7em 0 0;transform-style:preserve-3d}
+.alt{position:absolute;inset:0;background:var(--kagit);box-shadow:0 .18em 0 #e2ded2,0 .2em 0 .04em #b9b4a5,0 .42em 0 #ece8dc,0 .46em 0 .04em #b9b4a5,0 .7em 0 #f3f0e6,0 .74em 0 .04em #b9b4a5}
+.yaprak{position:absolute;inset:0;background:var(--kagit);transform-origin:50% 0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.yaprak:active{cursor:grabbing}
+.yaprak::before{content:'';position:absolute;left:0;right:0;top:0;height:.55em;background:radial-gradient(circle at 50% 30%,#0004 .1em,#0000 .13em) 0 0/.62em .5em}
+.on{position:absolute;inset:0;padding:1.3em 1.2em .9em;display:grid;grid-template-rows:auto auto auto 1fr auto;text-align:center;color:var(--r)}
+.on .ust{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.14em solid;padding-bottom:.35em;font:700 1.35em/1.1 'PT Sans Narrow',sans-serif}
+.on .ust b{font:400 1.45em/1 'Abril Fatface',serif}
+.on .gun{font:400 14.2em/.86 'Abril Fatface',serif;letter-spacing:-.045em;margin:.05em 0 .02em}
+.on .hafta{font:400 2.25em/1 'Abril Fatface',serif}
+.on .olay{border-top:.14em solid;padding-top:.5em;color:var(--murekkep);text-align:center}
+.on .olay b{font:700 1.7em/1.1 'PT Sans Narrow',sans-serif;display:block}
+.on .olay span{font-size:1.06em;line-height:1.3;display:block;margin-top:.2em;text-wrap:balance}
+.on .ek{align-self:center;margin-top:.5em;justify-self:center;display:flex;align-items:center;gap:.7em;font:700 1.1em/1.2 'PT Sans Narrow',sans-serif;color:var(--murekkep);text-align:left}
+.on .ek svg{width:3.1em;height:3.1em}
+.on .gunler{display:grid;grid-template-columns:repeat(7,1.9em);gap:0;font:700 .92em/1.42 'PT Sans Narrow',sans-serif;color:var(--murekkep);text-align:center}
+.on .gunler i{font-style:normal}.on .gunler i.t{color:#c4161c}
+
+.arkasi{align-self:center;max-width:430px;background:var(--kagit);padding:26px 28px 24px;box-shadow:0 14px 26px #0004;position:relative;rotate:.7deg}
+.arkasi::before{content:'';position:absolute;left:50%;top:-13px;width:96px;height:26px;margin-left:-48px;background:#ffe98acc;rotate:-2deg}
+.arkasi h2{font:400 30px/1.05 'Abril Fatface',serif}
+.arkasi .et{font:700 17px 'PT Sans Narrow',sans-serif;color:var(--kirmizi);margin-bottom:4px}
+.arkasi p{margin-top:10px}
+.arkasi dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 0;padding-top:12px;border-top:2px solid;font-size:16px}
+.arkasi dt{font:700 17px/1.45 'PT Sans Narrow',sans-serif}.arkasi dd{margin:0}
+.arkasi .bag{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px;font:700 18px 'PT Sans Narrow',sans-serif}
+.arkasi .bag a{padding:9px 0;text-underline-offset:4px}
+.kumanda{position:absolute;left:0;right:0;bottom:-5.2em;display:flex;justify-content:center;gap:10px;font:700 18px 'PT Sans Narrow',sans-serif}
+.kumanda button{background:#fff;padding:0 18px;height:46px}.kumanda button:hover{background:#ffd84a}
+.kumanda button:disabled{opacity:.45;cursor:default;background:#fff}
+.yer{position:fixed;inset:0;pointer-events:none;z-index:20}
+.dusen{position:fixed;z-index:15;pointer-events:none}
+
+/* aylar şeridi */
+.yil{position:fixed;left:0;right:0;bottom:0;height:0}
+@media(max-width:1020px){
+ body{overflow:auto}html,body{height:auto}
+ .oda{height:auto;grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;padding:26px 16px 40px}
+ .sol{justify-self:center;text-align:center;max-width:480px}.sol p{font-size:17px;margin-top:8px}
+ .sol nav{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:0 22px;margin-top:4px}
+ .takvim{margin:52px 0 118px;width:min(360px,calc(100vw - 60px));font-size:calc(min(360px,100vw - 60px)/25)}
+}
+@media(prefers-reduced-motion:reduce){.dusen{display:none}}
+</style>
+</head>
+<body>
+<main class="oda">
+  <div class="sol">
+    <h1>Emir Bera Soğuk</h1>
+    <p>Bilgisayar mühendisliği öğrencisi. Linux, sistem programlama ve siber güvenlikle geçen günlerin takvimi: yaprağı tut, çek, kopar.</p>
+    <nav aria-label="Bağlantılar"><a href="../Emir_Bera_Soguk_CV.pdf">Özgeçmiş</a><a href="https://github.com/emirberasoguk">GitHub</a><a href="mailto:emirberasoguk@proton.me">Mektup yaz</a><a href="index.html">Diğer tasarımlar</a></nav>
+  </div>
+  <div class="takvim" id="takvim">
+    <i class="civi"></i>
+    <div class="arka"></div>
+    <div class="karton"><b id="yilad">2026</b><span>Kod ve Kütüphane Takvimi</span><i></i></div>
+    <div class="blok" id="blok"><div class="alt"></div></div>
+    <div class="kumanda"><button type="button" id="geri">Geri yapıştır</button><button type="button" id="kopar">Yaprağı kopar</button></div>
+  </div>
+  <article class="arkasi" id="arkasi" aria-live="polite"></article>
+</main>
+<script src="ortak/veri.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),P=EBS.p,Y=Object.fromEntries(EBS.yol.map(r=>[r.id,r]));
+// Yapraklar en yeniden eskiye. Proje günleri git geçmişindeki ilk kayıt; işlerin yalnız ayı biliniyor, o yapraklarda gün yazmaz.
+const proje=(id,olay)=>({t:P[id].ilk,p:P[id],olay});
+const L=[
+ {t:'2026-12-22',p:P.willitboot,olay:'Açılmayan bilgisayara önceden bakan araç, aynı gün ilk sürümünü aldı.'},
+ proje('retroproc','1978 doğumlu işlemci, Rust ile yeniden çalıştı.'),
+ proje('omarchy','Pazar günü masaüstü kuruldu, yanına 19 betik yazıldı.'),
+ proje('hotspotd','Kablosuz ağ neden kurulmuyor? Artık söyleyen biri var.'),
+ {ay:'2026-07',r:[Y.nesil,Y.sibertim],ad:'İki staj birden',olay:'Ankara’da sızma testi yazı: Nesil Teknoloji ve SiberTim.'},
+ proje('metor','İki kişi, bir terminal, bir metin düzenleyici.'),
+ {t:'2025-12-11',p:P.picracker,p2:P.lidar,ad:'Aynı güne iki proje',olay:'Pi-Cracker parolaları, LidarRansac-C duvarları aramaya başladı.'},
+ proje('garage','Garaj kuşatıldı, savunma yazılmaya başladı.'),
+ {ay:'2025-07',r:[Y.koubk,Y.aparial],ad:'Kulüp ve ilk staj',olay:'Bilgisayar Kulübü’nde yönetim, Aparial’da web.'},
+ {ay:'2024-12',r:[Y.outlier],ad:'Modellere öğretmenlik',olay:'Yapay zekânın yazdığı kodu okuyup not verme işi.'},
+ {ay:'2024-08',r:[Y.kou],ad:'Her şeyin başı',olay:'Kocaeli Üniversitesi, Bilgisayar Mühendisliği.'},
+ {son:true}
+];
+const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const gunNo=(y,m,d)=>Math.round((Date.UTC(y,m,d)-Date.UTC(y,0,1))/864e5)+1;
+let no=0;
+// ay evresi: 6 Ocak 2000 yeniayından bu yana geçen süre
+function ay(d){const f=(((d-Date.UTC(2000,0,6,18,14))/864e5/29.530588853)%1+1)%1,q=Math.cos(2*Math.PI*f)*20,buyuyor=f<.5;
+ const ad=f<.03||f>.97?'Yeniay':f<.22?'Hilal':f<.28?'İlk dördün':f<.47?'Şişkin ay':f<.53?'Dolunay':f<.72?'Şişkin ay':f<.78?'Son dördün':'Hilal';
+ const e=el('div','ek');e.innerHTML=`<svg viewBox="-22 -22 44 44" aria-hidden="true"><circle r="20" fill="#17161a"/><path fill="#f0c93f" d="M0-20A20 20 0 0 ${buyuyor?1:0} 0 20A${Math.abs(q).toFixed(1)} 20 0 0 ${(buyuyor?q>0:q<0)?0:1} 0-20z"/></svg><span>O gece<br>${ad}</span>`;return e}
+function gunler(a,b){const g=el('div','gunler'),k=(new Date(Date.UTC(a,b-1,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(a,b,0)).getUTCDate();for(let i=0;i<k;i++)g.append(el('i'));for(let i=1;i<=n;i++)g.append(el('i',(k+i-1)%7>4?'t':'',i));return g}
+function yaprak(l){
+ const y=el('div','yaprak'),o=el('div','on'),u=el('div','ust');
+ if(l.son){o.style.setProperty('--r','#c4161c');u.append(el('span','','Boş yaprak'),el('b','','2027'),el('span','','Sıradaki'));o.append(u,el('div','gun','?'),el('div','hafta','Henüz yazılmadı'),el('div','ek'));const k=el('div','olay');k.append(el('b','','Bu günü birlikte dolduralım'),el('span','',EBS.posta));o.append(k)}
+ else{const[a,b,c]=(l.t||l.ay).split('-').map(Number),d=c&&new Date(Date.UTC(a,b-1,c)),h=d&&d.getUTCDay(),taz=c?(h===0||h===6):false;
+  o.style.setProperty('--r',taz||!c?'#c4161c':'#17161a');
+  u.append(el('span','',c?gunNo(a,b-1,c)+'. gün':b+'. ay'),el('b','',AY[b-1]),el('span','',a));
+  const g=el('div','gun',c||b);if(!c)g.style.opacity=1;
+  const k=el('div','olay');k.append(el('b','',l.ad||l.p.ad),el('span','',l.olay));
+  const x=el('div','ek');if(!c)x.append(gunler(a,b));o.append(u,g,el('div','hafta',c?GUN[h]:'Bütün ay'),c?ay(Date.UTC(a,b-1,c,18)):x,k)}
+ y.append(o);return y}
+function arkasi(l){
+ const a=$('#arkasi');a.replaceChildren();
+ const bag=(...x)=>{const d=el('div','bag');x.forEach(([h,t])=>{if(!h)return;const k=el('a','',t);k.href=h;d.append(k)});return d};
+ const pj=p=>{a.append(el('h2','',p.ad),el('p','',p.kisa+' '+p.uzun));const dl=el('dl');dl.append(el('dt','','Yazıldığı dil'),el('dd','',p.dil.join(', ')));a.append(dl,bag([p.url,'Kaynak kodu'],[p.demo,'Tarayıcıda dene']))};
+ if(l.son){a.append(el('p','et','Takvimin arkası'),el('h2','','İletişim ve malzeme listesi'));const dl=el('dl');Object.entries(EBS.yetenek).forEach(([k,v])=>dl.append(el('dt','',k),el('dd','',v.join(', '))));a.append(dl,bag(['mailto:'+EBS.posta,EBS.posta],[EBS.linkedin,'LinkedIn'],[EBS.github,'GitHub']));return}
+ a.append(el('p','et',l.t?'Yaprağın arkası':'Yaprağın arkası, o ayın işi'));
+ if(l.p){pj(l.p);if(l.p2){const s=el('div');s.style.cssText='height:14px';a.append(s);pj(l.p2)}
+  if(l.p.id==='hotspotd'){const s=el('div');s.style.height='14px';a.append(s,el('h2','','Günün sözü'));a.append(el('p','','“Tek bir * işareti / karakterini geçmez.” Bunu 4 binden fazla yıldızlı linux-wifi-hotspot projesinde öğrendim; düzeltmem PR #532 ile kabul edildi.'),bag([P.lwh.url,'PR #532']))}}
+ else l.r.forEach((r,i)=>{const h=el('h2','',r.yer);if(i)h.style.marginTop='18px';const son=r.bit?(+r.bit.slice(5))+'/'+r.bit.slice(0,4):'sürüyor',bas=(+r.bas.slice(5))+'/'+r.bas.slice(0,4);a.append(h,el('p','',r.is+(r.beklenen?'. ':`, ${bas} – ${son}. `)+r.not))})
+}
+const blok=$('#blok'),az=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function yerles(){blok.querySelectorAll('.yaprak').forEach(e=>e.remove());
+ if(no+1<L.length){const alt=yaprak(L[no+1]);alt.setAttribute('aria-hidden','true');blok.append(alt)}
+ const y=yaprak(L[no]);blok.append(y);if(no<L.length-1)tut(y);else y.style.cursor='default';
+ arkasi(L[no]);$('#yilad').textContent=L[no].son?'2027':(L[no].t||L[no].ay).slice(0,4);$('#geri').disabled=!no;$('#kopar').disabled=no===L.length-1}
+function dus(y,vx,vy,aci){ // kopan yaprak savrularak düşer
+ const r=y.getBoundingClientRect(),d=el('div','dusen');const k=y.cloneNode(true);d.append(k);
+ d.style.cssText=`left:${r.left}px;top:${r.top}px;width:${blok.offsetWidth}px;height:${blok.offsetHeight}px;font-size:${getComputedStyle($('#takvim')).fontSize}`;k.style.transform='none';k.style.clipPath='polygon('+Array.from({length:26},(_,i)=>`${i*4}% ${Math.random()*1.6}%`).join(',')+',100% 100%,0 100%)';
+ document.body.append(d);let x=0,Y=0,t=0,a=aci;const w=(Math.random()-.5)*3;
+ const adim=()=>{t+=1/60;vy+=.55;vy*=.985;vx+=Math.sin(t*5)*.7;vx*=.97;x+=vx;Y+=vy;a+=w*.4+vx*.12;d.style.transform=`translate(${x}px,${Y}px) rotate(${a}deg) rotateX(${Math.sin(t*4)*38}deg) rotateY(${Math.cos(t*3)*30-30*Math.max(0,1-t*3)}deg)`;Y<innerHeight*1.3?requestAnimationFrame(adim):d.remove()};
+ if(az)d.remove();else adim()}
+function kopar(y,vx=(Math.random()-.5)*8,vy=-3,a=0){if(no>=L.length-1)return;dus(y,vx,vy,a);no++;yerles()}
+function tut(y){let bx,by,sx=0,sy=0,son=[];
+ y.onpointerdown=e=>{bx=e.clientX;by=e.clientY;son=[];y.setPointerCapture(e.pointerId)};
+ y.onpointermove=e=>{if(bx==null)return;sx=e.clientX-bx;sy=e.clientY-by;son.push([sx,sy]);if(son.length>5)son.shift();
+  // yaprak üstten tutulu: önce kıvrılıp döner, sonra direnci kırılır
+  const g=Math.hypot(sx,sy);y.style.transform=`rotate(${-sx*.035}deg) rotateX(${Math.max(-8,Math.min(46,-sy*.16+Math.abs(sx)*.03))}deg) translateY(${Math.max(0,sy)*.06}px) skewX(${sx*.018}deg)`;
+  if(g>blok.offsetHeight*.36){const[a]=son;bx=null;kopar(y,(sx-a[0])*.5,(sy-a[1])*.5,-sx*.035)}};
+ y.onpointerup=y.onpointercancel=()=>{if(bx==null)return;bx=null;y.style.transition='transform .45s cubic-bezier(.3,1.8,.5,1)';y.style.transform='';setTimeout(()=>y.style.transition='',460)}}
+$('#kopar').onclick=()=>kopar(blok.lastElementChild);
+$('#geri').onclick=()=>{if(no){no--;yerles()}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'&&innerWidth>1020)kopar(blok.lastElementChild);if(e.key==='ArrowLeft'&&no){no--;yerles()}});
+yerles();
+}
+</script>
+</body>
+</html>

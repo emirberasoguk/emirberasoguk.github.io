@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emir Bera Soğuk, tek cümle</title>
+<meta name="description" content="Emir Bera Soğuk'un portfolyosu tek bir cümle. Boyalı kelimeye dokundukça cümle uzar, vaktin kadar okursun.">
+<link rel="stylesheet" href="ortak/fontlar.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#0d0d12;font-family:Piazzolla,Georgia,serif;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1;padding:clamp(18px,3.2vw,48px) clamp(18px,3.6vw,60px) 0}
+#c{margin:0;font-size:120px;font-weight:560;line-height:1.22;letter-spacing:-.018em;transition:font-size .55s cubic-bezier(.3,.9,.3,1);hanging-punctuation:first;overflow-wrap:break-word}
+#c.uzun{letter-spacing:-.005em;line-height:1.34;font-weight:480}
+#c [role=button]{font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;display:inline;border:0;margin:0;padding:.02em .1em .04em;border-radius:.12em;background:linear-gradient(#0000 7%,var(--b) 7% 88%,#0000 88%);cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#c [role=button]:hover{background:#0d0d12;color:#fff}
+#c a{color:inherit;text-decoration-thickness:.07em;text-underline-offset:.12em}
+#c a:hover{background:#0d0d12;color:#fff}
+:focus-visible{outline:3px solid #0d0d12;outline-offset:2px}
+.yeni{animation:gir .7s both}
+@keyframes gir{from{opacity:0;background:var(--b)}40%{opacity:1;background:var(--b)}to{background:#0000}}
+.d0{--b:#ffe34d}.d1{--b:#ffb1cf}.d2{--b:#9be3ff}.d3{--b:#b7f29b}.d4{--b:#ffc78a}
+footer{position:sticky;bottom:0;background:#fff;padding:14px clamp(18px,3.6vw,60px) 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 40px;align-items:center;font:500 17px/1.4 Piazzolla,serif}
+footer .sure{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;gap:16px;align-items:center}
+output{font-weight:700;min-width:8.2em;display:inline-block}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:3px;background:linear-gradient(90deg,#ffe34d,#ffb1cf 30%,#9be3ff 60%,#b7f29b 85%)}
+input[type=range]::-moz-range-track{height:16px;border-radius:3px;background:linear-gradient(90deg,#ffe34d,#ffb1cf 30%,#9be3ff 60%,#b7f29b 85%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:36px;margin-top:-10px;background:#0d0d12;border-radius:3px}
+input[type=range]::-moz-range-thumb{width:14px;height:36px;background:#0d0d12;border:0;border-radius:3px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}footer nav a{color:inherit;padding:10px 0;text-underline-offset:4px}
+@media(max-width:860px){footer{grid-template-columns:minmax(0,1fr);font-size:16px;padding-bottom:10px}footer .sure{grid-template-columns:minmax(0,1fr) auto;gap:0 14px}footer .sure label{grid-column:1}output{text-align:right;min-width:0}input[type=range]{grid-column:1/-1}footer nav{gap:18px}}
+@media(prefers-reduced-motion:reduce){#c{transition:none}.yeni{animation:none}}
+</style>
+</head>
+<body>
+<main><p id="c"></p></main>
+<footer>
+  <div class="sure"><label for="s">Ne kadar vaktin var?</label><input id="s" type="range" min="0" value="0"><output id="o" for="s"></output></div>
+  <nav aria-label="Bağlantılar"><a href="../Emir_Bera_Soguk_CV.pdf">Özgeçmiş</a><a href="mailto:emirberasoguk@proton.me">Yaz</a><a href="index.html">Diğer tasarımlar</a></nav>
+</footer>
+<script src="ortak/veri.js"></script>
+<script>
+{
+// [anahtar|görünen] tıklanınca G[anahtar] ile yer değiştirir; {id|yazı} proje bağlantısıdır.
+const BAS='Ben [ad|Emir]; [bozuk|bozulan şeylerin] [neden|nedenini] ararım.[son| ]';
+const G={
+ ad:'Emir Bera Soğuk, [koc|Kocaeli’de] bilgisayar mühendisliği okuyorum',
+ bozuk:'açılmayan [pc|bilgisayarların], çekmeyen [ag|kablosuz ağların], unutulmuş [cpu|işlemcilerin][nice| ve daha nice şeyin]',
+ neden:'önce [kod|koduna], sonra [kayit|kaydına], gerekirse [paket|ağdaki paketine] bakıp nedenini',
+ koc:'Kocaeli Üniversitesi’nde, 2024’ten beri, bir yandan [kulup|Bilgisayar Kulübü’nde] başkan yardımcılığı yaparak',
+ pc:'bilgisayarların ({willitboot|willitboot}, güncellemeden sonra makine açılacak mı, [wib|kurmadan önce] söylüyor)',
+ ag:'kablosuz ağların ({hotspotd|hotspotd} [hot|nedenini yazıyor]; aynı dertle [lwh|büyük bir projedeki] hatayı da bulup düzelttim)',
+ cpu:'1978’den kalma işlemcilerin ({retroproc|RetroProc}, 8086 programlarını [ret|bugünkü bilgisayarda] çalıştırıyor)',
+ nice:', gürültüde kaybolan [lid|duvarların], tahmin edilebilir [pic|parolaların], openSUSE’de eksik kalan [oma|masaüstünün], fazla yer kaplayan [cry|dosyaların] ve [ders|ders projesi diye başlayıp büyüyen işlerin]',
+ kod:'C, Python, Java, C#, Bash ya da SQL koduna ([oku|başkasının kodunu okumak] bir ara işimdi)',
+ kayit:'openSUSE, Debian ya da Fedora’daki kaydına',
+ paket:'[staj|staj yaptığım yerlerde] öğrendiğim gibi Nmap, Burp Suite ve WPScan’le ağdaki paketine',
+ kulup:'teknoloji zirvesi, yazılım atölyeleri ve sponsorluk görüşmeleriyle uğraşan Bilgisayar Kulübü’nde',
+ wib:'hiçbir şeyi değiştirmeden, root istemeden, openSUSE Tumbleweed’de ve Arch’ta, kurmadan önce',
+ hot:'ağ kartına, ülkenin kanal kurallarına ve AppArmor’a bakıp engeli ve çözümünü yazıyor',
+ lwh:'4 binden fazla yıldızlı {lwh|linux-wifi-hotspot} projesinde, AppArmor’ın tek bir yıldız işaretinden doğan',
+ ret:'Linux, Windows ve macOS’ta, resmî 84 örneğin 83’ünü derleyerek; Rust ile ve yapay zekâ araçlarıyla yazdım, <a href="'+EBS.p.retroproc.demo+'">tarayıcıda da</a>',
+ lid:'duvarların ({lidar|LidarRansac-C}, RANSAC’ın C ile sıfırdan yazılmış hâli)',
+ pic:'parolaların ({picracker|Pi-Cracker}, yetkili WPA/WPA2 testlerinde Türkçe parola alışkanlıklarını deniyor)',
+ oma:'masaüstünün ({omarchy|omarchy-suse}, Hyprland kurulumu ve 19 yardımcı betik)',
+ cry:'dosyaların ({cryptfile|C-ryptFile}, Huffman ağacıyla hem sıkıştırıyor hem şifreliyor)',
+ ders:'ders projesi diye başlayıp büyüyen işlerin (terminalde çalışan metin düzenleyici {metor|Me-Tor}, kule savunma oyunu {garage|The Last Garage})',
+ oku:'Outlier ve DataForce’ta bir yıl boyunca dil modellerinin yazdığı Python, C ve C++ kodunu puanlamak',
+ staj:'2026 yazında Nesil Teknoloji ve SiberTim’deki [sizma|sızma testi stajlarımda]',
+ sizma:'sızma testi stajlarımda, bulguları elle doğrulayıp yanlış pozitifleri ayıklarken, IDOR ve yetki yükseltme denerken',
+ son:' Senin de [teklif|bozulan bir şeyin] varsa [yaz|yaz].',
+ teklif:'bozulan bir şeyin, bir staj ya da iş teklifin, birlikte yapılacak bir projen',
+ yaz:'<a href="mailto:'+EBS.posta+'">'+EBS.posta+'</a> adresine yaz ya da <a href="'+EBS.linkedin+'">LinkedIn’den</a>, <a href="'+EBS.github+'">GitHub’dan</a> bul'
+};
+const RX=/\[(\w+)\|([^\]]+)\]/g, sira=[];
+{let k=[BAS];while(k.length){const y=[];for(const s of k)for(const m of s.matchAll(RX)){sira.push(m[1]);y.push(G[m[1]])}k=y}}
+sira.splice(sira.indexOf('son'),1);
+const acik=new Set(['son']),c=document.getElementById('c'),s=document.getElementById('s'),o=document.getElementById('o');let yeni=new Set;
+const kur=(m,d)=>m.replace(RX,(_,k,g)=>acik.has(k)?`<span class="d${Math.min(d,4)}${yeni.has(k)?' yeni':''}" data-a="${k}">${kur(G[k],d+(k==='son'?0:1))}</span>`:`${g[0]===' '?' ':''}<span role="button" tabindex="0" class="d${Math.min(d,4)}" data-k="${k}">${g.trim()}</span>`).replace(/\{(\w+)\|([^}]+)\}/g,(_,i,g)=>`<a href="${EBS.p[i].url}">${g}</a>`);
+function sig(){ // bütün cümle ekrana sığacak en büyük punto
+ const h=innerHeight-document.querySelector('footer').offsetHeight-parseFloat(getComputedStyle(c.parentElement).paddingTop)-14,su=c.style.fontSize;
+ c.style.transition='none';let a=innerWidth<700?18:20,b=Math.min(innerWidth*.2,h*.4);const dene=f=>{c.classList.toggle('uzun',f<44);c.style.fontSize=f+'px';return c.offsetHeight<=h&&c.scrollWidth<=c.clientWidth+1};
+ for(let i=0;i<11;i++){const m=(a+b)/2;dene(m)?a=m:b=m}
+ c.classList.toggle('uzun',a<44);c.style.fontSize=su;void c.offsetWidth;c.style.transition='';c.style.fontSize=a+'px'}
+function ciz(){c.innerHTML=kur(BAS,0);const n=c.textContent.trim().split(/\s+/).length,sn=Math.max(3,Math.round(n/200*60));
+ s.max=sira.length;s.value=acik.size-1;const y=sn<60?sn+' saniye':(sn/60).toFixed(1).replace('.',',')+' dakika';o.textContent=y+', '+n+' kelime';s.setAttribute('aria-valuetext',y);sig()}
+const ac=(e,b)=>{if(!b)return;const k=b.dataset.k;acik.add(k);yeni=new Set([k]);ciz();const a=c.querySelector(`[data-a="${k}"]`),h=a.querySelector('[role=button],a')||c.querySelector('[role=button]')||s;if(e.type==='keydown')h.focus()};
+const hed=e=>e.target.closest('[role=button]');c.addEventListener('click',e=>ac(e,hed(e)));c.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&hed(e)){e.preventDefault();ac(e,hed(e))}});
+s.addEventListener('input',()=>{const n=+s.value,es=new Set(acik);acik.clear();acik.add('son');sira.slice(0,n).forEach(k=>acik.add(k));yeni=new Set([...acik].filter(k=>!es.has(k)));ciz()});
+addEventListener('resize',sig);ciz();document.fonts.ready.then(sig);
+}
+</script>
+</body>
+</html>

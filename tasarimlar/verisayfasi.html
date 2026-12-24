@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EBS-2028 veri sayfası</title>
+<meta name="description" content="Emir Bera Soğuk'un portfolyosu, 40 bacaklı bir çipin veri sayfası olarak: bacak bağlantıları, zamanlama diyagramı, ölçülmüş değerler, bilinen kusurlar.">
+<link rel="stylesheet" href="ortak/fontlar.css">
+<style>
+:root{--sari:#ffcb05;--k:#111;--kirmizi:#d4001a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#fff}
+body{margin:0;color:var(--k);font:400 16px/1.5 'Libre Franklin',Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--kirmizi);outline-offset:2px}
+.ic{max-width:1320px;margin:auto;padding-inline:clamp(16px,3.4vw,48px)}
+.kapak{background:var(--sari)}
+.kapak .ic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);min-height:100svh;align-items:center;padding-block:28px}
+.kapak h1{font-weight:900;font-size:clamp(56px,8.2vw,124px);line-height:.86;letter-spacing:-.05em;margin-left:-.05em}
+.kapak h1+p{font-weight:800;font-size:clamp(19px,1.9vw,27px);line-height:1.15;margin-top:18px;max-width:18em}
+.ozel{list-style:none;margin-top:22px;border-top:3px solid}
+.ozel li{padding:8px 0;border-bottom:1px solid}
+.dug{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dug a{background:var(--k);color:#fff;font-weight:700;padding:12px 18px;text-decoration:none}.dug a:hover{background:var(--kirmizi)}
+
+/* çip */
+.cip{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,15vw,214px) minmax(0,1fr);--s:clamp(24px,3.75svh,32px)}
+.govde{grid-row:1/21;grid-column:2;background:linear-gradient(90deg,#000 0,#2b2b2d 5%,#1b1b1d 12% 88%,#2b2b2d 95%,#000);position:relative;color:#d9d9d6;box-shadow:0 16px 28px #6b550066;border-radius:3px}
+.govde::before{content:'';position:absolute;left:50%;top:0;width:44px;height:22px;margin-left:-22px;border-radius:0 0 22px 22px;background:#000;box-shadow:inset 0 -2px 0 #444}
+.govde::after{content:'';position:absolute;left:14px;top:14px;width:13px;height:13px;border-radius:50%;background:#000;box-shadow:inset 0 2px 2px #000,0 1px 0 #555}
+.govde div{position:absolute;inset:0;display:grid;place-content:center;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:600;line-height:1.15}
+.govde b{font-size:clamp(34px,4.6vw,64px);font-weight:800;letter-spacing:-.01em;line-height:1}
+.govde span{font-size:clamp(14px,1.35vw,19px)}
+.bacak{height:var(--s);display:flex;align-items:center;gap:8px;text-decoration:none;font-size:clamp(13px,1.02vw,15.5px);white-space:nowrap;background:none;border:0;padding:0;color:inherit;font-family:inherit;cursor:pointer;text-align:left}
+.bacak i{flex:none;width:clamp(18px,2.6vw,38px);height:11px;background:linear-gradient(#f4f4f4,#b5b5b8 45%,#77777b);position:relative}
+.bacak em{flex:none;font-style:normal;font-size:12.5px;width:1.5em;text-align:center}
+.bacak b{font-weight:800}
+.bacak span{overflow:hidden;text-overflow:ellipsis}
+.sl{grid-column:1;flex-direction:row-reverse}.sg{grid-column:3}
+.bacak:hover,.bacak.on{background:var(--k);color:#fff}.bacak:hover i,.bacak.on i{background:var(--kirmizi)}
+.cipalt{grid-column:1/-1;margin-top:14px;padding-top:10px;border-top:3px solid;min-height:5.6em;font-size:16px}
+.cipalt b{font-weight:800}
+
+section{padding-block:clamp(52px,7vw,104px);border-bottom:3px solid var(--k)}
+h2{font-weight:900;font-size:clamp(30px,3.8vw,54px);line-height:1;letter-spacing:-.035em;margin-bottom:14px}
+.gir{max-width:44em;margin-bottom:28px}
+.zam{position:relative;overflow-x:auto}.zam svg{display:block;width:100%;min-width:780px;touch-action:pan-x}
+.zam text{font:600 14px 'Libre Franklin',sans-serif;fill:var(--k)}
+.okuma{min-height:3.2em;margin-top:12px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid #111;vertical-align:top}th{font-weight:800;border-bottom-width:3px}
+td:nth-child(2){font-weight:800;font-size:20px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.akis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.akis>div{position:relative;border:3px solid;padding:16px 18px 18px;margin-right:44px;background:#fff}
+.akis>div:last-child{margin-right:0;background:var(--sari)}
+.akis>div:not(:last-child)::after{content:'';position:absolute;left:100%;top:50%;width:44px;height:16px;margin:-8px 0 0 3px;background:var(--k);clip-path:polygon(0 40%,62% 40%,62% 0,100% 50%,62% 100%,62% 60%,0 60%)}
+.akis h3{font-size:19px;font-weight:800;margin-bottom:4px}
+.isler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.isler article{padding:18px 0;border-top:1px solid;scroll-margin-top:20px;display:grid;grid-template-columns:3.2em minmax(0,1fr)}
+.isler article:target{background:var(--sari);box-shadow:0 0 0 12px var(--sari)}
+.isler h3{font-size:22px;font-weight:800;line-height:1.15}.isler .no{font-weight:800}
+.isler p{margin-top:4px}.isler .b{display:flex;flex-wrap:wrap;gap:0 20px;font-weight:700}.isler .b a{padding:9px 0}
+.kusur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.kusur div{border-top:3px solid var(--kirmizi);padding-top:12px}.kusur h3{font-weight:800;font-size:19px}
+.siparis{background:var(--k);color:#fff;border:0}
+.siparis h2{color:var(--sari)}
+.kod{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:900;font-size:clamp(34px,6.4vw,92px);letter-spacing:-.04em;line-height:1.1}
+.kod select{font:inherit;letter-spacing:inherit;color:var(--k);background:var(--sari);border:0;padding:0 .18em;max-width:100%;cursor:pointer}
+.siparis .dug a{background:var(--sari);color:var(--k);overflow-wrap:anywhere}.siparis .dug a:hover{background:#fff}
+@media(max-width:1000px){.kapak .ic{grid-template-columns:minmax(0,1fr);padding-block:32px}.akis{grid-template-columns:minmax(0,1fr)}.akis>div{margin:0 0 40px!important}.akis>div:not(:last-child)::after{left:50%;top:100%;transform:rotate(90deg);width:36px;margin:12px 0 0 -18px}.kusur,.isler{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.cip{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);--s:32px}.bacak span{display:none}.bacak{font-size:14px;gap:5px}.bacak.g span{display:inline}.bacak.g b{display:none}td:nth-child(3),th:nth-child(3){display:none}table{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="kapak" id="ust"><div class="ic">
+  <div>
+    <h1>EBS-2028</h1>
+    <p>Emir Bera Soğuk. Düşük seviyede çalışan, Linux uyumlu, genel amaçlı bir bilgisayar mühendisi adayı.</p>
+    <ul class="ozel">
+      <li>8 bitlik dil yolu: C, Python, Java, C#, Bash, SQL, HTML, CSS</li>
+      <li>Güvenlik birimi iki sızma testi stajında sınandı</li>
+      <li>openSUSE, Debian ve Fedora üzerinde kararlı</li>
+      <li>Seri üretim: Haziran 2028. Mühendislik örnekleri şimdiden alınabilir</li>
+    </ul>
+    <div class="dug"><a href="../Emir_Bera_Soguk_CV.pdf">Kısa sürüm (CV)</a><a href="#siparis">Sipariş</a></div>
+  </div>
+  <div class="cip" id="cip"><div class="govde" aria-hidden="true"><div><b>EBS 2028</b><span>KOCAELİ © 2026</span></div></div><p class="cipalt" id="cipalt" aria-live="polite">Bir bacağa dokun, ne işe yaradığını oku.</p></div>
+</div></header>
+<main>
+<section id="isler"><div class="ic"><h2>P portu: projeler</h2><p class="gir">On giriş çıkış bacağının her biri çalışan bir işe bağlı.</p><div class="isler" id="liste"></div></div></section>
+<section id="zaman"><div class="ic"><h2>Zamanlama diyagramı</h2><p class="gir">Yüksek seviye, o işte çalıştığım aylar. Kısa darbeler projelerin ilk commit tarihleri. Üzerinde gezinerek belirli bir ayı okuyabilirsin.</p><div class="zam"><svg id="zam" viewBox="0 0 1220 500" role="img" aria-label="Ağustos 2024’ten Aralık 2026’ya iş ve proje zaman çizelgesi"></svg></div><p class="okuma" id="okuma"></p></div></section>
+<section id="deger"><div class="ic"><h2>Ölçülmüş değerler</h2><p class="gir">Hepsi depoların kendi belgelerinden.</p><table><thead><tr><th>Büyüklük</th><th>Değer</th><th>Koşul</th></tr></thead><tbody id="tab"></tbody></table></div></section>
+<section id="akis"><div class="ic"><h2>İç yapı</h2><p class="gir">Bir hatayla karşılaştığında çipin izlediği yol. Örnek gerçek: linux-wifi-hotspot, PR #532.</p><div class="akis">
+  <div><h3>Belirti</h3><p>hostapd ayar dosyasını açamıyor. Dosya yerinde, sahibi root, izinler doğru.</p></div>
+  <div><h3>Kayıt</h3><p>Programın hatası yanıltıcı; gerçek neden yalnızca denetim kaydında: AppArmor reddetmiş.</p></div>
+  <div><h3>Kök neden</h3><p>Kuraldaki tek * işareti / karakterini geçmiyor. Alt klasördeki dosya izin dışında kalıyor.</p></div>
+  <div><h3>Çıkış</h3><p>Düzeltme 4 binden fazla yıldızlı projeye girdi. Aynı bilgi hotspotd’nin de temeli oldu. <a href="https://github.com/lakinduakash/linux-wifi-hotspot/pull/532">PR #532</a></p></div>
+</div></div></section>
+<section id="kusur"><div class="ic"><h2>Bilinen kusurlar</h2><p class="gir">İyi bir veri sayfası neyin çalışmadığını da yazar.</p><div class="kusur">
+  <div><h3>Pi-Cracker</h3><p>π’nin basamakları rastgele bir dizidir, gerçek parolaları kaba kuvvetten hızlı kırmaz. Merak için duruyor; işi yapan, hedefe özel adaylar.</p></div>
+  <div><h3>RetroProc</h3><p>84 örnekten biri derlenmiyor: fasm_compatibility.asm, FASM sözdizimi kullanıyor. Özgün emu8086 da derleyemiyor.</p></div>
+  <div><h3>willitboot</h3><p>EFI bölümündeki boş yer, root olmadan yalnızca tahmin edilebiliyor. Araç bilmediği şeye “sorun yok” demiyor, eksik olanı yazıyor.</p></div>
+</div></div></section>
+<section class="siparis" id="siparis"><div class="ic"><h2>Sipariş bilgisi</h2><p class="gir">Parça numarasının sonunu seç, konu satırı hazır bir e-posta açılsın.</p>
+  <div class="kod"><span>EBS</span><span>2028</span><label for="ek" style="position:absolute;clip-path:inset(50%)">Kullanım amacı</label><select id="ek"><option value="Staj">STAJ</option><option value="İş">İŞ</option><option value="Proje">PROJE</option><option value="Açık kaynak">AÇIK KAYNAK</option></select></div>
+  <div class="dug" style="margin-top:34px"><a id="posta" href="mailto:emirberasoguk@proton.me">emirberasoguk@proton.me</a><a href="https://www.linkedin.com/in/emir-bera-soguk/">LinkedIn</a><a href="https://github.com/emirberasoguk">GitHub</a><a href="index.html">Diğer tasarımlar</a></div>
+</div></section>
+</main>
+<script src="ortak/veri.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],tar=s=>AY[+s.slice(5,7)-1]+' '+s.slice(0,4);
+// ---------- bacaklar ----------
+const Y=EBS.yetenek,B=[];const nerede=d=>{const p=EBS.projeler.filter(p=>p.dil.includes(d)).map(p=>p.ad);return p.length?`Bu yolu kullananlar: ${p.join(', ')}.`:''};
+B.push(['GND','Kocaeli','Toprak hattı. Bütün sinyaller buraya göre ölçülür.']);
+Y['Programlama'].forEach((d,i)=>B.push(['D'+i,d,`Veri yolu, bit ${i}. ${nerede(d)}`]));
+Y['Güvenlik'].forEach((d,i)=>B.push(['G'+i,d,`Güvenlik yolu, bit ${i}. Sızma testi stajlarında ve kendi araçlarımda kullandım.`]));
+B.push(['L0','İngilizce','Dış hat, B1 düzeyi.'],['L1','Almanca','Dış hat, temel düzey.'],['GND','Linux','İkinci toprak: openSUSE, Debian, Fedora.']);
+const S=[['VCC','Merak','Besleme. Kesilirse çip durur.']];
+EBS.projeler.forEach((p,i)=>S.push(['P'+i,p.ad,p.kisa,'#p'+i]));
+EBS.yol.forEach((r,i)=>S.push(['S'+i,r.yer,`${r.is}, ${tar(r.bas)} – ${r.bit?tar(r.bit):'sürüyor'}. ${r.not}`]));
+S.push(['TX','E-posta',EBS.posta,'mailto:'+EBS.posta],['RX','LinkedIn','Gelen hat.',EBS.linkedin],['IO','GitHub','Bütün kaynak kodu burada.',EBS.github]);
+const cip=$('cip'),alt=$('cipalt');
+const bacak=([k,a,n,u],no,y,sat)=>{const b=el(u?'a':'button','bacak '+y+(k[0]==='D'||k[0]==='G'||k[0]==='P'||k==='TX'||k==='RX'||k==='IO'?' g':''));if(u)b.href=u;else b.type='button';b.style.gridRow=sat;b.append(el('i'),el('em','',no),el('b','',k),el('span','',a));
+ const oku=()=>{cip.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');alt.replaceChildren(el('b','',`${no}. bacak, ${a}. `),n)};b.onmouseenter=b.onfocus=b.onclick=oku;cip.insertBefore(b,alt)};
+B.forEach((x,i)=>bacak(x,i+1,'sl',i+1));S.forEach((x,i)=>bacak(x,40-i,'sg',i+1));
+// ---------- projeler ----------
+EBS.projeler.forEach((p,i)=>{const a=el('article'),g=el('div'),b=el('div','b');a.id='p'+i;const l=el('a','',p.id==='lwh'?'PR #532':'Kaynak kodu');l.href=p.url;b.append(l);if(p.demo){const d=el('a','','Tarayıcıda dene');d.href=p.demo;b.append(d)}
+ g.append(el('h3','',p.ad),el('p','',p.kisa+' '+p.uzun),el('p','',p.dil.join(', ')+(p.ekip?', ekip projesi':'')),b);a.append(el('div','no','P'+i),g);$('liste').append(a)});
+// ---------- değerler ----------
+[['Derlenen resmî örnek program','83 / 84','RetroProc, emu8086 v4.08 örnekleri'],['Aslıyla bayt bayt aynı çıktı','11 dosya','RetroProc, emu8086.exe ile karşılaştırma'],['Geçen otomatik test','287','RetroProc; Linux, Windows ve macOS’ta'],['Denetim süresi','yaklaşık 0,5 sn','willitboot, 150 paketlik güncelleme'],['Sisteme yazılan veri','0 bayt','willitboot, her koşulda'],['Dış bağımlılık','0 paket','hotspotd'],['LIDAR ölçümü','354 nokta','LidarRansac-C, örnek tarama'],['RANSAC denemesi','500 / doğru','LidarRansac-C, en az 8 destekçi nokta'],['Yardımcı betik','19','omarchy-suse, 7 aşamalı kurulum'],['Katkı verilen projenin yıldızı','4000+','linux-wifi-hotspot, PR #532']].forEach(r=>{const t=el('tr');r.forEach(x=>t.append(el('td','',x)));$('tab').append(t)});
+// ---------- zamanlama ----------
+{const ay=s=>{const[y,m,d]=s.split('-').map(Number);return y*12+m-1+(d?(d-1)/30.5:0)},A=ay('2024-08'),Z=ay('2027-01'),X0=190,X1=1200,x=a=>X0+(a-A)/(Z-A)*(X1-X0),R=52,H=26;
+ const sg=[['CLK'],...EBS.yol.map(r=>[({kou:'Üniversite',outlier:'Outlier',aparial:'Aparial',koubk:'KOUBK',nesil:'Nesil Tek.',sibertim:'SiberTim'})[r.id],r]),['Projeler']];let s='';
+ for(let a=A;a<=Z;a++){const o=a%12===0;s+=`<path d="M${x(a)} 26V${26+R*sg.length+4}" stroke="${o?'#111':'#d8d8d8'}" stroke-width="${o?1.5:1}" ${o?'stroke-dasharray="5 4"':''}/>`;if(a%3===0&&a<Z)s+=`<text x="${x(a)+3}" y="18">${AY[a%12]}${o?' '+(a/12):''}</text>`}
+ sg.forEach(([ad,r],i)=>{const y=26+R*i+R-8,u=y-H;let d;s+=`<text x="0" y="${y-6}" style="font-size:17px;font-weight:800">${ad}</text>`;
+  if(i===0){d=`M${X0} ${y}`;for(let a=A;a<Z;a++)d+=`H${x(a)}L${x(a)+4} ${u}H${x(a+.5)}L${x(a+.5)+4} ${y}`;d+=`H${X1}`}
+  else if(r){const b=x(ay(r.bas)),e=r.bit?Math.min(x(ay(r.bit)+1),X1):X1,ac=!r.bit||ay(r.bit)>=Z;d=`M${X0} ${b>X0?y:u}`+(b>X0?`H${b}L${b+7} ${u}`:'')+`H${ac?X1:e}`+(ac?'':`L${e+7} ${y}H${X1}`);s+=`<path d="M${b+(b>X0?7:0)} ${u}H${ac?X1:e}L${ac?X1:e+7} ${y}H${b}z" fill="#ffcb05"/>`}
+  else{d=`M${X0} ${y}`;const P=[...new Set(EBS.projeler.filter(p=>p.ilk).map(p=>p.ilk))].sort();P.forEach(t=>{const b=x(ay(t));d+=`H${b}L${b+2} ${u}H${b+7}L${b+9} ${y}`});d+=`H${X1}`}
+  s+=`<path d="${d}" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/>`});
+ const sv=$('zam');sv.setAttribute('viewBox',`0 0 1220 ${26+R*sg.length+14}`);sv.innerHTML=s+`<path id="im" stroke="#d4001a" stroke-width="2.5"/>`;
+ const oku=a=>{a=Math.max(A,Math.min(Z-1,Math.floor(a)));const m=`${a/12|0}-${String(a%12+1).padStart(2,'0')}`;sv.querySelector('#im').setAttribute('d',`M${x(a+.5)} 24V${26+R*sg.length+6}`);
+  const e=EBS.yol.filter(r=>ay(r.bas)<=a&&(!r.bit||ay(r.bit)>=a)).map(r=>r.yer),p=EBS.projeler.filter(p=>p.ilk&&p.ilk.startsWith(m)).map(p=>p.ad);$('okuma').textContent=`${tar(m)}: ${e.join(', ')}${p.length?`. İlk commit: ${p.join(', ')}`:''}.`};
+ sv.onpointermove=sv.onpointerdown=e=>{const r=sv.getBoundingClientRect();oku(A+((e.clientX-r.left)/r.width*1220-X0)/(X1-X0)*(Z-A))};oku(ay('2025-12'))}
+$('ek').onchange=e=>$('posta').href=`mailto:${EBS.posta}?subject=${encodeURIComponent('EBS-2028: '+e.target.value)}`;$('ek').onchange({target:$('ek')});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emir Bera Soğuk, taranmış oda</title>
+<meta name="description" content="Emir Bera Soğuk'un portfolyosu, gerçek bir LIDAR taramasından kurulmuş odanın içinde. Kaydırdıkça oda döner, her duvarda bir iş var.">
+<link rel="stylesheet" href="ortak/fontlar.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{background:#0c0616;color-scheme:dark}
+body{margin:0;color:#fff;font:400 18px/1.55 Saira,system-ui,sans-serif;font-stretch:95%}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:5px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ffb35c;outline-offset:4px}
+main{position:relative;pointer-events:none}
+section{height:170svh;display:flex;align-items:flex-start}
+section:last-of-type{height:100svh}
+.y{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,5vw,76px) clamp(26px,6svh,64px);width:100%;opacity:var(--o,1);visibility:var(--v,visible)}
+.y>div{pointer-events:auto;max-width:600px;background:#0c0616cc;padding:22px 24px 16px;margin-left:-24px}
+.y.cift>div{max-width:1080px;display:grid;grid-template-columns:repeat(var(--s,2),minmax(0,1fr));gap:18px 40px}
+h1,h2{font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.05;font-stretch:80%;margin-bottom:10px}
+.y p{text-shadow:0 0 14px #0c0616,0 0 5px #0c0616}
+.bag{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:600;margin-top:8px}.bag a{padding:10px 0}
+.plan{position:fixed;right:clamp(12px,2.6vw,40px);bottom:clamp(12px,4svh,44px);width:clamp(124px,17vw,230px);z-index:3}
+.plan svg{display:block;width:100%;overflow:visible}
+.plan a{cursor:pointer}.plan a path{fill:none;stroke:#8d6bd0;stroke-width:.13;stroke-linecap:round;transition:stroke .2s}
+.plan a .g{stroke:#0000;stroke-width:.6}.plan a:hover .c,.plan a:focus .c{stroke:#fff}.plan a.su .c{stroke:#ffb35c;stroke-width:.2}
+.plan p{font-size:14px;line-height:1.35;margin-top:6px;text-align:right}
+@media(max-width:760px){.plan{bottom:auto;top:12px;width:104px}.y>div{background:none;padding:0;margin:0}.y.cift h2{font-size:23px;margin-bottom:4px}.y.cift .bag{margin-top:0}body{font-size:16px;line-height:1.48}.y.cift>div{grid-template-columns:minmax(0,1fr);gap:14px}.y{background:linear-gradient(#0000 30%,#0c0616e6 52%)}.plan p{display:none}.y.cift p{font-size:15px}}
+</style>
+</head>
+<body>
+<canvas id="t" aria-hidden="true"></canvas>
+<nav class="plan" aria-label="Odanın planı"><svg id="plan" viewBox="-3.5 -3.4 6.2 7"></svg><p id="planad"></p></nav>
+<main id="m"></main>
+<script src="ortak/veri.js"></script>
+<script src="ortak/tarama.js"></script>
+<script>
+{
+const P=EBS.p,$=i=>document.getElementById(i);
+const lnk=(...l)=>`<div class="bag">${l.filter(x=>x[0]).map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}</div>`;
+const is=(id,y)=>{const p=P[id];return`<div><h2>${p.ad}</h2><p>${y||p.kisa+' '+p.uzun}</p>${lnk([p.url,id==='lwh'?'PR #532':'Kaynak kodu'],[p.demo,'Tarayıcıda dene'])}</div>`};
+// Açı sırasıyla duvarlar; metin duvara nokta nokta yazılıyor
+const ISTE=[
+ {y:['EMİR BERA','SOĞUK'],ad:'Giriş',h:`<div><h1>Bu oda gerçek</h1><p>LidarRansac-C projemin taradığı oda: 354 ölçüm, sekiz duvar. Duvarları şu anda bu sayfa buldu. Ben Emir Bera Soğuk, bilgisayar mühendisliği öğrencisiyim; Linux, sistem programlama ve siber güvenlikle uğraşıyorum. Kaydır, oda dönsün.</p>${lnk(['../Emir_Bera_Soguk_CV.pdf','Özgeçmiş (PDF)'],[EBS.github,'GitHub'])}</div>`},
+ {y:['Lidar','Ransac'],ad:'LidarRansac-C',h:is('lidar','Etrafındaki noktalar gürültülü bir algılayıcıdan geldi. RANSAC rastgele iki nokta seçer, doğru çizer, kaç noktanın uyduğunu sayar; en çok destek bulan doğru duvardır. C ile sıfırdan yazdım, açıları ve en yakın uzaklığı da hesaplıyor.')},
+ {y:['willit','boot'],ad:'willitboot',h:is('willitboot')},
+ {y:['hotspotd'],ad:'hotspotd ve linux-wifi-hotspot',c:2,h:is('hotspotd')+is('lwh')},
+ {y:['Retro','Proc'],ad:'RetroProc',h:is('retroproc')},
+ {y:['Pi-Cracker'],ad:'Pi-Cracker',h:is('picracker')},
+ {y:['+4'],ad:'Dört iş daha',c:4,h:['omarchy','metor','garage','cryptfile'].map(i=>is(i,P[i].kisa)).join('')},
+ {y:['Yaz','bana'],ad:'Yol ve iletişim',c:2,h:`<div><h2>Nerelerdeydim</h2><p>2026 yazında Nesil Teknoloji ve SiberTim’de sızma testi stajı. Kocaeli Üniversitesi Bilgisayar Kulübü’nde başkan yardımcılığı. Outlier ve DataForce’ta bir yıl yapay zekâ kodu değerlendirme, Aparial’da web stajı. Okul 2028’de bitiyor.</p></div><div><h2>Kapı burada</h2><p>İş, staj ya da ortak proje için yazabilirsin.</p>${lnk(['mailto:'+EBS.posta,EBS.posta],[EBS.linkedin,'LinkedIn'],['index.html','Diğer tasarımlar'])}</div>`}
+];
+const N=TARAMA.nokta,D=TARAMA.dogru.slice(0,8).sort((a,b)=>a.i[0]-b.i[0]);
+$('m').innerHTML=ISTE.map((s,i)=>`<section id="duvar-${i+1}" aria-label="${s.ad}"><div class="y${s.c?' cift':''}" style="--s:${s.c||1}"><div>${s.h}</div></div></section>`).join('');
+const bol=[...document.querySelectorAll('section')],yz=bol.map(b=>b.firstElementChild);
+// her duvarın bakış açısı ve genişliği
+D.forEach(d=>{const a=N[d.i[0]],b=N[d.i.at(-1)];d.a=a;d.b=b;d.m=[(a[0]+b[0])/2,(a[1]+b[1])/2];d.aci=Math.atan2(d.m[1],d.m[0]);const f=p=>{let q=Math.atan2(p[1],p[0])-d.aci;return Math.abs(Math.atan2(Math.sin(q),Math.cos(q)))};d.yari=Math.max(f(a),f(b))});
+for(let i=1;i<D.length;i++)while(D[i].aci<D[i-1].aci)D[i].aci+=2*Math.PI;
+
+// ---------- nokta bulutu ----------
+const v=[];// x,y,z, tür, tohum
+let t=9;const r=()=>(t=(t*48271)%2147483647)/2147483647;
+const ekle=(x,y,z,k)=>v.push(x,y,z,k,r());
+const TAB=-.62,UST=1.25;
+for(let i=0;i<N.length;i++){const p=N[i],q=N[(i+1)%N.length],u=Math.hypot(p[0]-q[0],p[1]-q[1]),bitisik=u<.35,ad=bitisik?4:1;
+ for(let k=0;k<ad;k++){const o=k/ad,x=p[0]+(q[0]-p[0])*o,y=p[1]+(q[1]-p[1])*o;for(let j=0;j<46;j++){if(r()<.12)continue;const g=.012;ekle(x+(r()-.5)*g,TAB+(UST-TAB)*(j+r()*.4)/46,y+(r()-.5)*g,TARAMA.duvar[i]<0?.35:0)}}
+ const R=Math.hypot(...p),a=Math.atan2(p[1],p[0]);for(let d=.35;d<R;d*=1.115)for(let k=0;k<3;k++){const b=a+k*.0058;ekle(Math.cos(b)*d,TAB+(r()-.5)*.008,Math.sin(b)*d,.2)}}
+const tc=document.createElement('canvas'),tx=tc.getContext('2d',{willReadFrequently:true});
+function yazilar(){ISTE.forEach((s,i)=>{const d=D[i],n=s.y.length;tc.width=640;tc.height=190*n+60;tx.fillStyle='#fff';tx.textAlign='center';tx.textBaseline='middle';
+  let f=190;tx.font=`800 ${f}px Saira`;const w=Math.max(...s.y.map(m=>tx.measureText(m).width));f=Math.min(180,f*620/w);tx.font=`800 ${f}px Saira`;s.y.forEach((m,k)=>tx.fillText(m,320,(k+.62)*f*.95));
+  const H=Math.min(tc.height,f*.95*(n+.22))|0,im=tx.getImageData(0,0,640,H).data;
+  // sağ ve sol, odanın içinden bakana göre
+  const L=Math.hypot(d.a[0]-d.b[0],d.a[1]-d.b[1]),ux=(d.a[0]-d.b[0])/L,uy=(d.a[1]-d.b[1])/L,o=Math.min(L*.9/640,1.15/H),ic=Math.hypot(...d.m),ix=-d.m[0]/ic*.05,iy=-d.m[1]/ic*.05,ad=Math.max(3,Math.round(.0085/o));
+  for(let y=0;y<H;y+=ad)for(let x=0;x<640;x+=ad)if(im[(y*640+x)*4+3]>128){const X=(x-320)*o+(r()-.5)*.004;ekle(d.m[0]+ux*X+ix,.98-(y*o)-(1.15-H*o)*.38+(r()-.5)*.004,d.m[1]+uy*X+iy,1)}})}
+
+const cv=$('t'),gl=cv.getContext('webgl',{alpha:false,antialias:false});let pr,U={},say=0;
+function gpu(){
+ const s=(t,k)=>{const o=gl.createShader(t);gl.shaderSource(o,k);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+ pr=gl.createProgram();gl.attachShader(pr,s(gl.VERTEX_SHADER,`attribute vec3 p;attribute vec2 k;uniform vec2 yon;uniform float f,en,dpr,isin,zmn,kay;varying vec4 c;
+ void main(){float x=p.x*yon.y-p.z*yon.x,z=p.x*yon.x+p.z*yon.y;float d=length(p.xz);
+  gl_Position=vec4(x*f/en,(p.y-.12)*f+kay*z,z*.999-.05,z);
+  float a=atan(p.z,p.x),g=mod(isin-a,6.2831853);float iz=exp(-g*1.15);
+  float tit=.75+.25*sin(zmn*2.+k.y*40.);
+  float yakin=clamp((d-1.35)/1.9,0.,1.);
+  vec3 r=mix(vec3(1.,.72,.38),vec3(.93,.23,.42),smoothstep(0.,.5,yakin));r=mix(r,vec3(.42,.2,.92),smoothstep(.4,1.,yakin));
+  float yz=step(.9,k.x);
+  float par=mix(.5+iz*1.3,.92+iz*.3,yz);if(k.x>.1&&k.x<.3)par*=.85;
+  if(k.x>.3&&k.x<.4)r=vec3(.75,.85,1.);
+  c=vec4(mix(r,vec3(1.,.98,.92),yz),par*tit);
+  gl_PointSize=clamp((yz>.5?.0125:.0128)*f*(520.*dpr)/max(z,.2)*(1.+iz*.35),1.2*dpr,9.*dpr);}`));
+ gl.attachShader(pr,s(gl.FRAGMENT_SHADER,`precision mediump float;varying vec4 c;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c.rgb*c.a*smoothstep(.5,.28,d),1.);}`));
+ gl.linkProgram(pr);gl.useProgram(pr);['yon','f','en','dpr','isin','zmn','kay'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);say=v.length/5;
+ const a=gl.getAttribLocation(pr,'p'),b=gl.getAttribLocation(pr,'k');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(b);gl.vertexAttribPointer(b,2,gl.FLOAT,false,20,12);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(12/255,6/255,22/255,1)}
+
+// ---------- plan ----------
+const pyol=d=>d.i.map((j,k)=>`${k?'L':'M'}${N[j][0].toFixed(2)} ${(-N[j][1]).toFixed(2)}`).join('');
+$('plan').innerHTML=`${N.filter((_,i)=>TARAMA.duvar[i]<0).map(p=>`<circle cx="${p[0].toFixed(2)}" cy="${(-p[1]).toFixed(2)}" r=".035" fill="#bcd0ff"/>`).join('')}<path id="koni" fill="#ffb35c44"/><circle r=".13" fill="#ffb35c"/>${D.map((d,i)=>`<a href="#duvar-${i+1}" aria-label="${ISTE[i].ad}"><path class="g" d="${pyol(d)}"/><path class="c" d="${pyol(d)}"/></a>`).join('')}`;
+const pa=[...$('plan').querySelectorAll('a')];pa.forEach((a,i)=>{a.onmouseenter=()=>$('planad').textContent=ISTE[i].ad;a.onmouseleave=()=>$('planad').textContent=ISTE[su].ad});
+
+// ---------- döngü ----------
+const az=matchMedia('(prefers-reduced-motion:reduce)').matches;let su=0,aci=D[0].aci-(az?0:1.1),fov=1.2,ek=0,ekh=0,tut=null;
+cv.onpointerdown=e=>{tut=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(tut!=null){ekh+=(e.clientX-tut)*.0032;tut=e.clientX}};cv.onpointerup=cv.onpointercancel=()=>tut=null;
+const yum=x=>x*x*(3-2*x);
+function kare(ms){
+ const h=innerHeight,g=1.7*h,q=Math.max(0,Math.min(D.length-1,scrollY/g)),i=Math.min(D.length-2,q|0),o=yum(Math.max(0,Math.min(1,((q-i)-.28)/.6)));
+ const w=innerWidth,oran=w/h,he=D[i].aci+(D[i+1].aci-D[i].aci)*o;
+ const gen=k=>1/Math.tan(Math.max(.30,Math.min(1.02,D[k].yari*1.25)));// duvar ekrana sığsın
+ const fh=(gen(i)*(1-o)+gen(i+1)*o)*(1-.28*Math.sin(Math.PI*o)); // geçerken geri açıl
+ if(tut==null)ekh*=.985;const y=az?1:.09;aci+=(he-aci)*y;fov+=(fh-fov)*y;ek+=(ekh-ek)*.2;
+ const dpr=Math.min(devicePixelRatio||1,2),W=w*dpr|0,H=h*dpr|0;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}
+ const A=aci+ek,F=Math.min(fov*oran,3.1);// yatay odak
+ gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(U.yon,Math.cos(A),Math.sin(A));gl.uniform1f(U.f,F);gl.uniform1f(U.en,oran);gl.uniform1f(U.kay,w<760?.3:.1);gl.uniform1f(U.dpr,dpr*h/900);gl.uniform1f(U.zmn,az?0:ms/1000);gl.uniform1f(U.isin,az?A+.6:ms/1000*1.25);gl.drawArrays(gl.POINTS,0,say);
+ const ys=Math.round(q);if(ys!==su||!pa[ys].classList.contains('su')){pa[su].classList.remove('su');su=ys;pa[su].classList.add('su');$('planad').textContent=ISTE[su].ad}
+ yz.forEach((e,k)=>{const u=Math.abs(q-k),op=k===D.length-1?Math.max(0,1-(D.length-1-q)*2.6):Math.max(0,1-Math.max(0,(q-k)-.12)*4.5)*(q<k?Math.max(0,1-(k-q)*4):1);e.style.setProperty('--o',op.toFixed(2));e.style.setProperty('--v',op<.02?'hidden':'visible')});
+ const ya=Math.atan(oran/F);$('koni').setAttribute('d',`M0 0L${(Math.cos(A-ya)*4).toFixed(2)} ${(-Math.sin(A-ya)*4).toFixed(2)}L${(Math.cos(A+ya)*4).toFixed(2)} ${(-Math.sin(A+ya)*4).toFixed(2)}z`);
+ requestAnimationFrame(kare)}
+document.fonts.load('800 100px Saira','EMİR').catch(()=>{}).then(()=>{yazilar();if(!gl){cv.remove();return}gpu();requestAnimationFrame(kare)});
+}
+</script>
+</body>
+</html>
