@@ -79,8 +79,8 @@ let dok=false;addEventListener('pointerdown',e=>dok=e.pointerType!=='mouse',true
 $('ser').addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a&&e.pointerType==='mouse')ac(+a.dataset.i)});$('ser').addEventListener('focusin',e=>{const a=e.target.closest('a');if(a&&a.matches(':focus-visible'))ac(+a.dataset.i)});
 // dokunmada önce şerit genişler, ikinci dokunuş açar
 $('ser').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&dok&&+a.dataset.i!==sec){e.preventDefault();e.stopPropagation();ac(+a.dataset.i)}});
-if(self!==top){try{const p=parent!==self&&parent.document.querySelector('dialog.kap[open]');if(p)p.close()}catch{}
-const d=document.createElement('dialog');d.className='kap';d.innerHTML='<div><span></span><button type="button">Galeriye dön</button></div><iframe title="Tasarım"></iframe>';document.body.append(d);const f=d.querySelector('iframe');d.querySelector('button').onclick=()=>d.close();d.addEventListener('close',()=>{f.src='about:blank'});addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey)return;e.preventDefault();const t=T[a.dataset.i];d.querySelector('span').textContent=t[1];f.src=t[0]+'.html';d.showModal()})}
+if(self!==top){if(name==='tasarim')parent.postMessage('galeri','*');
+const d=document.createElement('dialog');d.className='kap';d.innerHTML='<div><span></span><button type="button">Galeriye dön</button></div><iframe name="tasarim" title="Tasarım"></iframe>';document.body.append(d);const f=d.querySelector('iframe');d.querySelector('button').onclick=()=>d.close();addEventListener('message',e=>{if(e.source===f.contentWindow&&e.data==='galeri')d.close()});d.addEventListener('close',()=>{f.src='about:blank'});addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey)return;e.preventDefault();const t=T[a.dataset.i];d.querySelector('span').textContent=t[1];f.src=t[0]+'.html';d.showModal()})}
 }
 </script>
 </body>
