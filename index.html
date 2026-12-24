@@ -1,2381 +1,345 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emir Bera Soğuk | Sistem Programlama ve Siber Güvenlik</title>
-    <meta name="description" content="Emir Bera Soğuk kişisel portfolyosu. C, C++, Linux sistem araçları, siber güvenlik ve açık kaynak projelerim.">
-
-    <!-- Google Fonts: Plus Jakarta Sans (Crisp Geometric Legibility), Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- FontAwesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <style>
-        /* ==========================================================================
-           BAUHAUS DESIGN SYSTEM TOKENS
-           Master Palette: Ultramarine Blue, Cadmium Yellow, Stark White & Pitch Black
-           ========================================================================== */
-        :root {
-            /* Bauhaus Primary Colors */
-            --bh-blue: #0d47a1;          /* Deep Cobalt / Ultramarine Blue */
-            --bh-blue-light: #1976d2;    /* Electric Accent Blue */
-            --bh-yellow: #ffd000;        /* Pure Cadmium Yellow */
-            --bh-yellow-soft: #ffe066;   /* Pale Yellow for hover */
-            --bh-white: #ffffff;         /* Stark Canvas White */
-            --bh-offwhite: #f7f7f3;      /* Warm Paper / Architectural Linen */
-            --bh-cream: #f0f0ea;         /* Bauhaus Studio Gray-Cream */
-            --bh-black: #111111;         /* Deep Pitch Black (Borders & Ink) */
-            --bh-red: #d90429;           /* Traditional Bauhaus Red Accent */
-
-            /* Architectural Grid & Border Constants */
-            --border-thick: 3px solid var(--bh-black);
-            --border-heavy: 4px solid var(--bh-black);
-            --border-light: 2px solid var(--bh-black);
-
-            /* Bauhaus Tactile Hard Shadows */
-            --shadow-hard-sm: 3px 3px 0 var(--bh-black);
-            --shadow-hard: 5px 5px 0 var(--bh-black);
-            --shadow-hard-lg: 8px 8px 0 var(--bh-black);
-            --shadow-hard-blue: 5px 5px 0 var(--bh-blue);
-            --shadow-hard-yellow: 5px 5px 0 var(--bh-yellow);
-
-            /* Typography: Highly Legible Geometric System */
-            --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-
-            /* Transitions */
-            --transition-tactile: transform 0.15s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.15s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease;
-        }
-
-        /* Reset & Foundation */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-            width: 100%;
-            max-width: 100vw;
-            overflow-x: hidden;
-        }
-
-        body {
-            background-color: var(--bh-offwhite);
-            color: var(--bh-black);
-            font-family: var(--font-body);
-            line-height: 1.6;
-            overflow-x: hidden;
-            width: 100%;
-            max-width: 100vw;
-            position: relative;
-            min-height: 100vh;
-            background-image: 
-                radial-gradient(circle at 1px 1px, rgba(17, 17, 17, 0.12) 1.5px, transparent 0);
-            background-size: 32px 32px;
-        }
-
-        ::selection {
-            background: var(--bh-yellow);
-            color: var(--bh-black);
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* ==========================================================================
-           GEOMETRIC FLOATING BACKGROUND FORMS (IRREGULAR PLACEMENTS)
-           ========================================================================== */
-        .bg-shapes-container {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            max-width: 100vw;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .shape-circle-blue {
-            position: absolute;
-            top: 60px;
-            right: -80px;
-            width: 320px;
-            height: 320px;
-            border-radius: 50%;
-            background: var(--bh-blue);
-            opacity: 0.95;
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard-lg);
-            animation: floatShapeSlow 18s ease-in-out infinite alternate;
-        }
-
-        .shape-square-yellow {
-            position: absolute;
-            top: 580px;
-            left: -50px;
-            width: 180px;
-            height: 180px;
-            background: var(--bh-yellow);
-            border: var(--border-thick);
-            transform: rotate(14deg);
-            box-shadow: var(--shadow-hard-lg);
-            animation: rotateShapeSlow 22s linear infinite;
-        }
-
-        .shape-triangle-red {
-            position: absolute;
-            top: 1450px;
-            right: -40px;
-            width: 0;
-            height: 0;
-            border-left: 110px solid transparent;
-            border-right: 110px solid transparent;
-            border-bottom: 190px solid var(--bh-red);
-            transform: rotate(-18deg);
-            opacity: 0.85;
-            filter: drop-shadow(6px 6px 0 var(--bh-black));
-        }
-
-        .shape-pill-blue {
-            position: absolute;
-            top: 2400px;
-            left: 20px;
-            width: 220px;
-            height: 80px;
-            background: var(--bh-blue);
-            border-radius: 9999px;
-            border: var(--border-thick);
-            transform: rotate(-10deg);
-            box-shadow: var(--shadow-hard);
-            opacity: 0.9;
-        }
-
-        .shape-stripes-block {
-            position: absolute;
-            top: 3200px;
-            right: 40px;
-            width: 140px;
-            height: 140px;
-            background: repeating-linear-gradient(
-                45deg,
-                var(--bh-black),
-                var(--bh-black) 10px,
-                var(--bh-yellow) 10px,
-                var(--bh-yellow) 20px
-            );
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard);
-            transform: rotate(6deg);
-        }
-
-        @keyframes floatShapeSlow {
-            0% { transform: translateY(0) rotate(0deg); }
-            100% { transform: translateY(40px) rotate(8deg); }
-        }
-
-        @keyframes rotateShapeSlow {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* ==========================================================================
-           TOP ARCHITECTURAL BAR & STYLE SELECTOR
-           ========================================================================== */
-        .top-bauhaus-strip {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: var(--bh-white);
-            border-bottom: var(--border-heavy);
-            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
-            width: 100%;
-            max-width: 100vw;
-        }
-
-        .strip-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 12px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .strip-brand-row {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .strip-controls-cluster {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .lang-switcher-menu {
-            display: inline-flex;
-            align-items: center;
-            gap: 2px;
-            background: var(--bh-cream);
-            padding: 2px 4px;
-            border: var(--border-light);
-            box-shadow: 1px 1px 0 var(--bh-black);
-        }
-
-        .lang-btn {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 3px 6px;
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--bh-black);
-            cursor: pointer;
-            transition: var(--transition-tactile);
-            line-height: 1;
-        }
-
-        .lang-btn.active {
-            background: var(--bh-black);
-            color: var(--bh-white);
-            border-color: var(--bh-black);
-        }
-
-        .lang-btn:hover:not(.active) {
-            background: var(--bh-yellow);
-        }
-
-        .strip-nav-wrapper {
-            display: flex;
-            align-items: center;
-            min-width: 0;
-        }
-
-        .brand-bauhaus {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 1.15rem;
-            letter-spacing: -0.03em;
-        }
-
-        .brand-composition {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .brand-shape-circle {
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: var(--bh-blue);
-            border: 2px solid var(--bh-black);
-        }
-
-        .brand-shape-triangle {
-            width: 0;
-            height: 0;
-            border-left: 8px solid transparent;
-            border-right: 8px solid transparent;
-            border-bottom: 15px solid var(--bh-yellow);
-        }
-
-        .brand-shape-square {
-            width: 14px;
-            height: 14px;
-            background: var(--bh-red);
-            border: 2px solid var(--bh-black);
-        }
-
-        .nav-links-bauhaus {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .nav-item-btn {
-            font-family: var(--font-heading);
-            font-size: 0.85rem;
-            font-weight: 700;
-            padding: 8px 14px;
-            background: var(--bh-white);
-            border: var(--border-light);
-            box-shadow: 2px 2px 0 var(--bh-black);
-            transition: var(--transition-tactile);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        .nav-item-btn:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 4px 4px 0 var(--bh-black);
-            background: var(--bh-yellow);
-        }
-
-        /* Style switcher pill */
-        .style-switcher-menu {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--bh-cream);
-            padding: 4px 6px;
-            border: var(--border-light);
-            border-radius: 4px;
-        }
-
-        .style-label {
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 0 4px;
-            text-transform: uppercase;
-        }
-
-        .style-choice-btn {
-            font-family: var(--font-heading);
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 5px 10px;
-            border: 2px solid var(--bh-black);
-            background: var(--bh-white);
-            transition: var(--transition-tactile);
-        }
-
-        .style-choice-btn.active {
-            background: var(--bh-blue);
-            color: var(--bh-white);
-            box-shadow: 2px 2px 0 var(--bh-black);
-        }
-
-        .style-choice-btn:hover:not(.active) {
-            background: var(--bh-yellow);
-            transform: translate(-1px, -1px);
-        }
-
-        /* ==========================================================================
-           MAIN CONTENT WRAPPER
-           ========================================================================== */
-        .main-container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 40px 24px 100px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* ==========================================================================
-           HERO SECTION: ASYMMETRICAL BAUHAUS POSTER COMPOSITION
-           ========================================================================== */
-        .hero-bauhaus {
-            display: grid;
-            grid-template-columns: 1.35fr 0.85fr;
-            gap: 32px;
-            align-items: stretch;
-            margin-bottom: 70px;
-        }
-
-        .hero-poster-block {
-            background: var(--bh-white);
-            border: var(--border-heavy);
-            box-shadow: var(--shadow-hard-lg);
-            padding: 48px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Corner metadata tag */
-        .hero-poster-block::before {
-            content: "C / LINUX // x86_64";
-            position: absolute;
-            top: 24px;
-            right: -60px;
-            background: var(--bh-yellow);
-            border: var(--border-light);
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 0.72rem;
-            padding: 6px 64px;
-            transform: rotate(45deg);
-            box-shadow: 2px 2px 0 var(--bh-black);
-            letter-spacing: 0.1em;
-        }
-
-        .hero-tagline-capsule {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--bh-blue);
-            color: var(--bh-white);
-            padding: 6px 16px;
-            border: var(--border-light);
-            box-shadow: var(--shadow-hard-sm);
-            font-family: var(--font-heading);
-            font-weight: 800;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 24px;
-        }
-
-        .hero-title-giant {
-            font-family: var(--font-display);
-            font-size: clamp(2.4rem, 4.8vw, 4rem);
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-
-        .hero-title-giant .accent-blue {
-            color: var(--bh-blue);
-            display: inline-block;
-            position: relative;
-        }
-
-        .hero-title-giant .accent-blue::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 4px;
-            width: 100%;
-            height: 12px;
-            background: var(--bh-yellow);
-            z-index: -1;
-            transform: rotate(-1deg);
-        }
-
-        .hero-subrole {
-            font-family: var(--font-mono);
-            font-size: 1.05rem;
-            font-weight: 700;
-            background: var(--bh-cream);
-            border-left: 6px solid var(--bh-blue);
-            padding: 10px 16px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .hero-subrole span.bullet {
-            color: var(--bh-red);
-            font-size: 1.2rem;
-        }
-
-        .hero-manifesto {
-            font-size: 1.15rem;
-            line-height: 1.65;
-            color: #2b2b2b;
-            margin-bottom: 36px;
-            max-width: 620px;
-        }
-
-        /* Düzensiz Asimetrik Buton Grubu */
-        .irregular-button-cluster {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            align-items: center;
-        }
-
-        .btn-bh-primary {
-            font-family: var(--font-heading);
-            font-weight: 800;
-            font-size: 1rem;
-            padding: 14px 28px;
-            background: var(--bh-yellow);
-            color: var(--bh-black);
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard);
-            transition: var(--transition-tactile);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            transform: rotate(-1.5deg);
-        }
-
-        .btn-bh-primary:hover {
-            transform: rotate(0deg) translate(-3px, -3px);
-            box-shadow: var(--shadow-hard-lg);
-            background: var(--bh-yellow-soft);
-        }
-
-        .btn-bh-blue {
-            font-family: var(--font-heading);
-            font-weight: 800;
-            font-size: 1rem;
-            padding: 14px 24px;
-            background: var(--bh-blue);
-            color: var(--bh-white);
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard);
-            transition: var(--transition-tactile);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            transform: rotate(1.2deg);
-        }
-
-        .btn-bh-blue:hover {
-            transform: rotate(0deg) translate(-3px, -3px);
-            box-shadow: var(--shadow-hard-lg);
-            background: var(--bh-blue-light);
-        }
-
-        .btn-bh-white {
-            font-family: var(--font-heading);
-            font-weight: 800;
-            font-size: 0.95rem;
-            padding: 14px 22px;
-            background: var(--bh-white);
-            color: var(--bh-black);
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard);
-            transition: var(--transition-tactile);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-transform: uppercase;
-        }
-
-        .btn-bh-white:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: var(--shadow-hard-lg);
-            background: var(--bh-yellow);
-        }
-
-        /* Hero Asymmetrical Aside Composition */
-        .hero-aside-composition {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .aside-geo-card {
-            background: var(--bh-blue);
-            color: var(--bh-white);
-            border: var(--border-heavy);
-            box-shadow: var(--shadow-hard-lg);
-            padding: 32px;
-            position: relative;
-            transform: rotate(1deg);
-        }
-
-        .aside-geo-card .geo-stamp {
-            position: absolute;
-            bottom: -15px;
-            right: 20px;
-            background: var(--bh-yellow);
-            color: var(--bh-black);
-            font-family: var(--font-display);
-            font-weight: 900;
-            font-size: 0.85rem;
-            padding: 6px 14px;
-            border: var(--border-light);
-            box-shadow: var(--shadow-hard-sm);
-            transform: rotate(-3deg);
-            text-transform: uppercase;
-        }
-
-        .aside-geo-title {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            font-weight: 900;
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-        }
-
-        .aside-stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-top: 20px;
-        }
-
-        .stat-box-bh {
-            background: var(--bh-white);
-            color: var(--bh-black);
-            border: var(--border-light);
-            box-shadow: var(--shadow-hard-sm);
-            padding: 12px;
-        }
-
-        .stat-number {
-            font-family: var(--font-display);
-            font-size: 2rem;
-            font-weight: 900;
-            line-height: 1;
-            color: var(--bh-blue);
-        }
-
-        .stat-label {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-top: 4px;
-        }
-
-        .aside-quote-box {
-            background: var(--bh-yellow);
-            border: var(--border-heavy);
-            box-shadow: var(--shadow-hard-lg);
-            padding: 28px;
-            transform: rotate(-1.5deg);
-        }
-
-        .aside-quote-title {
-            font-family: var(--font-heading);
-            font-size: 1.1rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .aside-quote-text {
-            font-size: 0.95rem;
-            line-height: 1.55;
-            font-weight: 500;
-        }
-
-        /* ==========================================================================
-           SECTION HEADER COMPONENT (BAUHAUS POSTER STYLE)
-           ========================================================================== */
-        .bh-section-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            margin-bottom: 36px;
-            padding-bottom: 16px;
-            border-bottom: 4px solid var(--bh-black);
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .bh-section-title-wrap {
-            display: flex;
-            align-items: baseline;
-            gap: 16px;
-        }
-
-        .bh-section-num {
-            font-family: var(--font-display);
-            font-size: 2.8rem;
-            font-weight: 800;
-            line-height: 1;
-            color: var(--bh-blue);
-            letter-spacing: -0.02em;
-        }
-
-        .bh-section-title {
-            font-family: var(--font-display);
-            font-size: clamp(1.6rem, 2.8vw, 2.2rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-            line-height: 1.2;
-        }
-
-        .bh-section-badge {
-            background: var(--bh-white);
-            border: var(--border-light);
-            font-family: var(--font-mono);
-            font-weight: 700;
-            font-size: 0.8rem;
-            padding: 6px 14px;
-            box-shadow: var(--shadow-hard-sm);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        /* ==========================================================================
-           CV BANNER: BAUHAUS BLUE & YELLOW CONSTRUCT
-           ========================================================================== */
-        .cv-bauhaus-banner {
-            background: var(--bh-white);
-            border: var(--border-heavy);
-            box-shadow: var(--shadow-hard-lg);
-            margin-bottom: 80px;
-            display: grid;
-            grid-template-columns: 140px 1fr auto;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cv-color-block {
-            background: var(--bh-yellow);
-            height: 100%;
-            border-right: var(--border-heavy);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3.5rem;
-            color: var(--bh-black);
-        }
-
-        .cv-text-block {
-            padding: 32px 36px;
-        }
-
-        .cv-tag {
-            display: inline-block;
-            background: var(--bh-blue);
-            color: var(--bh-white);
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .cv-main-head {
-            font-family: var(--font-display);
-            font-size: 1.8rem;
-            font-weight: 900;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-
-        .cv-subline {
-            color: #444;
-            font-size: 1rem;
-        }
-
-        .cv-cta-actions {
-            padding: 32px 36px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        /* ==========================================================================
-           PROJECTS SECTION: DYNAMIC BAUHAUS FILTER & ASYMMETRIC GRID
-           ========================================================================== */
-        .projects-filter-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 36px;
-        }
-
-        .bh-filter-btn {
-            font-family: var(--font-heading);
-            font-weight: 800;
-            font-size: 0.9rem;
-            padding: 10px 18px;
-            background: var(--bh-white);
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard-sm);
-            cursor: pointer;
-            transition: var(--transition-tactile);
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-
-        .bh-filter-btn.active {
-            background: var(--bh-blue);
-            color: var(--bh-white);
-            box-shadow: var(--shadow-hard);
-            transform: translate(-2px, -2px);
-        }
-
-        .bh-filter-btn:hover:not(.active) {
-            background: var(--bh-yellow);
-            transform: translate(-2px, -2px);
-            box-shadow: var(--shadow-hard);
-        }
-
-        /* Asymmetric Projects Grid: Some cards take full width or irregular offsets */
-        .projects-bauhaus-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-            gap: 28px;
-            margin-bottom: 90px;
-        }
-
-        .bh-card {
-            background: var(--bh-white);
-            border: var(--border-heavy);
-            box-shadow: var(--shadow-hard);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            transition: var(--transition-tactile);
-            padding: 0;
-            overflow: hidden;
-        }
-
-        /* Irregular subtle tilt on alternating cards */
-        .bh-card:nth-child(even) {
-            transform: rotate(0.6deg);
-        }
-        .bh-card:nth-child(odd) {
-            transform: rotate(-0.5deg);
-        }
-
-        .bh-card:hover {
-            transform: rotate(0deg) translate(-4px, -4px) !important;
-            box-shadow: var(--shadow-hard-lg);
-        }
-
-        .bh-card-header {
-            padding: 20px 24px;
-            border-bottom: var(--border-thick);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: var(--bh-cream);
-        }
-
-        .bh-card.theme-blue .bh-card-header {
-            background: var(--bh-blue);
-            color: var(--bh-white);
-        }
-
-        .bh-card.theme-yellow .bh-card-header {
-            background: var(--bh-yellow);
-            color: var(--bh-black);
-        }
-
-        .bh-card-badge {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 3px 8px;
-            background: var(--bh-white);
-            color: var(--bh-black);
-            border: 2px solid var(--bh-black);
-            text-transform: uppercase;
-        }
-
-        .bh-card-icon {
-            font-size: 1.35rem;
-        }
-
-        .bh-card-body {
-            padding: 26px 24px 20px;
-            flex: 1;
-        }
-
-        .bh-card-title {
-            font-family: var(--font-display);
-            font-size: 1.35rem;
-            font-weight: 800;
-            letter-spacing: -0.01em;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            line-height: 1.25;
-        }
-
-        .bh-card-desc {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #2e2e2e;
-            margin-bottom: 18px;
-        }
-
-        .bh-tag-cluster {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: auto;
-        }
-
-        .bh-tag {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 4px 8px;
-            background: var(--bh-cream);
-            border: 1.5px solid var(--bh-black);
-            color: var(--bh-black);
-        }
-
-        .bh-card-footer {
-            padding: 16px 24px;
-            border-top: var(--border-thick);
-            background: var(--bh-white);
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-        }
-
-        .bh-inspect-btn {
-            font-family: var(--font-heading);
-            font-size: 0.85rem;
-            font-weight: 800;
-            padding: 8px 16px;
-            background: var(--bh-yellow);
-            border: var(--border-light);
-            box-shadow: var(--shadow-hard-sm);
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: var(--transition-tactile);
-        }
-
-        .bh-inspect-btn:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 4px 4px 0 var(--bh-black);
-            background: var(--bh-blue);
-            color: var(--bh-white);
-        }
-
-        /* ==========================================================================
-           SKILLS SECTION: 3 BAUHAUS GRAPHIC POSTER PILLARS
-           ========================================================================== */
-        .skills-bauhaus-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
-            margin-bottom: 90px;
-        }
-
-        .skill-pillar {
-            background: var(--bh-white);
-            border: var(--border-heavy);
-            box-shadow: var(--shadow-hard-lg);
-            position: relative;
-            padding-bottom: 24px;
-        }
-
-        .pillar-header {
-            padding: 24px;
-            border-bottom: var(--border-thick);
-            position: relative;
-        }
-
-        .pillar-header.blue {
-            background: var(--bh-blue);
-            color: var(--bh-white);
-        }
-
-        .pillar-header.yellow {
-            background: var(--bh-yellow);
-            color: var(--bh-black);
-        }
-
-        .pillar-header.white {
-            background: var(--bh-white);
-            color: var(--bh-black);
-        }
-
-        .pillar-title {
-            font-family: var(--font-display);
-            font-size: 1.35rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -0.01em;
-            margin-top: 8px;
-        }
-
-        .pillar-body {
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .skill-item-block {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 14px;
-            background: var(--bh-offwhite);
-            border: var(--border-light);
-            box-shadow: 2px 2px 0 var(--bh-black);
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 0.92rem;
-            transition: var(--transition-tactile);
-        }
-
-        .skill-item-block:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 4px 4px 0 var(--bh-black);
-            background: var(--bh-yellow);
-        }
-
-        /* ==========================================================================
-           ABOUT / PHILOSOPHY: TWO OFFSET BAUHAUS PANELS
-           ========================================================================== */
-        .about-bauhaus-duo {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-            margin-bottom: 90px;
-        }
-
-        .about-panel {
-            background: var(--bh-white);
-            border: var(--border-heavy);
-            box-shadow: var(--shadow-hard-lg);
-            padding: 40px;
-            position: relative;
-        }
-
-        .about-panel.panel-left {
-            transform: rotate(-0.8deg);
-        }
-
-        .about-panel.panel-right {
-            transform: rotate(0.8deg);
-            background: var(--bh-cream);
-        }
-
-        .about-panel-tag {
-            display: inline-block;
-            background: var(--bh-black);
-            color: var(--bh-white);
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            margin-bottom: 16px;
-            text-transform: uppercase;
-        }
-
-        .about-panel-title {
-            font-family: var(--font-display);
-            font-size: 1.6rem;
-            font-weight: 900;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-            margin-bottom: 16px;
-        }
-
-        .about-panel-p {
-            font-size: 1.05rem;
-            line-height: 1.7;
-            color: #2b2b2b;
-        }
-
-        /* ==========================================================================
-           CONTACT SECTION: HUGE BAUHAUS POSTER WITH TACTILE ACTIONS
-           ========================================================================== */
-        .contact-bauhaus-poster {
-            background: var(--bh-yellow);
-            border: var(--border-heavy);
-            box-shadow: var(--shadow-hard-lg);
-            padding: 56px 48px;
-            position: relative;
-            margin-bottom: 80px;
-            overflow: hidden;
-        }
-
-        .contact-geo-circle {
-            position: absolute;
-            top: -60px;
-            right: -60px;
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            background: var(--bh-blue);
-            border: var(--border-heavy);
-            box-shadow: var(--shadow-hard);
-            pointer-events: none;
-        }
-
-        .contact-title-huge {
-            font-family: var(--font-display);
-            font-size: clamp(2.2rem, 4vw, 3.4rem);
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -0.03em;
-            line-height: 1.08;
-            margin-bottom: 16px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-lead {
-            font-size: 1.15rem;
-            max-width: 600px;
-            margin-bottom: 36px;
-            font-weight: 500;
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-actions-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .btn-contact-email {
-            font-family: var(--font-heading);
-            font-weight: 800;
-            font-size: 1rem;
-            padding: 16px 28px;
-            background: var(--bh-white);
-            color: var(--bh-black);
-            border: var(--border-heavy);
-            box-shadow: var(--shadow-hard);
-            transition: var(--transition-tactile);
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            text-transform: uppercase;
-        }
-
-        .btn-contact-email:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: var(--shadow-hard-lg);
-            background: var(--bh-blue);
-            color: var(--bh-white);
-        }
-
-        /* ==========================================================================
-           FOOTER (ARCHITECTURAL INSCRIPTION)
-           ========================================================================== */
-        .bauhaus-footer {
-            border-top: var(--border-heavy);
-            background: var(--bh-white);
-            padding: 32px 24px;
-            text-align: center;
-        }
-
-        .footer-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        /* TOAST NOTIFICATION */
-        .bh-toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--bh-black);
-            color: var(--bh-white);
-            border: 3px solid var(--bh-yellow);
-            padding: 16px 24px;
-            font-family: var(--font-heading);
-            font-weight: 800;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            box-shadow: var(--shadow-hard);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            z-index: 99999;
-            transform: translateY(120%);
-            opacity: 0;
-            transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
-        }
-
-        .bh-toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        /* ==========================================================================
-           DESTROY WEBSITE FLOATING BAUHAUS BADGE
-           ========================================================================== */
-        .destroy-badge-wrap {
-            position: fixed;
-            bottom: 24px;
-            left: 24px;
-            z-index: 999;
-        }
-
-        .destroy-badge-bh {
-            display: inline-flex;
-            align-items: center;
-            background: var(--bh-yellow);
-            border: var(--border-thick);
-            box-shadow: var(--shadow-hard);
-            padding: 5px 8px;
-            transform: rotate(-1.5deg);
-            transition: var(--transition-tactile);
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .destroy-badge-bh:hover {
-            transform: rotate(0deg) translate(-2px, -2px) scale(1.04);
-            box-shadow: var(--shadow-hard-lg);
-            background: var(--bh-white);
-        }
-
-        .destroy-bh-inner {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .destroy-bh-indicator {
-            width: 8px;
-            height: 8px;
-            background: var(--bh-red);
-            border-radius: 50%;
-            border: 1.5px solid var(--bh-black);
-            animation: pulseDestroy 2s infinite ease-in-out;
-        }
-
-        @keyframes pulseDestroy {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.6; }
-        }
-
-        .destroy-badge-bh img {
-            display: block;
-            border-radius: 4px;
-            max-width: 155px;
-            height: auto;
-        }
-
-        /* ==========================================================================
-           RESPONSIVE REFINEMENTS & MOBILE KINETIC ANIMATIONS
-           ========================================================================== */
-        @media (max-width: 1024px) {
-            .hero-bauhaus {
-                grid-template-columns: 1fr;
-                gap: 28px;
-            }
-            .skills-bauhaus-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            .cv-bauhaus-banner {
-                grid-template-columns: 1fr;
-            }
-            .cv-color-block {
-                height: 80px;
-                border-right: none;
-                border-bottom: var(--border-heavy);
-                font-size: 2.5rem;
-            }
-            .about-bauhaus-duo {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .top-bauhaus-strip {
-                padding: 0;
-                width: 100%;
-                max-width: 100vw;
-                overflow: hidden;
-            }
-            .strip-inner {
-                padding: 8px 12px;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 8px;
-                width: 100%;
-                max-width: 100%;
-                box-sizing: border-box;
-            }
-            .strip-brand-row {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                width: 100%;
-                gap: 6px;
-            }
-            .strip-controls-cluster {
-                display: flex;
-                align-items: center;
-                gap: 5px;
-                flex-shrink: 0;
-            }
-            .lang-switcher-menu {
-                padding: 2px 3px;
-                gap: 2px;
-            }
-            .lang-btn {
-                padding: 3px 5px;
-                font-size: 0.68rem;
-            }
-            .style-switcher-menu {
-                padding: 2px 3px;
-                gap: 3px;
-                margin-left: 0;
-            }
-            .style-choice-btn {
-                padding: 3px 6px;
-                font-size: 0.68rem;
-            }
-            .strip-nav-wrapper {
-                width: 100%;
-                max-width: 100%;
-                min-width: 0;
-                overflow: hidden;
-            }
-            .nav-links-bauhaus {
-                width: 100%;
-                max-width: 100%;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-                display: flex;
-                flex-wrap: nowrap;
-                padding: 2px 0 4px;
-                gap: 6px;
-                scrollbar-width: none;
-            }
-            .nav-links-bauhaus::-webkit-scrollbar {
-                display: none;
-            }
-            .nav-item-btn {
-                flex-shrink: 0;
-                padding: 6px 11px;
-                font-size: 0.75rem;
-                white-space: nowrap;
-                box-shadow: 1.5px 1.5px 0 var(--bh-black);
-            }
-            .main-container {
-                padding: 20px 14px 90px;
-                width: 100%;
-                max-width: 100vw;
-                box-sizing: border-box;
-                overflow-x: hidden;
-            }
-            /* Projects filter scrollable on mobile */
-            .projects-filter-bar {
-                overflow-x: auto;
-                flex-wrap: nowrap;
-                -webkit-overflow-scrolling: touch;
-                padding-bottom: 10px;
-                gap: 8px;
-                scrollbar-width: none;
-            }
-            .projects-filter-bar::-webkit-scrollbar {
-                display: none;
-            }
-            .bh-filter-btn {
-                flex-shrink: 0;
-                padding: 8px 14px;
-                font-size: 0.82rem;
-            }
-            /* Optimized background geometry on mobile */
-            .shape-circle-blue {
-                width: 180px;
-                height: 180px;
-                top: 40px;
-                right: -60px;
-                opacity: 0.35;
-            }
-            .shape-square-yellow {
-                width: 110px;
-                height: 110px;
-                top: 500px;
-                left: -35px;
-                opacity: 0.4;
-            }
-            .shape-triangle-red {
-                border-left-width: 60px;
-                border-right-width: 60px;
-                border-bottom-width: 110px;
-                top: 1300px;
-                right: -25px;
-                opacity: 0.35;
-            }
-            .shape-pill-blue {
-                width: 140px;
-                height: 50px;
-                top: 2200px;
-                opacity: 0.35;
-            }
-            .shape-stripes-block {
-                width: 90px;
-                height: 90px;
-                top: 3000px;
-                opacity: 0.4;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .hero-poster-block {
-                padding: 28px 18px;
-                box-shadow: var(--shadow-hard);
-            }
-            .hero-poster-block::before {
-                display: none;
-            }
-            .hero-title-giant {
-                font-size: 2.3rem;
-            }
-            .hero-subrole {
-                font-size: 0.85rem;
-                padding: 8px 12px;
-                gap: 8px;
-            }
-            .hero-manifesto {
-                font-size: 1rem;
-                margin-bottom: 26px;
-            }
-            .irregular-button-cluster {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 12px;
-            }
-            .btn-bh-primary, .btn-bh-blue, .btn-bh-white {
-                width: 100%;
-                justify-content: center;
-                transform: none !important;
-                padding: 13px 18px;
-                font-size: 0.92rem;
-            }
-            .cv-text-block {
-                padding: 24px 18px;
-            }
-            .cv-cta-actions {
-                padding: 0 18px 24px;
-            }
-            .cv-main-head {
-                font-size: 1.35rem;
-            }
-            .projects-bauhaus-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            .bh-card {
-                transform: none !important;
-                box-shadow: var(--shadow-hard);
-            }
-            .bh-card:hover {
-                transform: translateY(-2px) !important;
-            }
-            .bh-card-header {
-                padding: 16px 18px;
-            }
-            .bh-card-body {
-                padding: 20px 18px 16px;
-            }
-            .bh-card-footer {
-                padding: 14px 18px;
-            }
-            .about-panel {
-                padding: 26px 18px;
-                transform: none !important;
-            }
-            .contact-bauhaus-poster {
-                padding: 32px 18px;
-                box-shadow: var(--shadow-hard);
-            }
-            .contact-title-huge {
-                font-size: 2rem;
-            }
-            .contact-actions-row {
-                flex-direction: column;
-                gap: 12px;
-            }
-            .btn-contact-email {
-                width: 100%;
-                justify-content: center;
-                font-size: 0.92rem;
-                padding: 14px 16px;
-            }
-            .contact-actions-row .btn-bh-white {
-                width: 100%;
-                justify-content: center;
-            }
-            /* Mobile Destroy Badge Placement */
-            .destroy-badge-wrap {
-                bottom: 14px;
-                left: 14px;
-            }
-            .destroy-badge-bh {
-                padding: 3px 6px;
-                transform: none !important;
-                box-shadow: 3px 3px 0 var(--bh-black);
-            }
-            .destroy-badge-bh img {
-                max-width: 130px;
-            }
-            /* Toast positioning on mobile */
-            .bh-toast {
-                bottom: 14px;
-                right: 14px;
-                left: auto;
-                max-width: calc(100vw - 160px);
-                padding: 12px 16px;
-                font-size: 0.8rem;
-            }
-            .footer-inner {
-                flex-direction: column;
-                text-align: center;
-                gap: 12px;
-            }
-        }
-
-        /* Mobile Touch Tactile Spring Feedback */
-        @media (hover: none) and (pointer: coarse) {
-            button:active, a:active {
-                transform: scale(0.97) !important;
-                transition: transform 0.08s ease !important;
-            }
-            .bh-card:active {
-                transform: scale(0.985) !important;
-            }
-        }
-
-        /* Kinetic Scroll Entrance */
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-on-scroll.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emir Bera Soğuk, dokunmuş</title>
+<meta name="description" content="Emir Bera Soğuk'un portfolyosu, tezgâhta dokunan bir kilim olarak. Her bandın deseni projenin kendi verisinden çıkar.">
+<link rel="stylesheet" href="ortak/fontlar.css">
+<style>
+:root{--u:6px;--kirmizi:#b01f2e;--lacivert:#1b2a5e;--safran:#efa91b;--yesil:#1d6a58;--patlican:#3a1533;--yun:#f5ebd6;--siyah:#1a1012;--turuncu:#d4531a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--siyah)}
+body{margin:0;color:var(--yun);font:17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--yun);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h2{font:700 clamp(46px,7vw,104px)/.86 Handjet,sans-serif;font-variation-settings:'ELSH' 2,'ELGR' 1;letter-spacing:-.01em}
+.hali{position:relative;overflow:clip}
+.bant{position:relative;overflow:hidden;isolation:isolate;background:var(--z);color:var(--m,var(--yun))}
+.bant canvas{position:absolute;left:0;top:0;z-index:-2;image-rendering:pixelated}
+.bant::after{content:'';position:absolute;inset:0;z-index:-1;background:var(--iplik);background-size:var(--u) var(--u);pointer-events:none}
+.gorunmez{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.acilis{min-height:calc(100svh - 104px);display:grid;align-content:end}
+.acilis .not{justify-self:center;max-width:min(880px,calc(100% - 32px));background:var(--z);padding:26px 32px;margin-bottom:calc(var(--u)*7);text-align:center}
+.acilis .not p{font-size:clamp(17px,1.6vw,21px);line-height:1.45;text-wrap:balance}
+.dugme{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin-top:14px;font-weight:700}
+.dugme a{padding:10px 0}
+
+.is{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(86svh,820px)}
+.is .yazi{padding:calc(var(--u)*16) clamp(20px,5vw,88px);align-self:center}
+.is:nth-of-type(odd) .motif{order:2}
+.yazi h2{margin-bottom:.22em}
+.yazi .kisa{font-size:clamp(20px,1.9vw,26px);line-height:1.3;font-weight:600;max-width:24em;text-wrap:balance}
+.yazi .uzun{margin-top:14px;max-width:34em}
+.yazi .desen{margin-top:20px;max-width:34em;padding-top:16px;border-top:2px solid currentColor;font-size:15px}
+.yazi .bag{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px;font-weight:700}
+.bag a{padding:10px 0}
+button,input{font:inherit;color:inherit}
+button{background:var(--yun);color:var(--siyah);border:0;padding:12px 18px;font-weight:700;cursor:pointer;margin-top:18px}
+button:hover{background:#fff}
+
+.duz{padding:calc(var(--u)*16) clamp(20px,5vw,88px)}
+.duz>p{max-width:40em;margin-top:14px}
+.yillar{position:relative;height:28px;margin-top:40px;font-weight:700}
+.yillar span{position:absolute}
+.rol{padding:14px 0 18px}
+.serit{height:calc(var(--u)*5)}
+.rol b{font-size:20px;font-weight:700}
+.rol p{max-width:46em;margin-top:2px}
+.rol .bas{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;margin-top:12px}
+.iplikler{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px;margin-top:36px}
+.iplikler h3{font:700 34px/1 Handjet,sans-serif;font-variation-settings:'ELSH' 2,'ELGR' 1;margin-bottom:8px}
+.son{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:90svh}
+.son .yazi{padding:calc(var(--u)*16) clamp(20px,5vw,88px);align-self:center}
+.son input{width:100%;max-width:340px;margin-top:20px;padding:12px 14px;background:var(--yun);color:var(--siyah);border:0;font-size:20px;font-weight:700}
+.son dl{display:grid;gap:2px;margin:26px 0 0;font-weight:700;font-size:20px}
+.son dd{margin:0}.son dd a{display:inline-block;padding:7px 0}
+.sacak{height:90px;background:repeating-linear-gradient(90deg,var(--yun) 0 3px,transparent 3px 14px),var(--siyah);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+footer{padding:20px clamp(20px,5vw,88px) 100px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+footer a{padding:8px 0}
+
+.tezgah{position:absolute;left:0;right:0;top:0;height:140vh;z-index:3;pointer-events:none;will-change:transform;
+ background:repeating-linear-gradient(90deg,#cdbf9f 0 1.5px,#0000 1.5px var(--u)),linear-gradient(#1a1012,#241719)}
+.tezgah::before{content:'';position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(#000a,#0000)}
+.mekik{position:absolute;top:-9px;left:0;width:118px;height:18px;background:var(--safran);clip-path:polygon(0 50%,16% 0,84% 0,100% 50%,84% 100%,16% 100%)}
+.mekik::after{content:'';position:absolute;inset:5px 32px;background:var(--siyah)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:clamp(2px,1.4vw,18px);background:#4a2a17;border-top:4px solid #6b4024;padding:0 8px}
+nav a{padding:14px clamp(7px,1vw,14px);text-decoration:none;font-weight:700;font-size:15px}
+nav a:hover{background:#6b4024}
+@media(max-width:820px){
+ .is,.son{grid-template-columns:minmax(0,1fr);min-height:0}
+ .is:nth-of-type(odd) .motif{order:0}
+ .motif{height:300px}
+ .is .yazi,.son .yazi{padding-block:28px 52px}
+ .acilis .not{padding:18px 16px}
+ body{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tezgah{display:none}}
+/* yatay telefon: isim için yer aç */
+@media(max-height:560px) and (min-width:560px){.acilis{min-height:600px}}
+</style>
 </head>
 <body>
-
-    <!-- Dynamic Architectural Floating Shapes in Background -->
-    <div class="bg-shapes-container" aria-hidden="true">
-        <div class="shape-circle-blue"></div>
-        <div class="shape-square-yellow"></div>
-        <div class="shape-triangle-red"></div>
-        <div class="shape-pill-blue"></div>
-        <div class="shape-stripes-block"></div>
+<main class="hali" id="hali">
+  <section class="bant acilis" id="ust" data-motif="ad" style="--z:#b01f2e">
+    <h1 class="gorunmez">Emir Bera Soğuk</h1>
+    <div class="not">
+      <p>Bilgisayar mühendisliği öğrencisiyim. Linux, sistem programlama ve siber güvenlikle uğraşıyorum. Dokuma da alttan ya da üstten geçen iplikle, yani bir ve sıfırla yapılır; bu kilimin her bandını bir projemin kendi verisi dokudu.</p>
+      <div class="dugme"><a href="Emir_Bera_Soguk_CV.pdf">Özgeçmiş (PDF)</a><a href="https://github.com/emirberasoguk">GitHub</a><a href="#iletisim">Bana yaz</a></div>
     </div>
-
-    <!-- Sticky Navigation & Style Switcher -->
-    <header class="top-bauhaus-strip">
-        <div class="strip-inner">
-            <div class="strip-brand-row">
-                <a href="#" class="brand-bauhaus" title="Emir Bera Soğuk">
-                    <div class="brand-composition" aria-hidden="true">
-                        <div class="brand-shape-circle"></div>
-                        <div class="brand-shape-triangle"></div>
-                        <div class="brand-shape-square"></div>
-                    </div>
-                    <span data-i18n="brand_title">EMİR BERA SOĞUK</span>
-                </a>
-
-                <div class="strip-controls-cluster">
-                    <!-- Language Selector Hub (TR / EN / ES) -->
-                    <div class="lang-switcher-menu" role="group" aria-label="Dil / Language / Idioma">
-                        <button class="lang-btn active" data-lang="tr" onclick="setLanguage('tr')" title="Türkçe">TR</button>
-                        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">EN</button>
-                        <button class="lang-btn" data-lang="es" onclick="setLanguage('es')" title="Español">ES</button>
-                    </div>
-
-                    <!-- Theme / Style Switcher Hub -->
-                    <div class="style-switcher-menu" title="Arayüz temasını değiştir">
-                        <a href="index.html" class="style-choice-btn active" title="Geometrik Tema" data-i18n="theme_geo">Geometrik</a>
-                        <a href="index_glass.html" class="style-choice-btn" title="iOS 27 Cam Tema" data-i18n="theme_glass">Cam</a>
-                    </div>
-                </div>
-            </div>
-
-            <nav class="strip-nav-wrapper" aria-label="Ana Gezinti">
-                <ul class="nav-links-bauhaus">
-                    <li><a href="#projects" class="nav-item-btn" data-i18n="nav_projects">Projeler</a></li>
-                    <li><a href="#cv" class="nav-item-btn" data-i18n="nav_cv">Özgeçmiş</a></li>
-                    <li><a href="#skills" class="nav-item-btn" data-i18n="nav_skills">Yetkinlikler</a></li>
-                    <li><a href="#about" class="nav-item-btn" data-i18n="nav_about">Hakkımda</a></li>
-                    <li><a href="#contact" class="nav-item-btn" data-i18n="nav_contact">İletişim</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Main Container -->
-    <main class="main-container">
-
-        <!-- 00 // HERO: ASYMMETRICAL POSTER -->
-        <section class="hero-bauhaus" id="hero">
-            <div class="hero-poster-block">
-                <div class="hero-tagline-capsule">
-                    <i class="fa-solid fa-terminal"></i>
-                    <span data-i18n="hero_tagline">Bilgisayar Mühendisliği & Siber Güvenlik</span>
-                </div>
-
-                <h1 class="hero-title-giant">
-                    <span data-i18n="hero_greeting">Merhaba, Ben</span> <br>
-                    <span class="accent-blue">Emir Bera Soğuk</span>
-                </h1>
-
-                <div class="hero-subrole" data-i18n="hero_role_typing">
-                    Sistem Programlama • Sızma Testi & Red Team • C & Linux
-                </div>
-
-                <p class="hero-manifesto" data-i18n="hero_manifesto">
-                    Kocaeli Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. C, C++ ve Linux ortamında düşük seviyeli sistem araçları, parola deneme yazılımları ve sızma testi araçları geliştiriyorum. İşin donanıma ve işletim sistemine temas eden kısmıyla ilgileniyorum.
-                </p>
-
-                <!-- Düzensiz Asimetrik Buton Grubu -->
-                <div class="irregular-button-cluster">
-                    <button class="btn-bh-primary" onclick="copyEmailToClipboard()" title="E-postayı Kopyala">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span>emirberasoguk@proton.me</span>
-                    </button>
-
-                    <a href="Emir_Bera_Soguk_CV.pdf" download="Emir_Bera_Soguk_CV.pdf" class="btn-bh-blue" title="Doğrudan CV İndir">
-                        <i class="fa-solid fa-cloud-arrow-down"></i>
-                        <span data-i18n="btn_download_cv">CV'yi İndir</span>
-                    </a>
-
-                    <a href="https://github.com/emirberasoguk" target="_blank" rel="noopener noreferrer" class="btn-bh-white" title="GitHub">
-                        <i class="fa-brands fa-github"></i>
-                        <span>GitHub</span>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/emir-bera-soguk/" target="_blank" rel="noopener noreferrer" class="btn-bh-white" title="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Asymmetrical Bauhaus Aside Composition -->
-            <div class="hero-aside-composition">
-                <div class="aside-geo-card">
-                    <div class="aside-geo-title" data-i18n="aside_metrics_title">Mühendislik Metrikleri</div>
-                    <p style="font-size: 0.95rem; opacity: 0.9;" data-i18n="aside_metrics_desc">
-                        Kocaeli Üniversitesi Bilgisayar Mühendisliği & Red Team Güvenlik Araştırmaları.
-                    </p>
-
-                    <div class="aside-stats-grid">
-                        <div class="stat-box-bh">
-                            <div class="stat-number">10+</div>
-                            <div class="stat-label" data-i18n="metric_projects">Açık Kaynak Proje</div>
-                        </div>
-                        <div class="stat-box-bh">
-                            <div class="stat-number">C / C++</div>
-                            <div class="stat-label" data-i18n="metric_lang">Sistem & Araçlar</div>
-                        </div>
-                        <div class="stat-box-bh">
-                            <div class="stat-number">Linux</div>
-                            <div class="stat-label" data-i18n="metric_kernel">sysfs & Çekirdek API</div>
-                        </div>
-                        <div class="stat-box-bh">
-                            <div class="stat-number">KOUBK</div>
-                            <div class="stat-label" data-i18n="metric_role">Başkan Yardımcısı</div>
-                        </div>
-                    </div>
-
-                    <div class="geo-stamp">KOU / 2026</div>
-                </div>
-
-                <div class="aside-quote-box">
-                    <div class="aside-quote-title">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span data-i18n="aside_quote_title">Pratik & Staj Deneyimi</span>
-                    </div>
-                    <p class="aside-quote-text" data-i18n="aside_quote_text">
-                        Nesil Teknoloji ve SiberTim'de sızma testi stajları yaptım; Kocaeli Üniversitesi Bilgisayar Kulübü'nde (KOUBK) başkan yardımcılığı yürütüyorum.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 01 // CV DOWNLOAD SECTION -->
-        <section id="cv" style="scroll-margin-top: 100px;">
-            <div class="cv-bauhaus-banner">
-                <div class="cv-color-block" aria-hidden="true">
-                    <i class="fa-solid fa-file-pdf"></i>
-                </div>
-
-                <div class="cv-text-block">
-                    <div class="cv-tag" data-i18n="cv_verified_tag">Doğrulanmış Belge • PDF</div>
-                    <h2 class="cv-main-head" data-i18n="cv_main_title">Emir Bera Soğuk — Curriculum Vitae</h2>
-                    <p class="cv-subline" data-i18n="cv_subtitle">
-                        Teknik deneyimlerimi, projelerimi, üniversite sürecimi ve siber güvenlik sertifikasyonlarımı içeren güncel özgeçmiş dosyam.
-                    </p>
-                </div>
-
-                <div class="cv-cta-actions">
-                    <a href="Emir_Bera_Soguk_CV.pdf" download="Emir_Bera_Soguk_CV.pdf" class="btn-bh-primary" style="transform: none;" title="CV Dosyasını İndir">
-                        <i class="fa-solid fa-download"></i>
-                        <span data-i18n="btn_download_cv">CV'yi İndir (PDF)</span>
-                    </a>
-                    <a href="Emir_Bera_Soguk_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn-bh-white" title="Yeni Sekmede Aç">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        <span data-i18n="btn_preview_cv">Önizle / Aç</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 02 // PROJELER (PROJECTS) -->
-        <section id="projects" style="scroll-margin-top: 100px;">
-            <div class="bh-section-header">
-                <div class="bh-section-title-wrap">
-                    <span class="bh-section-num">01</span>
-                    <div>
-                        <h2 class="bh-section-title" data-i18n="projects_section_title">Öne Çıkan Projelerim</h2>
-                        <p style="font-size: 1rem; color: #444; margin-top: 4px;" data-i18n="projects_section_desc">
-                            Linux, C/C++, sistem araçları ve güvenlik üzerine geliştirdiğim açık kaynaklı çalışmalar.
-                        </p>
-                    </div>
-                </div>
-                <div class="bh-section-badge" data-i18n="projects_badge">10 Proje Listelendi</div>
-            </div>
-
-            <!-- Interactive Filter Buttons -->
-            <div class="projects-filter-bar" role="tablist">
-                <button class="bh-filter-btn active" data-filter="all" onclick="filterProjects('all', this)" data-i18n="filter_all">Tümü (10)</button>
-                <button class="bh-filter-btn" data-filter="c" onclick="filterProjects('c', this)" data-i18n="filter_c">C / C++ & Sistem</button>
-                <button class="bh-filter-btn" data-filter="security" onclick="filterProjects('security', this)" data-i18n="filter_sec">Siber Güvenlik</button>
-                <button class="bh-filter-btn" data-filter="java" onclick="filterProjects('java', this)" data-i18n="filter_java">Java / OOP</button>
-                <button class="bh-filter-btn" data-filter="tools" onclick="filterProjects('tools', this)" data-i18n="filter_tools">CLI & Araçlar</button>
-            </div>
-
-            <!-- 10 Bauhaus Geometric Project Cards -->
-            <div class="projects-bauhaus-grid" id="projectsGrid">
-
-                <!-- 1. Pi-Cracker -->
-                <article class="bh-card theme-yellow" data-category="c security" data-name="pi-cracker">
-                    <div>
-                        <div class="bh-card-header">
-                            <span class="bh-card-badge" data-i18n="p1_badge">C / Bash • Güvenlik</span>
-                            <div class="bh-card-icon"><i class="fa-solid fa-key"></i></div>
-                        </div>
-                        <div class="bh-card-body">
-                            <h3 class="bh-card-title" data-i18n="p1_title">Pi-Cracker</h3>
-                            <p class="bh-card-desc" data-i18n="p1_desc">
-                                Pi sayısının basamak örüntülerini ve OSINT verilerini birleştirerek hedef odaklı parola denemeleri yapan C ve Bash tabanlı pentest aracı.
-                            </p>
-                            <div class="bh-tag-cluster">
-                                <span class="bh-tag">C</span>
-                                <span class="bh-tag">Bash</span>
-                                <span class="bh-tag">Pentest</span>
-                                <span class="bh-tag">OSINT</span>
-                                <span class="bh-tag">Kriptografi</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bh-card-footer">
-                        <a href="https://github.com/emirberasoguk/Pi-Cracker" target="_blank" rel="noopener noreferrer" class="bh-inspect-btn">
-                            <span data-i18n="btn_inspect_github">GitHub'da İncele</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 2. ghelper-linux -->
-                <article class="bh-card theme-blue" data-category="c tools" data-name="ghelper-linux">
-                    <div>
-                        <div class="bh-card-header">
-                            <span class="bh-card-badge" data-i18n="p2_badge">C / Linux sysfs</span>
-                            <div class="bh-card-icon"><i class="fa-solid fa-fan"></i></div>
-                        </div>
-                        <div class="bh-card-body">
-                            <h3 class="bh-card-title" data-i18n="p2_title">ghelper-linux</h3>
-                            <p class="bh-card-desc" data-i18n="p2_desc">
-                                Linux kurulu ASUS TUF ve ROG dizüstü bilgisayarlarda fan hızlarını, GPU modlarını ve batarya şarj limitini sysfs üzerinden kontrol eden C tabanlı araç.
-                            </p>
-                            <div class="bh-tag-cluster">
-                                <span class="bh-tag">C</span>
-                                <span class="bh-tag">Linux Kernel</span>
-                                <span class="bh-tag">sysfs</span>
-                                <span class="bh-tag">Hardware Control</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bh-card-footer">
-                        <a href="https://github.com/emirberasoguk/ghelper-linux" target="_blank" rel="noopener noreferrer" class="bh-inspect-btn">
-                            <span data-i18n="btn_inspect_github">GitHub'da İncele</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 3. me-tor (MiniNotepad) -->
-                <article class="bh-card" data-category="tools" data-name="me-tor">
-                    <div>
-                        <div class="bh-card-header">
-                            <span class="bh-card-badge" data-i18n="p3_badge">C# / .NET 10</span>
-                            <div class="bh-card-icon"><i class="fa-solid fa-pen-to-square"></i></div>
-                        </div>
-                        <div class="bh-card-body">
-                            <h3 class="bh-card-title" data-i18n="p3_title">me-tor (MiniNotepad)</h3>
-                            <p class="bh-card-desc" data-i18n="p3_desc">
-                                .NET 10 ile yazdığım, LIFO yığıtı mantığıyla çalışan çok adımlı geri alma/yineleme desteği bulunan VIM esintili terminal metin editörü.
-                            </p>
-                            <div class="bh-tag-cluster">
-                                <span class="bh-tag">C#</span>
-                                <span class="bh-tag">.NET 10</span>
-                                <span class="bh-tag">CLI</span>
-                                <span class="bh-tag">LIFO Stack</span>
-                                <span class="bh-tag">VIM Tarzı</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bh-card-footer">
-                        <a href="https://github.com/Leylakhalilova/Prolab-2" target="_blank" rel="noopener noreferrer" class="bh-inspect-btn">
-                            <span data-i18n="btn_inspect_github">GitHub'da İncele</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 4. InstaVault -->
-                <article class="bh-card theme-yellow" data-category="security tools" data-name="instavault">
-                    <div>
-                        <div class="bh-card-header">
-                            <span class="bh-card-badge" data-i18n="p4_badge">Python / Gizlilik</span>
-                            <div class="bh-card-icon"><i class="fa-solid fa-vault"></i></div>
-                        </div>
-                        <div class="bh-card-body">
-                            <h3 class="bh-card-title" data-i18n="p4_title">InstaVault</h3>
-                            <p class="bh-card-desc" data-i18n="p4_desc">
-                                Instagram veri dökümlerini tamamen çevrimdışı ortamda ayrıştırıp etkileşim istatistikleri ve takipçi hareketleri sunan Python tabanlı yerel analiz aracı.
-                            </p>
-                            <div class="bh-tag-cluster">
-                                <span class="bh-tag">Python</span>
-                                <span class="bh-tag">Privacy</span>
-                                <span class="bh-tag">Security</span>
-                                <span class="bh-tag">Offline Vault</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bh-card-footer">
-                        <a href="https://github.com/emirberasoguk/InstaVault" target="_blank" rel="noopener noreferrer" class="bh-inspect-btn">
-                            <span data-i18n="btn_inspect_github">GitHub'da İncele</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 5. veritabani-calisma-simulasyonu -->
-                <article class="bh-card" data-category="tools" data-name="vtys-sim">
-                    <div>
-                        <div class="bh-card-header">
-                            <span class="bh-card-badge" data-i18n="p5_badge">Python / SQL</span>
-                            <div class="bh-card-icon"><i class="fa-solid fa-database"></i></div>
-                        </div>
-                        <div class="bh-card-body">
-                            <h3 class="bh-card-title" data-i18n="p5_title">VTYS Simülatörü</h3>
-                            <p class="bh-card-desc" data-i18n="p5_desc">
-                                İnteraktif SQL denemeleri, 3NF/BCNF normalizasyon hesapları ve disk I/O sıralama maliyeti analizleri sunan terminal tabanlı veritabanı simülatörü.
-                            </p>
-                            <div class="bh-tag-cluster">
-                                <span class="bh-tag">Python</span>
-                                <span class="bh-tag">SQLite</span>
-                                <span class="bh-tag">Normalizasyon</span>
-                                <span class="bh-tag">Disk IO</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bh-card-footer">
-                        <a href="https://github.com/emirberasoguk/veritabani-calisma-simulasyonu" target="_blank" rel="noopener noreferrer" class="bh-inspect-btn">
-                            <span data-i18n="btn_inspect_github">GitHub'da İncele</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 6. C-ryptFile -->
-                <article class="bh-card theme-blue" data-category="c security" data-name="cryptfile">
-                    <div>
-                        <div class="bh-card-header">
-                            <span class="bh-card-badge" data-i18n="p6_badge">C • Kripto & Sıkıştırma</span>
-                            <div class="bh-card-icon"><i class="fa-solid fa-file-shield"></i></div>
-                        </div>
-                        <div class="bh-card-body">
-                            <h3 class="bh-card-title" data-i18n="p6_title">C-ryptFile</h3>
-                            <p class="bh-card-desc" data-i18n="p6_desc">
-                                Huffman ağacı ve bit seviyesinde manipülasyonla dosyaları aynı anda hem sıkıştıran hem de şifreleyen C tabanlı konsol uygulaması.
-                            </p>
-                            <div class="bh-tag-cluster">
-                                <span class="bh-tag">C</span>
-                                <span class="bh-tag">Huffman Ağacı</span>
-                                <span class="bh-tag">Bit Manipülasyonu</span>
-                                <span class="bh-tag">Kriptografi</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bh-card-footer">
-                        <a href="https://github.com/emirberasoguk/C-ryptFile" target="_blank" rel="noopener noreferrer" class="bh-inspect-btn">
-                            <span data-i18n="btn_inspect_github">GitHub'da İncele</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 7. LidarRansac-C -->
-                <article class="bh-card" data-category="c" data-name="lidarransac">
-                    <div>
-                        <div class="bh-card-header">
-                            <span class="bh-card-badge" data-i18n="p7_badge">C • Geometri Algoritmaları</span>
-                            <div class="bh-card-icon"><i class="fa-solid fa-satellite-dish"></i></div>
-                        </div>
-                        <div class="bh-card-body">
-                            <h3 class="bh-card-title" data-i18n="p7_title">LidarRansac-C</h3>
-                            <p class="bh-card-desc" data-i18n="p7_desc">
-                                2D LIDAR nokta bulutu verilerinden gürültüyü temizleyip doğruları tespit etmek için C ile sıfırdan yazdığım RANSAC algoritması uygulaması.
-                            </p>
-                            <div class="bh-tag-cluster">
-                                <span class="bh-tag">C</span>
-                                <span class="bh-tag">RANSAC</span>
-                                <span class="bh-tag">LIDAR</span>
-                                <span class="bh-tag">Nokta Bulutu</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bh-card-footer">
-                        <a href="https://github.com/emirberasoguk/LidarRansac-C" target="_blank" rel="noopener noreferrer" class="bh-inspect-btn">
-                            <span data-i18n="btn_inspect_github">GitHub'da İncele</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 8. TheLastGarage -->
-                <article class="bh-card theme-yellow" data-category="java" data-name="thelastgarage">
-                    <div>
-                        <div class="bh-card-header">
-                            <span class="bh-card-badge" data-i18n="p8_badge">Java / LibGDX</span>
-                            <div class="bh-card-icon"><i class="fa-solid fa-chess-rook"></i></div>
-                        </div>
-                        <div class="bh-card-body">
-                            <h3 class="bh-card-title" data-i18n="p8_title">TheLastGarage</h3>
-                            <p class="bh-card-desc" data-i18n="p8_desc">
-                                LibGDX ve Java ile nesne yönelimli mimaride geliştirdiğim, masaüstü ve Android uyumlu zombi temalı kule savunma oyunu.
-                            </p>
-                            <div class="bh-tag-cluster">
-                                <span class="bh-tag">Java</span>
-                                <span class="bh-tag">LibGDX</span>
-                                <span class="bh-tag">OOP Mimarisi</span>
-                                <span class="bh-tag">Oyun Motoru</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bh-card-footer">
-                        <a href="https://github.com/emirberasoguk/TheLastGarage" target="_blank" rel="noopener noreferrer" class="bh-inspect-btn">
-                            <span data-i18n="btn_inspect_github">GitHub'da İncele</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 9. Citation Graph Visualizer -->
-                <article class="bh-card" data-category="java" data-name="citationgraph">
-                    <div>
-                        <div class="bh-card-header">
-                            <span class="bh-card-badge" data-i18n="p9_badge">Java / JavaFX</span>
-                            <div class="bh-card-icon"><i class="fa-solid fa-circle-nodes"></i></div>
-                        </div>
-                        <div class="bh-card-body">
-                            <h3 class="bh-card-title" data-i18n="p9_title">Citation Graph Visualizer</h3>
-                            <p class="bh-card-desc" data-i18n="p9_desc">
-                                Makale ve yazar ilişkilerini graf algoritmalarıyla (BFS, Dijkstra) işleyip JavaFX arayüzünde görselleştiren masaüstü uygulaması.
-                            </p>
-                            <div class="bh-tag-cluster">
-                                <span class="bh-tag">Java</span>
-                                <span class="bh-tag">JavaFX</span>
-                                <span class="bh-tag">Graf Teorisi</span>
-                                <span class="bh-tag">Görselleştirme</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bh-card-footer">
-                        <a href="https://github.com/HopeLAB-dev/Prolab-3" target="_blank" rel="noopener noreferrer" class="bh-inspect-btn">
-                            <span data-i18n="btn_inspect_github">GitHub'da İncele</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- 10. dotfiles -->
-                <article class="bh-card theme-blue" data-category="tools" data-name="dotfiles">
-                    <div>
-                        <div class="bh-card-header">
-                            <span class="bh-card-badge" data-i18n="p10_badge">Linux • Hyprland</span>
-                            <div class="bh-card-icon"><i class="fa-solid fa-sliders"></i></div>
-                        </div>
-                        <div class="bh-card-body">
-                            <h3 class="bh-card-title" data-i18n="p10_title">dotfiles</h3>
-                            <p class="bh-card-desc" data-i18n="p10_desc">
-                                Kendi Linux iş akışım için kullandığım Hyprland, Neovim (Lua), Kitty terminal ve kabuk betikleri yapılandırmalarım.
-                            </p>
-                            <div class="bh-tag-cluster">
-                                <span class="bh-tag">Linux</span>
-                                <span class="bh-tag">Hyprland</span>
-                                <span class="bh-tag">Neovim (Lua)</span>
-                                <span class="bh-tag">Kitty</span>
-                                <span class="bh-tag">Bash/Zsh</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bh-card-footer">
-                        <a href="https://github.com/emirberasoguk/dotfiles" target="_blank" rel="noopener noreferrer" class="bh-inspect-btn">
-                            <span data-i18n="btn_inspect_github">GitHub'da İncele</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- 03 // SKILLS & EXPERTISE: 3 GRAPHIC PILLARS -->
-        <section id="skills" style="scroll-margin-top: 100px;">
-            <div class="bh-section-header">
-                <div class="bh-section-title-wrap">
-                    <span class="bh-section-num">02</span>
-                    <div>
-                        <h2 class="bh-section-title" data-i18n="skills_section_title">Teknoloji & Yetkinlikler</h2>
-                        <p style="font-size: 1rem; color: #444; margin-top: 4px;" data-i18n="skills_section_desc">
-                            Aktif olarak kod geliştirdiğim programlama dilleri, kütüphaneler ve sistem araçları.
-                        </p>
-                    </div>
-                </div>
-                <div class="bh-section-badge" data-i18n="skills_badge">Mühendislik Altyapısı</div>
-            </div>
-
-            <div class="skills-bauhaus-grid">
-                <!-- Pillar 1: Sistem & Programlama -->
-                <div class="skill-pillar">
-                    <div class="pillar-header blue">
-                        <span class="bh-card-badge">01 // KATMAN</span>
-                        <h3 class="pillar-title" data-i18n="skill_col1_title">Sistem & Programlama</h3>
-                    </div>
-                    <div class="pillar-body">
-                        <div class="skill-item-block">
-                            <span>C / C++</span>
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>Python</span>
-                            <i class="fa-brands fa-python"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>Java (OOP & Engine)</span>
-                            <i class="fa-brands fa-java"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>C# (.NET 10)</span>
-                            <i class="fa-solid fa-hashtag"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>Bash & POSIX Shell</span>
-                            <i class="fa-solid fa-terminal"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>SQL & SQLite</span>
-                            <i class="fa-solid fa-database"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pillar 2: Güvenlik & Algoritma -->
-                <div class="skill-pillar">
-                    <div class="pillar-header yellow">
-                        <span class="bh-card-badge">02 // KATMAN</span>
-                        <h3 class="pillar-title" data-i18n="skill_col2_title">Güvenlik & Algoritmalar</h3>
-                    </div>
-                    <div class="pillar-body">
-                        <div class="skill-item-block">
-                            <span>Siber Güvenlik & Pentest</span>
-                            <i class="fa-solid fa-shield-cat"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>OSINT & Keşif</span>
-                            <i class="fa-solid fa-fingerprint"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>Kriptografi & Huffman Ağacı</span>
-                            <i class="fa-solid fa-lock"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>Graf Algoritmaları (BFS/Dijkstra)</span>
-                            <i class="fa-solid fa-diagram-project"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>RANSAC & Sayısal Yöntemler</span>
-                            <i class="fa-solid fa-chart-line"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>Tersine Mühendislik Temelleri</span>
-                            <i class="fa-solid fa-microchip"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pillar 3: Ortam & Geliştirici Araçları -->
-                <div class="skill-pillar">
-                    <div class="pillar-header white">
-                        <span class="bh-card-badge">03 // KATMAN</span>
-                        <h3 class="pillar-title" data-i18n="skill_col3_title">Ortam & Araçlar</h3>
-                    </div>
-                    <div class="pillar-body">
-                        <div class="skill-item-block">
-                            <span>GNU/Linux (Arch & TUF)</span>
-                            <i class="fa-brands fa-linux"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>Git & GitHub CLI</span>
-                            <i class="fa-brands fa-git-alt"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>Neovim & Vim (Lua)</span>
-                            <i class="fa-solid fa-keyboard"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>Linux sysfs & Hardware API</span>
-                            <i class="fa-solid fa-fan"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>GDB & Valgrind Analizi</span>
-                            <i class="fa-solid fa-bug"></i>
-                        </div>
-                        <div class="skill-item-block">
-                            <span>Wireshark Ağ Analizi</span>
-                            <i class="fa-solid fa-network-wired"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 04 // ABOUT: ASYMMETRICAL STORY PANELS -->
-        <section id="about" style="scroll-margin-top: 100px;">
-            <div class="bh-section-header">
-                <div class="bh-section-title-wrap">
-                    <span class="bh-section-num">03</span>
-                    <div>
-                        <h2 class="bh-section-title" data-i18n="about_section_title">Hakkımda & Odaklandığım Alanlar</h2>
-                        <p style="font-size: 1rem; color: #444; margin-top: 4px;" data-i18n="about_section_desc">
-                            Sistem programlama ve siber güvenlik tarafındaki pratik çalışmalarım.
-                        </p>
-                    </div>
-                </div>
-                <div class="bh-section-badge" data-i18n="about_badge">Deneyim</div>
-            </div>
-
-            <div class="about-bauhaus-duo">
-                <div class="about-panel panel-left">
-                    <span class="about-panel-tag"><i class="fa-solid fa-terminal"></i> <span data-i18n="about_card1_tag">Sistem Programlama</span></span>
-                    <h3 class="about-panel-title" data-i18n="about_card1_title">Düşük Seviye Sistem Araçları</h3>
-                    <p class="about-panel-p" data-i18n="about_card1_desc">
-                        C ve C++ ile çalışırken bellek yönetimi ve sistem çağrıları (sysfs, POSIX) üzerinde kod yazıyorum. Fan kontrolünden dosya sıkıştırma ve şifrelemeye kadar doğrudan işletim sistemi arayüzleriyle çalışan araçlar geliştiriyorum.
-                    </p>
-                </div>
-
-                <div class="about-panel panel-right">
-                    <span class="about-panel-tag"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="about_card2_tag">Güvenlik & Ağ</span></span>
-                    <h3 class="about-panel-title" data-i18n="about_card2_title">Sızma Testi ve Zafiyet Analizi</h3>
-                    <p class="about-panel-p" data-i18n="about_card2_desc">
-                        SiberTim ve Nesil Teknoloji stajlarımda sızma testleri, kurumsal ağ keşfi, web zafiyet analizleri ve Wi-Fi güvenliği üzerine çalıştım. Yazdığım araçlarda girdi doğrulaması ve yetki sınırlarını baştan hesaba katıyorum.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 05 // CONTACT: HERO BAUHAUS POSTER -->
-        <section id="contact" style="scroll-margin-top: 100px;">
-            <div class="contact-bauhaus-poster">
-                <div class="contact-geo-circle" aria-hidden="true"></div>
-
-                <div class="cv-tag" style="background: var(--bh-black); margin-bottom: 14px;" data-i18n="contact_badge">04 // BAĞLANTI & İLETİŞİM</div>
-                <h2 class="contact-title-huge" data-i18n="contact_title">
-                    Birlikte Yeni Projeler <br>
-                    İnşa Edelim.
-                </h2>
-                <p class="contact-lead" data-i18n="contact_desc">
-                    Sistem programlama, siber güvenlik, açık kaynak katkıları veya staj/iş olanakları için doğrudan iletişime geçebilirsiniz.
-                </p>
-
-                <div class="contact-actions-row">
-                    <button class="btn-contact-email" onclick="copyEmailToClipboard()" title="E-Postayı Kopyala">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span>emirberasoguk@proton.me</span>
-                        <span style="font-size: 0.75rem; background: var(--bh-yellow); padding: 2px 6px; border: 1.5px solid var(--bh-black); color: var(--bh-black);" id="copyBadge">KOPYALA</span>
-                    </button>
-
-                    <a href="https://www.linkedin.com/in/emir-bera-soguk/" target="_blank" rel="noopener noreferrer" class="btn-bh-white" style="font-size: 1rem; padding: 16px 24px;" title="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                        <span>LinkedIn</span>
-                    </a>
-
-                    <a href="https://github.com/emirberasoguk" target="_blank" rel="noopener noreferrer" class="btn-bh-white" style="font-size: 1rem; padding: 16px 24px;" title="GitHub">
-                        <i class="fa-brands fa-github"></i>
-                        <span>GitHub</span>
-                    </a>
-
-                    <a href="tel:+905423774330" class="btn-bh-white" style="font-size: 1rem; padding: 16px 24px;" title="Telefon">
-                        <i class="fa-solid fa-phone"></i>
-                        <span>+90 542 377 43 30</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Bauhaus Footer -->
-    <footer class="bauhaus-footer">
-        <div class="footer-inner">
-            <div>
-                <strong data-i18n="footer_tag">EMİR BERA SOĞUK • SİSTEM PROGRAMLAMA & SİBER GÜVENLİK</strong>
-            </div>
-            <div data-i18n="footer_copy">
-                &copy; 2026 TÜM HAKLARI SAKLIDIR.
-            </div>
-            <div>
-                <a href="#hero" style="border-bottom: 2px solid var(--bh-black);" data-i18n="footer_back_top">BAŞA DÖN ↑</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Bauhaus Destroy This Website Floating Badge -->
-    <aside class="destroy-badge-wrap" aria-label="Eğlence">
-        <a href="https://destroy.spritefusion.com/?from=badge&url=emirberasoguk.github.io" target="_blank" rel="noopener noreferrer" class="destroy-badge-bh" title="Bu siteyi parçala!">
-            <div class="destroy-bh-inner">
-                <span class="destroy-bh-indicator" title="İnteraktif"></span>
-                <img src="https://destroy.spritefusion.com/badge-light.svg" alt="Destroy this website" width="160" height="36" loading="lazy">
-            </div>
-        </a>
-    </aside>
-
-    <!-- Tactile Bauhaus Toast Notification -->
-    <div class="bh-toast" id="bhToast" role="alert" aria-live="polite">
-        <i class="fa-solid fa-circle-check" style="color: var(--bh-yellow);"></i>
-        <span id="toastMessage">E-posta adresi panoya kopyalandı!</span>
+  </section>
+  <div id="isler"></div>
+  <section class="bant duz" id="yol" data-motif="yol" style="--z:#1a1012">
+    <h2>Çözgü</h2>
+    <p>Kilimi ayakta tutan boyuna iplikler. Her şerit bir iş, uzunluğu orada geçen ay sayısı.</p>
+    <div class="yillar" id="yillar"></div>
+    <div id="roller"></div>
+  </section>
+  <section class="bant duz" id="iplik" data-motif="kenar" style="--z:#efa91b;--m:#1a1012">
+    <h2>İplik</h2>
+    <p>Elimin altındaki renkler. Kilimde zemin rengi, projenin yazıldığı dili gösterir.</p>
+    <div class="iplikler" id="iplikler"></div>
+  </section>
+  <section class="bant son" id="iletisim" data-motif="agac" style="--z:#1b2a5e">
+    <div class="yazi">
+      <h2>Senin motifin</h2>
+      <p class="kisa">Bir kelime yaz; Huffman ağacı hayat ağacı olarak dokunsun.</p>
+      <label class="gorunmez" for="kelime">Dokunacak kelime</label>
+      <input id="kelime" maxlength="18" value="EMİR BERA SOĞUK" autocomplete="off" spellcheck="false">
+      <p class="desen" id="agacnot"></p>
+      <dl>
+        <dd><a href="mailto:emirberasoguk@proton.me">emirberasoguk@proton.me</a></dd>
+        <dd><a href="https://www.linkedin.com/in/emir-bera-soguk/">LinkedIn</a></dd>
+        <dd><a href="https://github.com/emirberasoguk">GitHub</a></dd>
+      </dl>
     </div>
+    <div class="motif"></div>
+  </section>
+  <div class="tezgah" id="tezgah" aria-hidden="true"><div class="mekik" id="mekik"></div></div>
+</main>
+<div class="sacak" aria-hidden="true"></div>
+<footer><span>Emir Bera Soğuk, Kocaeli</span></footer>
+<nav aria-label="Bölümler"><a href="#ust">Baş</a><a href="#isler">Projeler</a><a href="#yol">Yol</a><a href="#iplik">İplik</a><a href="#iletisim">İletişim</a></nav>
 
-    <!-- i18n Engine -->
-    <script src="i18n.js"></script>
+<script src="ortak/veri.js"></script>
+<script src="ortak/tarama.js"></script>
+<script>
+{
+// ---------- iplikler ----------
+const RENK=['#b01f2e','#1b2a5e','#efa91b','#1d6a58','#3a1533','#f5ebd6','#1a1012','#d4531a','#e2728b','#6fb0c8','#7c1420','#31458c'];
+const [KIR,LAC,SAF,YES,PAT,YUN,SIY,TUR,PEM,GOK,BOR,MAV]=RENK.keys();
+const RGB=RENK.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+const $=s=>document.querySelector(s), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const azHareket=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let U=6;
+const rastgele=s=>()=>((s=Math.imul(s^s>>>15,s|1),s^=s+Math.imul(s^s>>>7,s|61),(s^s>>>14)>>>0)/4294967296);
 
-    <!-- Interactive Scripts -->
-    <script>
-        // 1. Dynamic Project Filtering
-        function filterProjects(category, btnElement) {
-            const filterBtns = document.querySelectorAll('.bh-filter-btn');
-            filterBtns.forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
+// ---------- proje bantları ----------
+const BANT=[
+ ['retroproc',TUR,'Muska. Bu desen gerçek bir 8086 programının baytları: her satır bir bayt, her düğüm bir bit, dört yana aynalanmış. Program ekrana adımı yazdırıyor.'],
+ ['willitboot',YES,'Kurt ağzı. Soldaki dişler çekirdek, sağdakiler sürücü. Kurdu sürüden uzak tutan bu motif, dişler birbirine oturunca çalışır.'],
+ ['hotspotd',SAF,'Tarak. Her diş bir WiFi kanalı. Uzun dişlerden yayın yapılabilir, kısalarda yasak; kırmızı olan, aracı yazmama yol açan 48. kanal.'],
+ ['lwh',PAT,'Yama. Başkasının dokuduğu koca bir kilimde tek bir kopuk düğüm vardı. Bulup ördüm.'],
+ ['picracker',LAC,'Göz. π’nin basamakları soldan sağa: her baklava bir basamak, halkası basamak kadar açık.'],
+ ['lidar',LAC,'Su yolu. Robotun gördüğü odanın 354 ölçümü. Renkli düğümler, RANSAC’ın bu sayfada bulduğu duvarlar.'],
+ ['omarchy',PAT,'Sandıklı. Pencereler gibi ikiye bölüne bölüne yerleşmiş 19 kutu; projedeki 19 yardımcı betik.'],
+ ['metor',KIR,'Merdiven. Geri alma yığıtı: her tuş basamağı yükseltir, her geri alma indirir.'],
+ ['garage',BOR,'Yol. Düşmanların oyundaki gerçek rotası ve kulelerin kurulabildiği yedi nokta.']
+];
+const isler=$('#isler');
+BANT.forEach(([id,z,desen])=>{
+ const p=EBS.p[id], s=el('section','bant is');s.dataset.motif=id;s.style.setProperty('--z',RENK[z]);s.dataset.z=z;
+ if(z===SAF)s.style.setProperty('--m',RENK[SIY]);
+ const y=el('div','yazi'),h=el('h2','',p.ad);y.append(h,el('p','kisa',p.kisa),el('p','uzun',p.uzun),el('p','desen',desen));
+ if(id==='willitboot'){const b=el('button','','Uymayan sürücü gelsin');b.type='button';b.onclick=()=>{bozuk=!bozuk;b.textContent=bozuk?'Uyan sürücü gelsin':'Uymayan sürücü gelsin';doku(s)};y.append(b)}
+ const g=el('div','bag'),a=el('a','',id==='lwh'?'PR #532':'Kaynak kodu');a.href=p.url;g.append(a);
+ if(p.demo){const d=el('a','','Tarayıcıda dene');d.href=p.demo;g.append(d)}
+ g.append(el('span','',p.dil.join(', ')));g.lastChild.style.padding='10px 0';y.append(g);
+ s.append(el('div','motif'),y);isler.append(s);
+});
+let bozuk=false;
 
-            const cards = document.querySelectorAll('.bh-card');
-            cards.forEach(card => {
-                const cardCat = card.getAttribute('data-category') || '';
-                if (category === 'all' || cardCat.includes(category)) {
-                    card.style.display = 'flex';
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(12px)';
-                    setTimeout(() => {
-                        card.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
-                        card.style.opacity = '1';
-                        card.style.transform = '';
-                    }, 20);
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
+// ---------- yol ----------
+const ay=s=>{const[y,m]=s.split('-');return y*12+ +m-1}, AY0=ay('2024-08'), AY1=ay('2027-01'), simdi=ay('2026-12');
+const yuz=a=>(a-AY0)/(AY1-AY0)*100;
+[2025,2026].forEach(y=>{const s=el('span','',y);s.style.left=yuz(ay(y+'-01'))+'%';$('#yillar').append(s)});
+{const s=el('span','','Ağu 2024');s.style.left=0;if(innerWidth>600)$('#yillar').append(s)}
+const RR=[KIR,SAF,GOK,YES,TUR,PEM];
+EBS.yol.forEach((r,i)=>{
+ const d=el('div','rol'),s=el('div','serit'),b=ay(r.bas),t=Math.min(r.bit?ay(r.bit)+1:AY1,AY1);
+ s.style.marginLeft=yuz(b)+'%';s.style.width=yuz(t)-yuz(b)+'%';s.dataset.r=RR[i];
+ const bas=el('div','bas');bas.append(el('b','',r.yer),el('span','',r.is));
+ d.append(s,bas,el('p','',r.not));$('#roller').append(d);
+});
+Object.entries(EBS.yetenek).forEach(([k,v])=>{const d=el('div');d.append(el('h3','',k),el('p','',v.join(', ')));$('#iplikler').append(d)});
 
-        // 2. Tactile Clipboard Copy
-        function copyEmailToClipboard() {
-            const email = 'emirberasoguk@proton.me';
-            navigator.clipboard.writeText(email).then(() => {
-                showToast('E-posta kopyalandı: ' + email);
-                const badge = document.getElementById('copyBadge');
-                if (badge) {
-                    badge.textContent = 'KOPYALANDI!';
-                    badge.style.background = '#00ff66';
-                    setTimeout(() => {
-                        badge.textContent = 'KOPYALA';
-                        badge.style.background = 'var(--bh-yellow)';
-                    }, 2200);
-                }
-            }).catch(() => {
-                window.location.href = 'mailto:' + email;
-            });
-        }
+// ---------- dokuma ızgarası ----------
+class Izgara{
+ constructor(w,h,z){this.w=w;this.h=h;this.d=new Uint8Array(w*h).fill(z);this.a=[0,0,w,h]}
+ n(x,y,c){x|=0;y|=0;const a=this.a;if(x>=a[0]&&y>=a[1]&&x<a[2]&&y<a[3])this.d[y*this.w+x]=c}
+ k(x,y,w,h,c){for(let j=y|0;j<(y|0)+h;j++)for(let i=x|0;i<(x|0)+w;i++)this.n(i,j,c)}
+ baklava(cx,cy,r,f){for(let y=-r;y<=r;y++)for(let x=-r+Math.abs(y);x<=r-Math.abs(y);x++){const c=f(Math.abs(x)+Math.abs(y),x,y);if(c!=null)this.n(cx+x,cy+y,c)}}
+ kenar(y){ // iki bant arasındaki su yolu
+  for(let x=0;x<this.w;x++){const t=(x+ (this.w>>1))%12,a=t<6?t:11-t;
+   this.n(x,y,SIY);this.n(x,y+7,SIY);for(let j=1;j<7;j++)this.n(x,y+j,j-1<=a?(j-1===a?SIY:YUN):(j===a+2?SIY:KIR))}}
+}
+const uzaklik=(w,h,kaynak)=>{const d=new Int16Array(w*h).fill(9999);kaynak(d);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(x)d[i]=Math.min(d[i],d[i-1]+1);if(y)d[i]=Math.min(d[i],d[i-w]+1)}
+ for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;if(x<w-1)d[i]=Math.min(d[i],d[i+1]+1);if(y<h-1)d[i]=Math.min(d[i],d[i+w]+1)}
+ return d};
 
-        function showToast(msg) {
-            const toast = document.getElementById('bhToast');
-            const toastMsg = document.getElementById('toastMessage');
-            if (!toast || !toastMsg) return;
+// ---------- motifler: g=ızgara, b={x,y,w,h} düğüm cinsinden alan ----------
+const HARF={E:'#######/#######/##...../##...../######./##...../##...../#######/#######',M:'##.....##/###...###/####.####/#########/##.###.##/##..#..##/##.....##/##.....##/##.....##','İ':'####/####/.##./.##./.##./.##./.##./####/####',R:'######./#######/##...##/##...##/#######/######./##.##../##..##./##...##',B:'######./#######/##...##/##..##./######./##..##./##...##/#######/######.',A:'...#.../..###../.##.##./##...##/##...##/#######/#######/##...##/##...##',S:'.######/#######/##...../###..../.#####./....###/.....##/#######/######.',O:'..###../.#####./##...##/##...##/##...##/##...##/##...##/.#####./..###..','Ğ':'..#####/.######/##...../##...../##..###/##..###/##...##/.######/..#####',U:'##...##/##...##/##...##/##...##/##...##/##...##/##...##/.#####./..###..',K:'##...##/##..##./##.##../####.../###..../####.../##.##../##..##./##...##'};
+const UST={'İ':['.##.','.##.'],'Ğ':['.#...#.','..###..']};
+const satirW=s=>[...s].reduce((a,c)=>a+(c===' '?3:HARF[c].indexOf('/')+2),-2);
+const HALKA=[SIY,SAF,SAF,SIY,LAC,LAC,LAC,SIY,YUN,SIY,YES,YES,YES,SIY,TUR,TUR,SIY,KIR,KIR,KIR,KIR,KIR,SIY,PEM,PEM,SIY,LAC,LAC,LAC,LAC,SIY,YUN,SIY,KIR,KIR,KIR,KIR,KIR,KIR];
+const imlec={x:-99,y:-99};
+const PI=(n=>{const a=[];let q=1n,r=0n,t=1n,k=1n,m=3n,x=3n;while(a.length<n){if(4n*q+r-t<m*t){a.push(+String(m));const nr=10n*(r-m*t);m=10n*(3n*q+r)/t-10n*m;q*=10n;r=nr}else{const nr=(2n*q+r)*x,nn=(q*(7n*k)+2n+r*x)/(t*x);q*=k;t*=x;x+=2n;k+=1n;m=nn;r=nr}}return a})(400);
+const COM='b409ba1701cd21b90500b402b22acd21e2f8b8004ccd21454d4952204245524120534f47554b24'.match(/../g).map(h=>parseInt(h,16));
 
-            toastMsg.textContent = msg;
-            toast.classList.add('show');
+const M={
+ ad(g,b,s){
+  const sat=g.w>=150?['EMİR BERA','SOĞUK']:['EMİR','BERA','SOĞUK'], enk=Math.max(...sat.map(satirW));
+  const not=s.querySelector('.not'),alt=not.offsetTop/U|0;
+  const o=Math.max(1,Math.min(Math.floor((g.w-8)/enk),Math.floor((alt-10)/(sat.length*13+1))));
+  const H=(sat.length*12+(sat.length-1)*2)*o; let y0=Math.max(4,(alt-H)/2|0);
+  const maske=new Uint8Array(g.w*g.h);
+  sat.forEach((t,i)=>{let x=(g.w-satirW(t)*o)/2|0;const y=y0+(i*14+3)*o;
+   for(const c of t){if(c===' '){x+=3*o;continue}const r=HARF[c].split('/');
+    [...(UST[c]||[]).map((q,j)=>[q,j-3]),...r.map((q,j)=>[q,j])].forEach(([q,j])=>[...q].forEach((v,k)=>{if(v==='#')for(let a=0;a<o;a++)for(let e=0;e<o;e++){const X=x+k*o+a,Y=y+j*o+e;if(X>=0&&X<g.w&&Y>=0&&Y<g.h)maske[Y*g.w+X]=1}}));
+    x+=(r[0].length+2)*o}});
+  const nx=(not.offsetLeft/U|0)-1,ny=alt-1,nw=Math.ceil(not.offsetWidth/U)+2,nh=Math.ceil(not.offsetHeight/U)+2;
+  const d=uzaklik(g.w,g.h,d=>{maske.forEach((v,i)=>{if(v)d[i]=0});
+   for(let y=ny;y<ny+nh;y++)for(let x=nx;x<nx+nw;x++)if(x>=0&&x<g.w&&y>=0&&y<g.h)d[y*g.w+x]=0;
+   if(imlec.x>=0&&imlec.x<g.w&&imlec.y>=0&&imlec.y<g.h)d[imlec.y*g.w+imlec.x]=0});
+  for(let i=0;i<d.length;i++)g.d[i]=maske[i]?YUN:d[i]?HALKA[(d[i]-1)%HALKA.length]:KIR;
+ },
+ retroproc(g,b){
+  const o=b.w>90?3:2,T=17*o;let k=0;
+  for(let y=b.y+2;y<b.y+b.h;y+=T)for(let x=b.x+2;x<b.x+b.w;x+=T,k++){
+   const grup=k%4,zem=[SIY,LAC,PAT,BOR][(k+(k/4|0))%4],on=[YUN,SAF,YUN,SAF][(k+(k/4|0))%4];g.k(x,y,16*o,16*o,zem);
+   for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(COM[grup*8+r]>>(7-c)&1)for(const[X,Y]of[[c,r],[15-c,r],[c,15-r],[15-c,15-r]])g.k(x+X*o,y+Y*o,o,o,on);
+  }},
+ willitboot(g,b){
+  const N=6,dh=Math.floor((b.h-10)/N),orta=b.x+(b.w>>1),L=Math.min(b.w*.36|0,48);
+  for(let i=0;i<N;i++){const y=b.y+5+i*dh,h=dh>>1,ko=bozuk&&i===3;
+   // sol çene: çekirdek
+   for(let j=0;j<dh;j++){const t=Math.abs(j-h)/h, u=Math.round((1-t)*L/2)*1;
+    for(let x=b.x;x<orta-L/2+u*2;x++){const q=orta-L/2+u*2-x;g.n(x,y+j,q<2?SIY:q<6?YUN:q<8?SIY:q<14?SAF:q<16?SIY:((q/6|0)%2?KIR:SIY))}
+    const kay=ko?14:0;
+    for(let x=b.x+b.w-1;x>=orta-L/2+u*2+1+kay;x--){const q=x-(orta-L/2+u*2+kay);g.n(x,y+j,q<2?SIY:q<6?(ko?KIR:GOK):q<8?SIY:q<14?(ko?TUR:LAC):q<16?SIY:((q/6|0)%2?LAC:SIY))}
+   }}},
+ hotspotd(g,b){
+  const K=[...Array(14).keys()].map(i=>i+1).concat([36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128,132,136,140,144,149,153,157,161,165]);
+  const ac=c=>c<=13||c>=149, a=Math.max(2,Math.floor(b.w/K.length)),x0=b.x+(b.w-a*K.length>>1),ust=b.y+8,U1=b.h-20;
+  g.k(b.x,ust,b.w,3,SIY);g.k(b.x,ust+3,b.w,5,KIR);g.k(b.x,ust+8,b.w,2,SIY);
+  K.forEach((c,i)=>{const h=(ac(c)?.86:c===48?.62:.24)*U1|0,w=Math.max(1,a-1);
+   for(let y=0;y<h;y++){const uc=h-y, bas=y>>3;g.k(x0+i*a,ust+10+y,w,1,c===48?KIR:uc<4?SIY:ac(c)?((bas+i)%3===0?YES:(bas+i)%3===1?LAC:YUN):SIY)}});
+ },
+ lwh(g,b){
+  const T=18,mx=b.x+(Math.floor(b.w*.62/T))*T+9,my=b.y+Math.floor(b.h*.42/T)*T+9;
+  for(let y=b.y+9;y<b.y+b.h+9;y+=T)for(let x=b.x+9;x<b.x+b.w+9;x+=T){const ben=x===mx&&y===my;
+   g.baklava(x,y,8,(d,i,j)=>{const yildiz=Math.abs(Math.abs(i)-Math.abs(j))<2;
+    if(ben)return d>6?YUN:d>4?SAF:d>2?KIR:YUN;return d===8?KIR:d>5?(yildiz?TUR:null):d>3?KIR:d>1?null:SAF})}
+  for(let k=0;k<46;k++){g.n(mx+9+k*.5,my-9-k*.35,YUN)}
+ },
+ picracker(g,b){
+  const R=8,T=17;let k=0;
+  for(let y=b.y+R+2;y<b.y+b.h+R;y+=T)for(let x=b.x+R+2;x<b.x+b.w+R;x+=T){const n=PI[k++%PI.length],c=[YUN,SAF,KIR,GOK,TUR,PEM,YES,YUN,SAF,KIR][n];
+   g.baklava(x,y,R,d=>d===R?SIY:d>R-3?c:d===R-3?SIY:d<=n*.6?(n%2?YUN:SAF):BOR)}},
+ lidar(g,b){
+  const o=Math.min(b.w,b.h)/6.9,cx=b.x+b.w/2,cy=b.y+b.h/2,P=TARAMA.nokta.map(([x,y])=>[cx+x*o|0,cy-y*o|0]);
+  const d=uzaklik(g.w,g.h,d=>P.forEach(([x,y])=>{if(x>=0&&x<g.w&&y>=0&&y<g.h)d[y*g.w+x]=0}));
+  for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++){const q=d[y*g.w+x];g.n(x,y,q%6===0&&q?SIY:q%6===3?LAC:((q/6|0)%2?MAV:LAC))}
+  const R=[SAF,KIR,YUN,TUR,PEM,GOK,YES,SAF,KIR,TUR,PEM,GOK];
+  P.forEach(([x,y],i)=>{const k=TARAMA.duvar[i];g.k(x-1,y-1,3,3,k<0?YUN:R[k%R.length])});
+  g.baklava(cx|0,cy|0,6,d=>d>4?SIY:d>2?SAF:KIR);
+ },
+ omarchy(g,b){
+  const kutu=[];let x=b.x+2,y=b.y+2,w=b.w-4,h=b.h-4;const bol=(x,y,w,h,n)=>{if(n===1){kutu.push([x,y,w,h]);return}const a=n>>1;if(w>h){const q=w*a/n|0;bol(x,y,q,h,a);bol(x+q,y,w-q,h,n-a)}else{const q=h*a/n|0;bol(x,y,w,q,a);bol(x,y+q,w,h-q,n-a)}};
+  bol(x,y,w,h,19);const S=[[LAC,YUN,SAF],[SAF,SIY,YES],[YUN,LAC,TUR],[YES,YUN,SAF],[SIY,PEM,YUN],[TUR,SIY,YUN]];
+  kutu.forEach(([x,y,w,h],i)=>{const s=S[i*5%6];for(let k=0;k*2<Math.min(w,h)-2;k++)g.k(x+1+k,y+1+k,w-1-2*k,h-1-2*k,k===0?SIY:s[(k-1>>1)%3])});
+ },
+ metor(g,b){
+  const r=rastgele(11),a=4;let d=0;const n=Math.ceil(b.w/a),en=(b.h-8)/4|0,Y=[];
+  for(let i=0;i<n;i++){d=Math.max(0,Math.min(en,d+(r()<(d>en*.75?.2:.64)?1:-1)*(1+(r()*3|0))));Y.push(d)}
+  Y.forEach((d,i)=>{for(let k=0;k<d;k++){const c=[SAF,LAC,YUN,YES,SIY,GOK][(k/2|0)%6];g.k(b.x+i*a,b.y+b.h-4-(k+1)*4,a,3,c);g.k(b.x+i*a,b.y+b.h-4-(k+1)*4+3,a,1,SIY)}});
+ },
+ garage(g,b){
+  const Y=[[-20,330],[420,330],[420,480],[670,480],[670,180],[1130,180],[1130,450]],K=[[260,230],[320,425],[550,390],[1025,280],[760,420],[550,580],[780,280]];
+  const ox=b.w/1240,oy=b.h/760,q=([x,y])=>[b.x+(x+20)*ox|0,b.y+b.h-(y+20)*oy|0];
+  const d=uzaklik(g.w,g.h,d=>{for(let i=1;i<Y.length;i++){const[a,c]=q(Y[i-1]),[e,f]=q(Y[i]),n=Math.max(Math.abs(e-a),Math.abs(f-c));for(let t=0;t<=n;t++){const X=a+(e-a)*t/n|0,Z=c+(f-c)*t/n|0;if(X>=0&&X<g.w&&Z>=0&&Z<g.h)d[Z*g.w+X]=0}}});
+  for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++){const v=d[y*g.w+x];g.n(x,y,v<3?((x+y>>2)%2?SAF:SIY):v===3?SIY:v<6?YUN:v===6?SIY:(v-6)%9<2?KIR:BOR)}
+  K.forEach(p=>{const[x,y]=q(p);g.baklava(x,y,8,d=>d>6?SIY:d>4?YES:d>2?YUN:SIY)});
+ },
+ agac(g,b){
+  const t=($('#kelime').value||'?').toLocaleUpperCase('tr').replace(/\s+/g,' '),f={};for(const c of t)f[c]=(f[c]||0)+1;
+  let q=Object.entries(f).map(([c,n])=>({c,n}));const sirala=()=>q.sort((a,b)=>a.n-b.n);
+  while(q.length>1){sirala();const a=q.shift(),c=q.shift();q.push({n:a.n+c.n,s:a,g:c})}
+  let bit=0,yap=0,der=0;const gez=(d,k)=>{d.k=k;der=Math.max(der,k);if(d.c){d.i=yap++;bit+=d.n*Math.max(1,k)}else{gez(d.s,k+1);gez(d.g,k+1);d.i=(d.s.i+d.g.i)/2}};gez(q[0],0);
+  $('#agacnot').textContent=`${[...t].length} harf düz yazıda ${[...t].length*8} bit; ağaçla ${bit} bit. Her yaprak bir harf, sık geçenler köke yakın. C-ryptFile dosyaları böyle küçültüyor.`;
+  const X=d=>b.x+5+(d.i+.5)*(b.w-10)/yap|0, dy=(b.h-22)/(der+1), Yk=d=>b.y+b.h-8-d.k*dy|0;
+  const cz=(d,ren)=>{if(d.c)return;for(const z of[d.s,d.g]){const x0=X(d),x1=X(z),y0=Yk(d),y1=Yk(z),s=Math.sign(x1-x0);
+    for(let x=x0;x!==x1+s&&s;x+=s)g.k(x,y0-1,1,3,ren);g.k(x1-1,y1,3,y0-y1+1,ren);cz(z,ren)}};
+  g.k(X(q[0])-2,b.y+b.h-9,5,12,SAF);cz(q[0],SAF);
+  const yy=d=>{if(d.c){const r=Math.max(3,Math.min(9,((b.w-10)/yap/2|0)-1,3+d.n*2));g.baklava(X(d),Yk(d)-r+2,r,k=>k===r?SIY:k>r-3?[KIR,YES,TUR,PEM][d.i%4]:YUN)}else{g.baklava(X(d),Yk(d),3,k=>k===3?SIY:YUN);yy(d.s);yy(d.g)}};yy(q[0]);
+ },
+ yol(g,b,s){s.querySelectorAll('.serit').forEach(e=>{const r=e.getBoundingClientRect(),q=s.getBoundingClientRect(),x=(r.left-q.left)/U|0,y=Math.round((r.top-q.top)/U),w=Math.round(r.width/U),c=+e.dataset.r;
+  for(let i=0;i<w;i++)for(let j=0;j<5;j++){const t=(i+Math.abs(j-2))%6;g.n(x+i,y+j,j%4===0?c:t<2?YUN:c)}})},
+ kenar(){}
+};
 
-            clearTimeout(window.__toastTimeout);
-            window.__toastTimeout = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
+// ---------- çizim ----------
+const benek=rastgele(7),ABR=Array.from({length:997},()=>benek()-.5);
+function boya(s,g){
+ let c=s.querySelector('canvas');if(!c){c=document.createElement('canvas');c.setAttribute('aria-hidden','true');s.prepend(c)}
+ if(c.width!==g.w||c.height!==g.h){c.width=g.w;c.height=g.h;c.style.width=g.w*U+'px';c.style.height=g.h*U+'px'}
+ const x=c.getContext('2d'),im=x.createImageData(g.w,g.h);
+ for(let y=0,i=0;y<g.h;y++){const ab=ABR[(y>>2)*7%997]*9+ABR[y%997]*7;for(let q=0;q<g.w;q++,i++){const r=RGB[g.d[i]],n=ab+ABR[i%997]*8;im.data.set([r[0]+n,r[1]+n,r[2]+n,255],i*4)}}
+ x.putImageData(im,0,0);
+}
+const zIndex=s=>s.dataset.z!=null?+s.dataset.z:({ad:KIR,yol:SIY,kenar:SAF,agac:LAC})[s.dataset.motif];
+function doku(s){
+ const g=new Izgara(Math.ceil(s.clientWidth/U),Math.ceil(s.clientHeight/U),zIndex(s)),m=s.querySelector('.motif');
+ let b={x:0,y:0,w:g.w,h:g.h};
+ if(m){b={x:Math.round(m.offsetLeft/U),y:Math.round(m.offsetTop/U)+8,w:Math.round(m.offsetWidth/U),h:Math.round(m.offsetHeight/U)-8};g.a=[Math.max(0,b.x),b.y,Math.min(g.w,b.x+b.w),Math.min(g.h,b.y+b.h)]}
+ M[s.dataset.motif](g,b,s);
+ g.a=[0,0,g.w,g.h];if(s.dataset.motif!=='ad')g.kenar(0);
+ boya(s,g);
+}
+function hepsi(){
+ U=innerWidth<700?4:Math.max(5,Math.min(9,Math.round(innerWidth/236)));
+ document.documentElement.style.setProperty('--u',U+'px');
+ const t=document.createElement('canvas'),k=4;t.width=t.height=U*k;const x=t.getContext('2d'); // tek ilmeğin gölgesi
+ let gr=x.createLinearGradient(0,0,U*k,0);gr.addColorStop(0,'rgba(0,0,0,.30)');gr.addColorStop(.22,'rgba(0,0,0,0)');gr.addColorStop(.5,'rgba(255,255,255,.07)');gr.addColorStop(.8,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.22)');
+ x.fillStyle=gr;x.fillRect(0,0,U*k,U*k);x.fillStyle='rgba(0,0,0,.13)';x.fillRect(0,0,U*k,k*.8);x.fillRect(0,U*k/2,U*k,k*.8);
+ document.documentElement.style.setProperty('--iplik',`url(${t.toDataURL()})`);
+ document.querySelectorAll('.bant').forEach(doku);
+}
+$('#kelime').addEventListener('input',()=>doku($('#iletisim')));
 
-        // 3. Tactile Vibration Feedback
-        document.querySelectorAll('button, a').forEach(el => {
-            el.addEventListener('click', () => {
-                if (navigator.vibrate) {
-                    navigator.vibrate(15);
-                }
-            });
-        });
+// imleç açılıştaki halkaları büker
+const ust=$('#ust');let bek=0;
+ust.addEventListener('pointermove',e=>{const r=ust.getBoundingClientRect(),x=(e.clientX-r.left)/U|0,y=(e.clientY-r.top)/U|0;if(x===imlec.x&&y===imlec.y)return;imlec.x=x;imlec.y=y;if(!bek)bek=requestAnimationFrame(()=>{bek=0;doku(ust)})});
+ust.addEventListener('pointerleave',()=>{imlec.x=-99;doku(ust)});
 
-        // 4. Mobile Kinetic Scroll Reveal & Geometric Parallax
-        document.addEventListener('DOMContentLoaded', () => {
-            const cards = document.querySelectorAll('.bh-card, .skill-pillar, .about-panel, .cv-bauhaus-banner');
-            cards.forEach(card => card.classList.add('reveal-on-scroll'));
-
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('revealed');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.12 });
-
-                cards.forEach(card => observer.observe(card));
-            } else {
-                cards.forEach(card => card.classList.add('revealed'));
-            }
-        });
-    </script>
+// tezgâh: dokunan sıra kaydırmayı izler, dokunmuş yer bir daha sökülmez
+const hali=$('#hali'),tez=$('#tezgah'),mek=$('#mekik');let F=0,sonF=-1,kare=0;
+function don(){
+ const son=hali.offsetHeight,hed=scrollY+innerHeight>=document.documentElement.scrollHeight-160?son+40:Math.min(son+40,scrollY+innerHeight-104);
+ if(hed>F){F=Math.min(hed,F+Math.max(U*1.0,(hed-F)*.085));kare++}
+ const q=Math.floor(F/U)*U;
+ if(q!==sonF){sonF=q;tez.style.transform=`translateY(${q}px)`;}
+ const w=innerWidth+118,t=(F*2.6)%(w*2);mek.style.transform=`translateX(${(t<w?t:2*w-t)-118}px)`;
+ requestAnimationFrame(don);
+}
+let ro=0,gen=innerWidth;
+addEventListener('resize',()=>{if(innerWidth===gen)return;gen=innerWidth;clearTimeout(ro);ro=setTimeout(hepsi,120)});
+hepsi();document.fonts.ready.then(hepsi);
+if(!azHareket)don();
+}
+</script>
 </body>
 </html>
