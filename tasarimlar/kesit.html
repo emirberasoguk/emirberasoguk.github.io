@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emir Bera Soğuk, yer altı kesiti</title>
+<meta name="description" content="Emir Bera Soğuk'un portfolyosu, masaüstünden silikona inen bir yer altı kesiti olarak. Asansörle in, her katmanda o derinlikte çalışan projeyi gör.">
+<link rel="stylesheet" href="ortak/fontlar.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--kuyu:clamp(150px,17vw,250px);--kx:clamp(20px,7vw,110px)}
+body{margin:0;font:500 18px/1.55 'Nunito Sans',system-ui,sans-serif;color:#fff;overflow-x:clip;background:#ff5a2b}
+h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:2px}
+h1,h2{font-family:'Climate Crisis',sans-serif;font-weight:400;font-variation-settings:'YEAR' var(--yil,1979);line-height:.98;letter-spacing:-.01em}
+.kat{position:relative;background:var(--z);color:var(--m,#fff)}
+.kat>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ic{position:relative;z-index:2;padding:clamp(90px,12vw,170px) clamp(18px,5vw,80px) clamp(90px,11vw,150px) calc(var(--kx) + var(--kuyu) + clamp(26px,6vw,100px));max-width:1500px}
+.kat h2{font-size:clamp(34px,5vw,76px);margin-bottom:14px;overflow-wrap:break-word}
+.kat .g{font-size:21px;line-height:1.4;max-width:30em;font-weight:600}
+.isler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 54px;margin-top:38px;max-width:1040px}
+.isler h3{font-weight:900;font-size:28px;line-height:1.1;margin-bottom:6px}
+.isler .b{display:flex;flex-wrap:wrap;gap:0 22px;font-weight:800;margin-top:4px}.isler .b a{padding:9px 0}
+#yuzey{--z:#8fd3ea;--m:#10313d;min-height:100svh;overflow:hidden}
+#yuzey .ic{padding-top:clamp(60px,12svh,130px)}
+#yuzey h1{font-size:clamp(48px,8.4vw,132px)}
+#yuzey .g{margin-top:20px}
+#yuzey .b{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#yuzey .b a{background:#10313d;color:#fff;font-weight:800;padding:12px 18px;text-decoration:none;border-radius:4px}#yuzey .b a:hover{background:#d8402a}
+.fosil{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:34px 40px;margin-top:36px;max-width:1080px}
+.fosil svg{display:block;height:118px;width:190px;margin-bottom:6px}
+.fosil h3{font-weight:900;font-size:22px;line-height:1.15}.fosil b{display:block;font-weight:800;font-size:16px;margin:2px 0 4px}.fosil p{font-size:16.5px;line-height:1.45}
+
+/* kuyu ve asansör */
+.kuyu{position:absolute;left:var(--kx);width:var(--kuyu);top:0;bottom:0;z-index:1;background:linear-gradient(90deg,#0008,#0000 16% 84%,#0008),#1a1420;border-inline:12px solid #7a5230}
+.kuyu::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#8f8a94 0 5px,#0000 5px calc(100% - 5px),#8f8a94 calc(100% - 5px)) 18% 0/100% 100%,repeating-linear-gradient(#0000 0 118px,#5d3d22 118px 132px);background-size:auto;opacity:.9}
+.kuyu::after{content:'';position:absolute;left:calc(50% - 2px);width:4px;top:0;height:calc(var(--y,0)*1px);background:#c9c3d1}
+.kafes{position:fixed;left:calc(var(--kx) + 20px);width:calc(var(--kuyu) - 40px);top:38svh;z-index:4;pointer-events:none}
+.kafes svg{display:block;width:100%}
+.isik{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:var(--kar,0);background:radial-gradient(circle at calc(var(--kx) + var(--kuyu)/2) 48svh,#0000 0,#0000 24vmax,#08040fcc 78vmax)}
+.metre{position:absolute;left:-14px;right:-14px;top:100%;margin-top:8px;background:#ffd21f;color:#1a1420;text-align:center;border-radius:5px;padding:7px 6px 8px;font-weight:900;line-height:1.15;font-size:clamp(20px,2vw,30px);font-variant-numeric:tabular-nums}
+.metre span{display:block;font-size:14px;font-weight:800}
+.dizin{position:fixed;right:clamp(8px,1.6vw,24px);top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:4px}
+.dizin a{display:block;width:30px;height:30px;border-radius:4px;border:3px solid #fff;background:var(--c)}
+.dizin a.su{outline:3px solid #1a1420;transform:scale(1.18)}
+#cekirdek .ic{min-height:100svh;padding-bottom:70px}
+.yaz{display:grid;gap:0;justify-items:start;margin-top:24px;font-weight:900;font-size:clamp(20px,2.5vw,32px)}.yaz a{padding:8px 0;overflow-wrap:anywhere}
+.arac{margin-top:40px;max-width:52em}
+@media(max-width:820px){:root{--kuyu:62px;--kx:0px}body{font-size:16.5px}.kuyu{border-inline-width:0 6px}.kafes{left:4px;width:50px}.metre{left:-4px;right:-4px;font-size:14px;padding:4px 1px}.metre span{display:none}.dizin{display:none}.ic{padding-left:80px;padding-right:18px}.isler{grid-template-columns:minmax(0,1fr)}.kat .g{font-size:18px}#masaustu .ic,#uygulama .ic{padding-bottom:210px}#onyukleme .ic,#dalga .ic{padding-bottom:250px}.kat h2{font-size:clamp(30px,8.4vw,60px)}#yuzey h1{font-size:clamp(44px,13vw,90px)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.dalga{animation:dal 5s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes dal{from{transform:scale(.2);opacity:.9}to{transform:scale(1);opacity:0}}.kabar{animation:kab 7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes kab{to{transform:translateY(-26px) scale(1.08)}}}
+</style>
+</head>
+<body>
+<main id="m">
+<section class="kat" id="yuzey" data-ad="Yeryüzü" data-c="#8fd3ea"><div class="ic">
+  <h1>Emir Bera Soğuk</h1>
+  <p class="g">Çoğu portfolyo ekranda durur. Ben ekranın altında kalanla ilgileniyorum: servisler, çekirdek, radyo dalgaları, işlemci. Asansöre bin, aşağı inelim.</p>
+  <div class="b"><a href="../Emir_Bera_Soguk_CV.pdf">Özgeçmiş</a><a href="https://github.com/emirberasoguk">GitHub</a><a href="#cekirdek">En dibe in</a></div>
+</div></section>
+</main>
+<div class="isik" aria-hidden="true"></div>
+<div class="kafes" id="kafes" aria-hidden="true"><svg viewBox="0 0 170 220"><path d="M85 0v26M85 8 22 34M85 8l63 26" stroke="#c9c3d1" stroke-width="5" fill="none"/><path fill="#d8402a" d="M10 30h150v14H10zM10 200h150v16H10z"/><path fill="#ffe9a8" fill-opacity=".9" d="M18 44h134v156H18z"/><circle cx="85" cy="56" r="9" fill="#fff"/><path fill="#ffd21f" d="M56 98q0-28 29-28t29 28z"/><path fill="#ffd21f" d="M50 96h70v7H50z"/><circle cx="85" cy="84" r="8" fill="#fff" stroke="#1a1420" stroke-width="3"/><path fill="#e8b48a" d="M62 103h46v14q0 19-23 19t-23-19z"/><path fill="#3a241a" d="M62 103h46v5H62z"/><circle cx="76" cy="115" r="3" fill="#1a1420"/><circle cx="94" cy="115" r="3" fill="#1a1420"/><path d="M78 125q7 5 14 0" stroke="#1a1420" stroke-width="2.5" fill="none"/><path fill="#2d63b8" d="M52 200v-44q0-18 20-18h26q20 0 20 18v44z"/><path fill="#1b1f2b" d="M62 164h46v28H62z"/><path fill="#8fd3ea" d="M66 168h38v20H66z"/><path stroke="#d8402a" stroke-width="8" d="M14 34v176M156 34v176"/><path stroke="#d8402a" stroke-width="4" d="M18 120h34M118 120h34M18 160h34M118 160h34"/></svg><div class="metre"><b id="mt">0 m</b><span id="mk">Yeryüzü</span></div></div>
+<nav class="dizin" id="dizin" aria-label="Katmanlar"></nav>
+<script src="ortak/veri.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),P=EBS.p,m=$('m');
+const is=i=>{const p=P[i];return`<article><h3>${p.ad}</h3><p>${p.kisa} ${p.uzun}</p><div class="b"><a href="${p.url}">${i==='lwh'?'PR #532':'Kaynak kodu'}</a>${p.demo?`<a href="${p.demo}">Tarayıcıda dene</a>`:''}<span style="padding:9px 0">${p.dil.join(', ')}</span></div></article>`};
+const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],tr=s=>AY[+s.slice(5)-1]+' '+s.slice(0,4);
+// fosiller: her iş bir canlı
+const C='fill="none" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+const FO=[
+ (()=>{let d='M95 60';for(let t=0;t<Math.PI*6.2;t+=.12){const r=3+t*2.75;d+=`L${(95+Math.cos(t)*r).toFixed(1)} ${(60+Math.sin(t)*r).toFixed(1)}`}let k='';for(let t=6;t<19;t+=.36){const r=3+t*2.75;k+=`M${(95+Math.cos(t)*r).toFixed(1)} ${(60+Math.sin(t)*r).toFixed(1)}L${(95+Math.cos(t)*(r-10)).toFixed(1)} ${(60+Math.sin(t)*(r-10)).toFixed(1)}`}return`<path ${C} d="${d}"/><path ${C} style="stroke-width:3" d="${k}"/>`})(),
+ `<path ${C} d="M12 60Q80 40 142 60 80 80 12 60M142 60l36-26q-10 26 0 52z"/><path ${C} style="stroke-width:4" d="${[46,60,74,88,102,116].map(x=>`M${x} 60l-8-${22-Math.abs(x-74)*.2}M${x} 60l-8 ${22-Math.abs(x-74)*.2}`).join('')}"/><circle cx="28" cy="56" r="4" fill="#fff3d6"/>`,
+ `<path ${C} d="M95 112V14M95 100Q60 96 48 74M95 100q35-4 47-26M95 78Q66 74 56 52M95 78q29-4 39-26M95 56Q74 52 68 34M95 56q21-4 27-22M95 36q-10-4-13-14M95 36q10-4 13-14"/>`,
+ `<path ${C} d="M95 10q44 0 44 36 0 62-44 66-44-4-44-66 0-36 44-36M80 40v68M110 40v68M52 44q43 14 86 0M54 60q41 12 82 0M58 76q37 10 74 0M66 92q29 8 58 0"/><circle cx="76" cy="28" r="4" fill="#fff3d6"/><circle cx="114" cy="28" r="4" fill="#fff3d6"/>`,
+ `<path ${C} d="M95 10 108 46 146 46 116 68 128 106 95 84 62 106 74 68 44 46 82 46z"/><path ${C} style="stroke-width:3;stroke-dasharray:1 9" d="M95 26v40M130 54 98 66M118 94 97 68M72 94l21-26M60 54l32 12"/>`,
+ `<path ${C} d="M95 108Q30 90 36 40 60 8 95 8t59 32q6 50-59 68M95 108 62 18M95 108 95 8M95 108l33-90M95 108 42 36M95 108l53-72M82 108h26"/>`
+];
+const KAT=[
+ {id:'masaustu',ad:'Masaüstü',z:'#6b4a2a',y:1984,g:'Toprağın ilk karışı. İnsanın eli buraya değer: pencereler, oyunlar, kısayollar.',h:['omarchy','garage'],r:'kok'},
+ {id:'uygulama',ad:'Uygulamalar',z:'#b4552d',y:1992,g:'Kil tabakası; istediğin şekli verirsin, ama belleğini kendin yoğurursun.',h:['metor','cryptfile'],r:'kil'},
+ {id:'servis',ad:'Servisler',z:'#8c2f45',y:1998,g:'Kimsenin görmediği borular. Biri tıkanınca yukarıda herkes “internet yok” der.',h:['hotspotd','lwh'],r:'boru'},
+ {id:'fosil',ad:'Fosil yatağı',z:'#c98f3c',m:'#2a1608',y:2005,g:'Çalıştığım yerler burada iz bıraktı.',f:1,r:'katman'},
+ {id:'onyukleme',ad:'Önyükleme',z:'#3d2a4d',y:2012,g:'Kömür damarı. Burası tutuşmazsa yukarıdaki hiçbir şey çalışmaz.',h:['willitboot'],r:'komur'},
+ {id:'dalga',ad:'Dalgalar',z:'#14578a',y:2019,g:'Yer altı suyu gibi: göremezsin, ama ölçersin. Işık duvardan döner, radyo duvardan geçer.',h:['lidar','picracker'],r:'su'},
+ {id:'komut',ad:'Komut kümesi',z:'#1d2b38',y:2026,g:'Kaya burada sertleşir. Dil diye bir şey kalmaz, yalnızca baytlar vardır.',h:['retroproc'],r:'bazalt'},
+ {id:'cekirdek',ad:'Silikon',z:'#ff5a2b',m:'#2b0a12',y:2033,g:'Daha derini yok. Buraya kadar indiysen konuşacak şeyimiz var demektir.',son:1,r:'magma'}
+];
+KAT.forEach(k=>{const s=document.createElement('section');s.className='kat';s.id=k.id;s.dataset.ad=k.ad;s.dataset.c=k.z;s.dataset.r=k.r;s.style.cssText=`--z:${k.z};--yil:${k.y};${k.m?`--m:${k.m}`:''}`;
+ let ic=`<h2>${k.ad}</h2><p class="g">${k.g}</p>`;
+ if(k.h)ic+=`<div class="isler">${k.h.map(is).join('')}</div>`;
+ if(k.f)ic+=`<div class="fosil">${EBS.yol.map((r,i)=>`<article><svg viewBox="0 0 190 118" aria-hidden="true">${FO[i]}</svg><h3>${r.yer}</h3><b>${r.is}, ${tr(r.bas)} – ${r.bit?tr(r.bit):'sürüyor'}</b><p>${r.not}</p></article>`).join('')}</div>`;
+ if(k.son)ic+=`<div class="yaz"><a href="mailto:${EBS.posta}">${EBS.posta}</a><a href="${EBS.linkedin}">LinkedIn</a><a href="${EBS.github}">GitHub</a><a href="#yuzey">Yukarı çık</a><a href="index.html">Diğer tasarımlar</a></div><p class="arac"><b>Yanımda taşıdıklarım:</b> ${Object.values(EBS.yetenek).flat().join(', ')}.</p>`;
+ s.innerHTML=`<svg aria-hidden="true"></svg><div class="ic">${ic}</div>`;m.append(s)});
+const Y=$('yuzey');Y.insertAdjacentHTML('afterbegin','<svg aria-hidden="true"></svg>');
+const kuyu=document.createElement('div');kuyu.className='kuyu';kuyu.setAttribute('aria-hidden','true');m.style.position='relative';m.append(kuyu);
+
+// ---------- resim ----------
+let t=1;const r=(a=1,b=0)=>b+(a-b)*((t=(t*48271)%2147483647)/2147483647);
+const f=n=>n.toFixed(1),koyu=(c,o)=>`color-mix(in srgb,${c},#000 ${o}%)`,acik=(c,o)=>`color-mix(in srgb,${c},#fff ${o}%)`;
+const cakil=(x,y,s,c)=>{const n=7,p=[];for(let i=0;i<n;i++){const a=i/n*6.283,q=s*r(1.1,.72);p.push([x+Math.cos(a)*q*1.35,y+Math.sin(a)*q])}let d='';p.forEach((a,i)=>{const b=p[(i+1)%n],o=[(a[0]+b[0])/2,(a[1]+b[1])/2];d+=i?`Q${f(a[0])} ${f(a[1])} ${f(o[0])} ${f(o[1])}`:`M${f((p[n-1][0]+a[0])/2)} ${f((p[n-1][1]+a[1])/2)}Q${f(a[0])} ${f(a[1])} ${f(o[0])} ${f(o[1])}`});return`<path fill="${c}" d="${d}z"/>`};
+const sinir=(w,y,g,ad)=>{let d=`M0 ${y}`;for(let x=0;x<=w+ad;x+=ad)d+=`Q${f(x+ad/2)} ${f(y+r(g,-g))} ${f(x+ad)} ${f(y+r(g*.5,-g*.5))}`;return d};
+const poli=(x,y,s,n,c)=>{let d='';for(let i=0;i<n;i++){const a=i/n*6.283+r(.4),q=s*r(1.1,.7);d+=`${i?'L':'M'}${f(x+Math.cos(a)*q)} ${f(y+Math.sin(a)*q)}`}return`<path fill="${c}" d="${d}z"/>`};
+const RES={
+ yuzey(w,h){const zy=h-Math.min(150,h*.17),kx=kuyu.offsetLeft,kw=kuyu.offsetWidth,ox=kx+kw/2,o=Math.min(1.25,Math.max(.36,kw/190));let s='';
+  s+=`<circle cx="${w*.86}" cy="${w>820?h*.2:h*.11}" r="${Math.min(92,w*.1)}" fill="#ffd21f"/>`;
+  (w>820?[[.55,.1,1],[.74,.33,.7],[.36,.05,.6]]:[[.6,.02,.6]]).forEach(([x,y,k])=>s+=`<path fill="#fff" d="M${w*x} ${h*y+50*k}q-34 0-34-${22*k}t38-${22*k}q8-${28*k} 46-${26*k}t44 ${28*k}q36-4 36 ${20*k}t-34 ${22*k}z"/>`);
+  s+=`<path fill="#5fb0a0" d="M0 ${zy-90}Q${w*.2} ${zy-190} ${w*.42} ${zy-80}T${w*.78} ${zy-120}T${w} ${zy-70}V${h}H0z"/><path fill="#3f8f6d" d="M0 ${zy-30}Q${w*.3} ${zy-100} ${w*.6} ${zy-24}T${w} ${zy-54}V${h}H0z"/>`;
+  if(w>820){const ex=w*.8,ey=zy-6;s+=`<path fill="#fff4df" d="M${ex} ${ey}v-96h150v96z"/><path fill="#d8402a" d="M${ex-16} ${ey-94}l91-62 91 62z"/><path fill="#10313d" d="M${ex+20} ${ey-70}h38v32h-38z"/><path fill="#ffd21f" d="M${ex+24} ${ey-66}h30v24h-30z"/><path fill="#8a4a24" d="M${ex+92} ${ey}v-58h34v58z"/><path stroke="#10313d" stroke-width="4" fill="none" d="M${ex+116} ${ey-130}v-54m-18 8h36m-28 12h20"/>`;
+   [[.7,1],[.735,.75],[.95,1.1]].forEach(([x,k])=>s+=`<path fill="#7a4a24" d="M${w*x-6} ${zy}h12v-${40*k}h-12z"/><path fill="#1f6b4a" d="M${w*x} ${zy-150*k}l${38*k} ${62*k}h-${18*k}l${26*k} ${52*k}h-${92*k}l${26*k}-${52*k}h-${18*k}z"/>`)}
+  s+=`<path fill="#6fb845" d="M0 ${zy}Q${w*.25} ${zy-16} ${w*.5} ${zy}T${w} ${zy-4}V${h}H0z"/>`;for(let x=4;x<w;x+=r(26,12))s+=`<path stroke="#4c9432" stroke-width="3" d="M${f(x)} ${zy+3}l-4-${f(r(16,8))}m6 ${f(r(14,8))}l5-12"/>`;
+  s+=`<path fill="${KAT[0].z}" d="${sinir(w,zy+34,9,70)}V${h+2}H0z"/>`;
+  // kuyu başı
+  const u=250*o,bas=zy+36;s+=`<g stroke="#8a3a20" stroke-width="${11*o}" fill="none"><path d="M${ox-100*o} ${bas}L${ox-26*o} ${bas-u}h${52*o}L${ox+100*o} ${bas}M${ox-74*o} ${bas-88*o}h${148*o}M${ox-50*o} ${bas-168*o}h${100*o}M${ox-90*o} ${bas-30*o}L${ox+50*o} ${bas-168*o}M${ox+90*o} ${bas-30*o}L${ox-50*o} ${bas-168*o}"/></g><g id="cark" style="transform-box:fill-box;transform-origin:center"><circle cx="${ox}" cy="${bas-u-14*o}" r="${46*o}" fill="none" stroke="#10313d" stroke-width="${9*o}"/><path stroke="#10313d" stroke-width="${5*o}" d="M${ox-46*o} ${bas-u-14*o}h${92*o}M${ox} ${bas-u-60*o}v${92*o}M${ox-32*o} ${bas-u-46*o}l${64*o} ${64*o}M${ox+32*o} ${bas-u-46*o}l${-64*o} ${64*o}"/></g><path fill="#1a1420" d="M${kx} ${bas}h${kw}V${h+2}H${kx}z"/><path fill="#7a5230" d="M${kx} ${bas}h12V${h+2}H${kx}zM${kx+kw-12} ${bas}h12V${h+2}h-12z"/>`;return s},
+ kok(w,h,z){let s='';for(let i=0;i<w*h/16000;i++)s+=cakil(r(w),r(h-20,30),r(13,3),r()<.5?koyu(z,24):acik(z,16));
+  for(let i=0;i<w/90;i++){let x=r(w),y=-10,d=`M${f(x)} ${y}`;const n=4+(r(5)|0);for(let k=0;k<n;k++){const a=x+r(46,-46),b=y+r(58,26);d+=`Q${f(x+r(30,-30))} ${f((y+b)/2)} ${f(a)} ${f(b)}`;x=a;y=b}s+=`<path fill="none" stroke="${acik(z,34)}" stroke-width="${f(r(7,2))}" stroke-linecap="round" d="${d}"/>`}
+  const gx=w>820?w*.86:w*.72,gy=h-96;s+=`<g transform="translate(${gx} ${gy}) rotate(-14)"><path fill="#d9d4e0" d="M-70-22q0-24 24-24h92q24 0 24 24l10 50q2 18-14 18-10 0-18-16l-8-10h-80l-8 10q-8 16-18 16-16 0-14-18z"/><path fill="#1a1420" d="M-46-22h10v-10h12v10h10v12h-10v10h-12v-10h-10z"/><circle cx="26" cy="-24" r="8" fill="#d8402a"/><circle cx="46" cy="-10" r="8" fill="#2d63b8"/></g>`;
+  s+=`<path fill="none" stroke="#e8879b" stroke-width="13" stroke-linecap="round" d="M${w>820?w*.62:w*.3} ${w>820?h*.86:h-48}q20-26 42 0t42 0 40-6"/>`;return s},
+ kil(w,h,z){let s='';for(let y=40;y<h;y+=r(74,42))s+=`<path fill="none" stroke="${r()<.5?koyu(z,18):acik(z,14)}" stroke-width="${f(r(12,3))}" d="${sinir(w,y,20,190)}"/>`;for(let i=0;i<w*h/30000;i++)s+=cakil(r(w),r(h-20,40),r(20,6),koyu(z,r()<.5?30:14));
+  const x=w>820?w*.88:w*.78,y=h-86;return s+`<g transform="translate(${x} ${y}) rotate(12)"><path fill="#22304f" d="M-52-52h92l12 12v92H-52z"/><path fill="#d9d4e0" d="M-30-52h56v36h-56z"/><path fill="#22304f" d="M8-46h12v24H8z"/><path fill="#fff" d="M-38 0h76v46h-76z"/><path stroke="#b4552d" stroke-width="3" d="M-30 14h60M-30 26h60"/></g>`},
+ boru(w,h,z){let s='';for(let i=0;i<w*h/22000;i++)s+=cakil(r(w),r(h-10,30),r(9,3),koyu(z,26));
+  const B=(d,c,g=30)=>`<path fill="none" stroke="${koyu(c,35)}" stroke-width="${g}" d="${d}" stroke-linejoin="round"/><path fill="none" stroke="${c}" stroke-width="${g-9}" d="${d}" stroke-linejoin="round"/><path fill="none" stroke="${acik(c,45)}" stroke-width="4" d="${d}" stroke-linejoin="round" transform="translate(0 -5)"/>`;
+  const y1=58,y2=h-62;s+=B(`M0 ${y1}H${w*.7}V${y1+34}H${w}`,'#4f8f98')+B(`M0 ${y2}H${w*.5}V${y2+24}H${w}`,'#d9a02c',38);
+  [[w*.42,y1],[w*.88,y1+34]].forEach(([x,y])=>s+=`<path fill="#d9d4e0" d="M${x-9} ${y-23}h18v46h-18z"/><path stroke="#d8402a" stroke-width="7" d="M${x} ${y-22}v-22m-20 0h40"/>`);s+=`<path fill="#d9d4e0" d="M${w*.72-10} ${y2-4}h20v56h-20z"/>`;
+  const dx=w*.8,dy=y2+48;for(let k=0;k<3;k++)s+=`<path fill="#8fd3ea" d="M${dx} ${dy+k*15}q7 9 0 13-7-4 0-13z"/>`;return s},
+ katman(w,h,z){let s='';const c=[koyu(z,13),acik(z,20),koyu(z,22),acik(z,10)];let y=30,i=0;while(y<h){const g=r(66,20);s+=`<path fill="${c[i++%4]}" d="${sinir(w,y,12,240)}V${f(y+g)}H0z"/>`;y+=g+r(74,36)}for(let k=0;k<w/26;k++)s+=`<circle cx="${f(r(w))}" cy="${f(r(h))}" r="${f(r(3.5,1))}" fill="${koyu(z,46)}"/>`;return`<g opacity=".55">${s}</g>`},
+ komur(w,h,z){let s='';for(let i=0;i<w/19;i++){const u=i/(w/19)*w,yy=Math.min(h*.86,h-125)+Math.sin(u/210)*34;s+=poli(u+r(30,-30),yy+r(46,-46),r(48,18),6,['#17101f','#241a30','#0e0a14'][i%3])}
+  for(let i=0;i<w/19;i++){const u=r(w),yy=Math.min(h*.86,h-125)+Math.sin(u/210)*34+r(34,-34);s+=`<path fill="#6a5680" d="M${f(u)} ${f(yy)}l${f(r(17,7))}-7 6 9z"/>`}for(let i=0;i<w*h/26000;i++)s+=poli(r(w),r(h*.76,30),r(15,4),6,koyu(z,30));
+  const x=w>820?w*.86:w*.74,y=h*.42;if(w>820)s+=`<g transform="translate(${x} ${y})"><path fill="#ff8a1f" d="M-46 66q-34-48 6-92 4 22 18 26-4-52 34-84-2 40 26 66 22 28 6 84z"/><path fill="#ffd21f" d="M-24 66q-18-32 8-56 6 16 14 16 0-30 18-46 2 28 14 42 10 18-2 44z"/><path fill="#17101f" d="M-66 62h132l14 26H-80z"/></g>`;return s},
+ su(w,h,z){let s='';for(let k=0;k<7;k++)s+=`<path fill="none" stroke="${acik(z,14+k*3)}" stroke-width="5" opacity=".5" d="M0 ${h*(k+1)/8}${Array.from({length:Math.ceil(w/80)+1},()=>'q20-15 40 0t40 0').join('')}"/>`;
+  const x=w>820?w*.87:w*.78,y=w>820?h*.24:h-128;for(let k=0;k<4;k++)s+=`<circle class="dalga" style="animation-delay:-${k*1.25}s" cx="${x}" cy="${y}" r="${Math.min(300,w*.3)}" fill="none" stroke="#9fe6ff" stroke-width="6"/>`;s+=`<circle cx="${x}" cy="${y}" r="13" fill="#ffd21f"/>`;
+  for(let i=0;i<w/26;i++)s+=`<circle class="kabar" style="animation-delay:-${f(r(7))}s" cx="${f(r(w))}" cy="${f(r(h-20,50))}" r="${f(r(13,3))}" fill="none" stroke="#bfeeff" stroke-width="3" opacity=".6"/>`;return s},
+ bazalt(w,h,z){let s='';const g=74;for(let x=-20,i=0;x<w+g;x+=g,i++){const u=r(130,20),c=[koyu(z,8),koyu(z,26),acik(z,7),koyu(z,16)][i%4];s+=`<path fill="${c}" d="M${x} ${f(u)}l${g*.28}-15h${g*.44}l${g*.28} 15V${h+4}H${x}z"/><path fill="${acik(z,16)}" d="M${x} ${f(u)}l${g*.28}-15h${g*.44}l${g*.28} 15-${g*.28} 13h-${g*.44}z"/><path fill="#0002" d="M${x+g*.72} ${f(u+13)}l${g*.28}-13V${h+4}h-${g*.28}z"/>`}
+  if(w>820){const X=w*.84,Y=h*.5;s+=`<path fill="#0b1219" d="M${X-178} ${Y}l54-118 128-26 124 58 42 104-58 106-130 34-118-44z"/><path fill="#7b4fd0" d="M${X-150} ${Y}l46-96 110-22 106 50 36 88-50 90-112 28-100-38z"/>`;for(let i=0;i<20;i++){const a=i/20*6.283,q=134,cx=X+Math.cos(a)*q*1.06,cy=Y+Math.sin(a)*q*.88,b=a+Math.PI,L=r(62,34);s+=`<path fill="${['#b58cff','#9a6bf0','#d9c2ff'][i%3]}" d="M${f(cx+Math.cos(a+1.57)*13)} ${f(cy+Math.sin(a+1.57)*13)}L${f(cx+Math.cos(b)*L)} ${f(cy+Math.sin(b)*L)}L${f(cx-Math.cos(a+1.57)*13)} ${f(cy-Math.sin(a+1.57)*13)}z"/>`}
+   s+=`<g transform="translate(${X} ${Y}) rotate(-8)">${[-46,-28,-10,8,26,44].map(q=>`<path fill="#d9d4e0" d="M${q-4}-36h7v72h-7z"/>`).join('')}<path fill="#0b0b0e" d="M-58-26H56v52H-58z"/><text y="9" text-anchor="middle" fill="#fff" font-size="27" font-weight="900" font-family="Nunito Sans">8086</text></g>`}return s},
+ magma(w,h,z){let s='';const c=['#ff7a1f','#ffae1f','#ffd21f','#ff3d4a'];for(let i=0;i<w*h/38000;i++){const x=r(w),y=h*Math.sqrt(r(1,.08)),q=r(100,26);s+=`<g class="kabar" style="animation-delay:-${f(r(7))}s">${cakil(x,y,q,c[i%4])}${cakil(x-q*.1,y-q*.1,q*.55,c[(i+1)%4])}</g>`}return`<g opacity=".7">${s}</g>`}
+};
+const bol=[...document.querySelectorAll('.kat')];
+function ciz(){bol.forEach((b,i)=>{t=(i+3)*7919;const w=b.clientWidth,h=b.clientHeight,s=b.firstElementChild,z=b.dataset.c;s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('preserveAspectRatio','none');
+  let k=RES[b.dataset.r||'yuzey'](w,h,z);if(i>1)k+=`<path fill="${bol[i-1].dataset.c}" d="M0-3${sinir(w,16,24,150).replace('M','L')}V-3z"/>`;s.innerHTML=k});
+ const y=bol[0].clientHeight-Math.min(150,bol[0].clientHeight*.17)+36;kuyu.style.top=y+'px'}
+// ---------- iniş ----------
+const diz=$('dizin');bol.forEach(b=>{const a=document.createElement('a');a.href='#'+b.id;a.style.setProperty('--c',b.dataset.c);a.setAttribute('aria-label',b.dataset.ad);a.title=b.dataset.ad;diz.append(a)});
+const kf=$('kafes');let su=null;
+function in_(){const y=scrollY,mer=y+innerHeight*.5,b=bol.findLast(b=>b.offsetTop<=mer)||bol[0],i=bol.indexOf(b),kt=parseFloat(kuyu.style.top)||0;
+ // asansör yüzeyde bekler, kaydırınca ekranla birlikte iner
+ const bek=Math.max(0,kt-kf.offsetHeight*.12-(y+innerHeight*.38));kf.style.transform=`translateY(${bek}px)`;
+ kuyu.style.setProperty('--y',Math.max(0,y+innerHeight*.38-kt+bek));document.documentElement.style.setProperty('--kar',[0,0,.1,.26,.14,.5,.6,.66,.1][i]);
+ $('mt').textContent='−'+Math.round(y/10)+' m';if(y<6)$('mt').textContent='0 m';if(su!==i){su=i;$('mk').textContent=b.dataset.ad;[...diz.children].forEach((a,k)=>a.classList.toggle('su',k===i))}
+ const c=$('cark');if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches)c.style.transform=`rotate(${y*.4}deg)`}
+addEventListener('scroll',in_,{passive:true});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ciz();in_()},120)});ciz();in_();document.fonts.ready.then(()=>{ciz();in_()});
+}
+</script>
+</body>
+</html>
