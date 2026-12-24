@@ -72,6 +72,10 @@ h1,h2,p,ul{margin:0;padding:0}button{font:inherit;color:inherit;border:0;backgro
  .takvim{margin:52px 0 118px;width:min(360px,calc(100vw - 60px));font-size:calc(min(360px,100vw - 60px)/25)}
 }
 @media(prefers-reduced-motion:reduce){.dusen{display:none}}
+/* yatay telefon ve küçük tablet: üç sütun */
+@media(max-width:1020px) and (min-width:700px) and (max-height:620px){.oda{grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);gap:26px;align-items:start;padding:20px 20px 30px}.sol{text-align:left;justify-self:start}.sol h1{font-size:38px}.sol nav{flex-direction:column;align-items:start}.takvim{width:292px;font-size:11.7px;margin:26px 0 90px}.arkasi{margin-top:24px;padding:20px}}
+/* katlanan ekran: takvim solda, yaprağın arkası sağda */
+@media(horizontal-viewport-segments:2){.oda{grid-template-columns:calc(env(viewport-segment-width 0 0) - 32px) calc(env(viewport-segment-width 1 0) - 32px);gap:0 calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 32px);padding:20px 16px;align-items:start;justify-items:center}.sol{grid-column:1;text-align:center;justify-self:center}.sol nav{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 18px}.takvim{grid-column:1;margin:34px 0 90px;width:min(300px,calc(env(viewport-segment-width 0 0) - 70px));font-size:calc(min(300px,env(viewport-segment-width 0 0) - 70px)/25)}.arkasi{grid-column:2;grid-row:1/3;align-self:center}}
 </style>
 </head>
 <body>

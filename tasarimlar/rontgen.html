@@ -94,6 +94,7 @@ svg{display:block}
  .geliyor #ad{animation:tara 2s .15s cubic-bezier(.4,.1,.4,1) both}.geliyor #isin{animation:isin 2s .15s cubic-bezier(.4,.1,.4,1) both}
  @keyframes tara{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes isin{0%{left:0;opacity:1}96%{opacity:1}100%{left:100%;opacity:0}}
  .et article{animation:sal 5s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.9s)}@keyframes sal{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}}
+@media(horizontal-viewport-segments:2){.cihaz{grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0))}.ekran{aspect-ratio:auto;min-height:min(70svh,520px)}.yan{order:0;border-top:0;border-left:5px solid var(--mur);min-height:0}.kumanda{order:3;padding-right:calc(env(viewport-segment-width 1 0) + 24px)}.sen{grid-template-columns:calc(env(viewport-segment-width 0 0) - 40px) calc(env(viewport-segment-width 1 0) - 40px);gap:20px calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 40px);padding-inline:20px}}
 </style>
 </head>
 <body>

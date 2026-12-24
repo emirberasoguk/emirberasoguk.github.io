@@ -70,6 +70,7 @@ td:nth-child(2){font-weight:800;font-size:20px;line-height:1.2;white-space:nowra
 @media(max-width:1000px){.kapak .ic{grid-template-columns:minmax(0,1fr);padding-block:32px}.akis{grid-template-columns:minmax(0,1fr)}.akis>div{margin:0 0 40px!important}.akis>div:not(:last-child)::after{left:50%;top:100%;transform:rotate(90deg);width:36px;margin:12px 0 0 -18px}.kusur,.isler{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cip{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);--s:32px}.bacak span{display:none}.bacak{font-size:14px;gap:5px}.bacak.g span{display:inline}.bacak.g b{display:none}td:nth-child(3),th:nth-child(3){display:none}table{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(horizontal-viewport-segments:2){.kapak .ic{grid-template-columns:calc(env(viewport-segment-width 0 0) - 36px) calc(env(viewport-segment-width 1 0) - 36px);gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 36px);padding-inline:18px}.cip{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}.kapak h1{font-size:64px}}
 </style>
 </head>
 <body>

@@ -16,7 +16,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}a{color:inherit}button{font:inherit;color:inher
 :focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #1b1626}
 .ufuk{position:fixed;left:0;bottom:11%;height:58vh;width:260vw;min-width:2400px;pointer-events:none}
 .ufuk path{transition:fill .8s}
-.sokak{position:relative;height:100%;overflow-x:auto;overflow-y:hidden;font-size:clamp(14px,2svh,21px);scrollbar-width:none}
+.sokak{position:relative;height:100%;overflow-x:auto;overflow-y:hidden;font-size:clamp(14px,min(2svh,4.7vw),21px);scrollbar-width:none}
 .sokak::-webkit-scrollbar{display:none}
 .serit{position:relative;display:inline-flex;align-items:flex-end;height:100%;min-height:43em;padding:0 3em 6.4em}
 .kaldirim{position:absolute;left:0;right:0;bottom:0;height:7.4em;background:linear-gradient(var(--kald) 0 2.1em,#0003 2.1em 2.4em,var(--yol) 2.4em)}
@@ -91,7 +91,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}a{color:inherit}button{font:inherit;color:inher
 
 .kedi{position:absolute;bottom:5em;width:5.4em;z-index:4}
 .kedi .kuyruk{transform-origin:16px 52px;animation:kuy 1.8s ease-in-out infinite alternate}@keyframes kuy{to{transform:rotate(-24deg)}}
-.dolmus{position:fixed;left:0;bottom:.35em;width:13.5em;font-size:clamp(14px,2svh,21px);z-index:6;pointer-events:none;will-change:transform}
+.dolmus{position:fixed;left:0;bottom:.35em;width:13.5em;font-size:clamp(14px,min(2svh,4.7vw),21px);z-index:6;pointer-events:none;will-change:transform}
 .dolmus .hedef{position:absolute;left:15%;top:2%;width:62%;height:18%;background:#111;color:#ffc531;font-weight:800;font-size:.86em;line-height:1.55;text-align:center;overflow:hidden;white-space:nowrap}
 .levha{position:fixed;z-index:7;left:14px;top:14px;display:flex;flex-wrap:wrap;gap:2px;max-width:calc(100vw - 92px);background:#0f4fa8;color:#fff;border:3px solid #fff;outline:3px solid #0f4fa8;border-radius:4px}
 .levha a{padding:10px 12px;font-weight:700;font-size:15px;text-decoration:none}.levha a:hover{background:#fff;color:#0f4fa8}
@@ -110,6 +110,9 @@ dialog::backdrop{background:#0b0a1ccc}
 .kart .kapat{position:absolute;right:18px;top:18px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1}
 @media(max-width:700px){.kasalar{grid-template-columns:repeat(4,minmax(0,1fr))}.manav{--en:92vw}.kasa{height:4.5em}.manav .kat{display:none}.ilan{--en:200vw}.ilan .kat{display:none}.afis{grid-template-columns:repeat(2,minmax(0,1fr))}.ilan .duvarp{padding:1em}.levha a{padding:9px 8px;font-size:14px}.serit{padding-inline:1em}.bina{--en:min(23em,92vw)}.tak{--en:88vw;margin-right:1.6em}.levha a:first-child{display:none}.sokak{scroll-snap-type:x proximity}.bina:not(.ilan){scroll-snap-align:center}.cay{--en:92vw}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:380px){.levha a{padding:9px 6px;font-size:13.5px}.tak{padding-top:4.6em}.tak .pano{padding:1.2em 1.1em}}
+/* yatay telefon: sokak dikey de kayar */
+@media(max-height:560px){.sokak{overflow-y:auto;font-size:13px}.serit{min-height:44em}.dolmus{display:none}.tak{padding-top:5.6em}.tak h1{font-size:3.2em}.direk{height:3em}.levha{outline-width:2px}}
 </style>
 </head>
 <body>

@@ -72,6 +72,8 @@ h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:4px}button{font:inheri
 }
 @media(max-width:520px){.cikis span{display:none}.iz{grid-template-columns:minmax(0,1fr) 40px;row-gap:3px;margin-bottom:5px}.adim{grid-column:1/-1;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.adim button{height:36px;border-radius:5px}.ad{padding:9px}}
 @media(prefers-reduced-motion:reduce){.makara i{animation:none!important}html{scroll-behavior:auto}}
+/* yarı katlı duran ekran: üstte gösterge, altta tuşlar */
+@media(vertical-viewport-segments:2){.sahne{display:block;padding:0}.kutu{border-radius:0;padding:14px}.ust{min-height:calc(env(viewport-segment-height 0 0) - 28px);align-content:space-between}.ekran{min-height:190px}.izler{margin-top:calc(env(viewport-segment-top 0 1) - env(viewport-segment-bottom 0 0) + 28px)}}
 </style>
 </head>
 <body id="b">
