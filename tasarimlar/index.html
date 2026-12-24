@@ -76,7 +76,7 @@ const L=[...$('ser').querySelectorAll('li')],dik=matchMedia('(max-width:820px) a
 const ac=i=>{if(i===sec)return;sec=i;L.forEach((l,j)=>l.classList.toggle('a',j===i));const [k,a,y]=T[i];$('alt').innerHTML=`<h2>${a}</h2><p>${y}</p><a class="git" href="${k}.html" data-i="${i}">Tasarımı aç</a>`};
 const boy=()=>$('ser').style.setProperty('--en',$('ser').clientHeight*1.6+'px');new ResizeObserver(boy).observe($('ser'));boy();ac(dik.matches?0:16);
 let dok=false;addEventListener('pointerdown',e=>dok=e.pointerType!=='mouse',true);
-$('ser').addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a&&e.pointerType==='mouse')ac(+a.dataset.i)});$('ser').addEventListener('focusin',e=>{const a=e.target.closest('a');if(a&&a.matches(':focus-visible'))ac(+a.dataset.i)});
+let fx,fy;$('ser').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||(e.clientX===fx&&e.clientY===fy))return;fx=e.clientX;fy=e.clientY;const a=e.target.closest('a');if(a)ac(+a.dataset.i)});$('ser').addEventListener('focusin',e=>{const a=e.target.closest('a');if(a&&a.matches(':focus-visible'))ac(+a.dataset.i)});
 // dokunmada önce şerit genişler, ikinci dokunuş açar
 $('ser').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&dok&&+a.dataset.i!==sec){e.preventDefault();e.stopPropagation();ac(+a.dataset.i)}});
 if(self!==top){if(name==='tasarim')parent.postMessage('galeri','*');
