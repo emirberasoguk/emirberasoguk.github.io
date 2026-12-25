@@ -11,7 +11,7 @@ const picked = name => document.querySelector(`[name=${name}]:checked`).value
    World: the laptop lies upside down on the mat, x right, y towards the viewer, z up. */
 
 const canvas = $('masa'), gl = canvas.getContext('webgl2', { antialias: true })
-let W = 0, H = 0, dpr = 1, cam, mat = { mat: [1, .5, .6], line: [1, .7, .8] }
+let W = 0, H = 0, dpr = 1, sheets = false, cam, mat = { mat: [1, .5, .6], line: [1, .7, .8] }
 // room for the buttons above the machine, px
 const TOP = 52
 const FOV = Math.tan(13 * Math.PI / 180)
@@ -426,7 +426,7 @@ function look(c) {
   const d = H / 2 / FOV / c.s, dir = [sin * cp, cos * cp, sp], R = [cos, -sin, 0], Up = [-sin * sp, -cos * sp, cp], eye = [c.x + dir[0] * d, c.y + dir[1] * d, dir[2] * d]
   const dot = v => -(v[0] * eye[0] + v[1] * eye[1] + v[2] * eye[2]), asp = W / H, n = d * .1, f = d * 6, A = 1 / FOV
   const view = new Float32Array([R[0], Up[0], dir[0], 0, R[1], Up[1], dir[1], 0, R[2], Up[2], dir[2], 0, dot(R), dot(Up), dot(dir), 1])
-  const proj = new Float32Array([A / asp, 0, 0, 0, 0, A, 0, 0, 0, TOP / H, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0])
+  const proj = new Float32Array([A / asp, 0, 0, 0, 0, A, 0, 0, 0, c.oy, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0])
   cam = { ...c, eye, dir, R, Up, asp, V: mul(proj, view) }
 }
 // light space: fixed box around the machine and the mat in front of it
@@ -586,6 +586,12 @@ function measure() {
   const stacked = canvas.parentNode.offsetWidth > innerWidth * .9
   const h = stacked ? innerHeight - H : innerHeight, focus = (stacked ? H : 0) + h * .5
   goal = 0
+  if (sheets) {
+    // the camera travels while the gap above a sheet passes; closing ends early so the X-ray has the screen to itself
+    const span = { ic: [1.05, .66], rontgen: [1.4, .95] }
+    for (const s of sections.slice(1)) { const [from, to] = span[s.id] || [1, .66]; goal += clamp((from - s.getBoundingClientRect().top / H) / (from - to)) }
+    return wake()
+  }
   // opening and closing get a longer stretch of scroll than the other steps
   for (const s of sections.slice(1)) goal += clamp(1 - (h * .4 - focus + s.getBoundingClientRect().top) / (h * (s.id === 'ic' || s.id === 'rontgen' ? 1.25 : .8)))
   wake()
@@ -607,7 +613,9 @@ function frame(now) {
   const cp = Math.min(1, pos - KAP + 1), closing = cp > 0, open = closing ? 1 - smooth(.3, 1, cp) : clamp(pos)
   // step back early in the last move so the parts can be seen dropping in
   if (closing && pos < KAP) { const w = smooth(0, .22, cp); for (const k of [0, 1, 3, 4]) m[k] = a[k] + (b[k] - a[k]) * w; m[2] = a[2] * (52 / a[2]) ** w * (1 - .1 * smooth(.6, 1, cp)) }
-  look({ x: m[0], y: m[1], s: Math.min(W / m[2], (H - TOP) / (m[2] * .74)), yaw: m[3] + tx * 9, pitch: clamp(m[4] + ty * 7, 30, 80), label: smooth(.6, .9, open) })
+  // the part of the canvas left free by the text
+  const free = sheets ? H * (.41 + .2 * clamp(pos)) : H, wide = sheets ? .94 : 1
+  look({ x: m[0], y: m[1], oy: (TOP + free) / H - 1, s: Math.min(W / m[2] / wide, (free - TOP) / (m[2] * .74 * wide)), yaw: m[3] + tx * 9, pitch: clamp(m[4] + ty * 7, 30, 80), label: smooth(.6, .9, open) })
   state.near = Object.fromEntries(IDS.map((id, k) => [id, clamp(1.6 - 2 * Math.abs(pos - k))]))
   // swap the label while the lid is out of sight, switch the X-ray on once it is closed
   if (state.sen !== pos > KAP - 1.5) { state.sen = !state.sen; print.ka(); visitor() }
@@ -625,6 +633,7 @@ const wake = () => { if (!document.hidden) raf ||= requestAnimationFrame(frame) 
 
 function resize() {
   const r = canvas.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2)
+  sheets = getComputedStyle(root).getPropertyValue('--sheets').trim() === '1'
   W = r.width; H = r.height; canvas.width = W * dpr; canvas.height = H * dpr
   measure()
 }
@@ -632,7 +641,7 @@ function colors() { const s = getComputedStyle(root), g = k => s.getPropertyValu
 
 function hit(e) {
   if (!cam || pos < .8 || pos > KAP - .3) return null
-  const a = (e.offsetX / W * 2 - 1) * FOV * cam.asp, b = (1 - e.offsetY / H * 2 + TOP / H) * FOV, d = cam.dir.map((v, k) => -v + a * cam.R[k] + b * cam.Up[k])
+  const a = (e.offsetX / W * 2 - 1) * FOV * cam.asp, b = (1 - e.offsetY / H * 2 + cam.oy) * FOV, d = cam.dir.map((v, k) => -v + a * cam.R[k] + b * cam.Up[k])
   for (const [id, [x0, y0, x1, y1]] of Object.entries(PARTS)) {
     const near = Math.abs(pos - 1) < .4 ? LIFT[id] || 0 : 0, t = ((id === 'vidalar' ? MAT_Z : 1 + near) - cam.eye[2]) / d[2], x = cam.eye[0] + d[0] * t, y = cam.eye[1] + d[1] * t
     if (x > x0 && x < x1 && y > y0 && y < y1) return id
@@ -676,8 +685,8 @@ function cpu(step) {
   $('geri').disabled = state.cpu === 0; $('ileri').disabled = state.cpu === 3
   print.ic(); wake()
 }
-$('ileri').addEventListener('click', () => cpu(state.cpu + 1))
-$('geri').addEventListener('click', () => cpu(state.cpu - 1))
+$('ileri').addEventListener('click', e => { cpu(state.cpu + 1); show(e.target) })
+$('geri').addEventListener('click', e => { cpu(state.cpu - 1); show(e.target) })
 
 // the tab, search results and shared links follow the language too
 function head() {
@@ -705,20 +714,31 @@ function bootText() {
   else if (b.ok) say('boot-d', tr('Açıldı. Sürücü yeni kernel’a uyuyor.', 'Booted. The driver matches the new kernel.'), 'iyi')
   else say('boot-d', tr('Ekran kartı sürücüsüz kaldı: elindeki modül eski kernel için derlenmiş. willitboot bunu kurulumdan önce söylerdi.', 'The graphics chip has no driver: the module was built for the old kernel. willitboot would have told you before the install.'), 'kotu')
 }
+// on a phone the sheet may cover the machine: slide it down until the result can be seen
+function show(el) {
+  if (!sheets) return
+  const s = el.closest('section'), d = (s.querySelector('.durum') || el).getBoundingClientRect().bottom - innerHeight + 20
+  if (d < 0 && s.getBoundingClientRect().top < innerHeight * .4) scrollBy({ top: d, behavior: calm.matches ? 'auto' : 'smooth' })
+}
 document.addEventListener('change', e => {
   const n = e.target.name
+  show(e.target)
   if (n === 'kanal') channel()
   if (n === 'modul') { state.boot = null; print.ic(); bootText() }
   if (n === 'tarama') scanText()
   wake()
 })
-$('baslat').addEventListener('click', () => { state.boot = { start: performance.now(), ok: picked('modul') === 'var', done: false }; print.ic(); bootText(); wake() })
+$('baslat').addEventListener('click', e => { show(e.target); state.boot = { start: performance.now(), ok: picked('modul') === 'var', done: false }; print.ic(); bootText(); wake() })
 $('dil').addEventListener('click', () => {
   root.lang = root.lang === 'tr' ? 'en' : 'tr'
   try { localStorage.lang = root.lang } catch {}
   channel(); bootText(); scanText(); head(); print.ic(); print.ka(); visitor(); measure()
 })
 if (gl) setup()
+else root.classList.add('duz')
+// phones drop the graphics context when memory runs short; build everything again when it returns
+canvas.addEventListener('webglcontextlost', e => e.preventDefault())
+canvas.addEventListener('webglcontextrestored', () => { for (const k in TEX) delete TEX[k]; setup(); resize(); colors(); for (const k in print) print[k]() })
 head(); visitor(); setInterval(visitor, 1000)
 resize(); colors(); cpu(2); print.ka(); print.bo(); channel(); bootText(); scanText()
 document.fonts.load(FONT.xc, 'EMİRğ').then(() => document.fonts.load(FONT.body, 'aığ')).then(() => { for (const k in print) print[k](); wake() })

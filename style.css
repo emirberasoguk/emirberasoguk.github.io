@@ -29,7 +29,7 @@ a:hover { color: var(--hot) }
 
 .masa { position: sticky; top: 0; z-index: 1; height: var(--stage); background: var(--mat); overflow: hidden }
 #masa { display: block; width: 100%; height: 100%; touch-action: pan-y }
-.kose { position: absolute; top: max(.5rem, env(safe-area-inset-top)); right: max(.5rem, env(safe-area-inset-right)); display: flex; gap: 2px }
+.kose { position: fixed; z-index: 2; top: max(.5rem, env(safe-area-inset-top)); right: max(.5rem, env(safe-area-inset-right)); display: flex; gap: 2px }
 .kose > * { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 0; background: var(--ink); color: var(--page); font-weight: 700; text-decoration: none; cursor: pointer }
 .kose > :hover { background: var(--hot); color: var(--page) }
 
@@ -112,15 +112,32 @@ dt { font-weight: 800 } dd { margin: 0 0 .875rem }
   .mail { font-size: clamp(2rem, 4.6vw, 4.75rem) }
 }
 @media (min-width: 1700px) { section { padding-left: 7vw } }
+/* phones held upright: the machine fills the screen and the text slides over it as full-width sheets,
+   so each gets the whole screen in turn */
+@media (max-width: 599px) and (orientation: portrait) {
+  :root { --sheets: 1; --stage: 56svh; --bar: calc(48px + env(safe-area-inset-top)) }
+  .masa { height: 100vh; height: 100lvh }
+  .kose { inset: 0 0 auto; gap: 0; height: var(--bar); padding-top: env(safe-area-inset-top); background: var(--ink) }
+  .kose > * { flex: 1; justify-content: center; font-size: 1.0625rem }
+  main { position: relative; z-index: 1; display: flow-root; margin-top: -100vh; margin-top: -100lvh; pointer-events: none }
+  section { pointer-events: auto; min-height: 0; margin-top: 58svh; padding-block: 1.75rem 2.5rem; background: var(--page) }
+  #bas { margin-top: 42svh; padding-top: 1.25rem }
+  #bas .links { order: 1; gap: .25rem clamp(.75rem, 4vw, 1.25rem); font-size: 1.0625rem } #bas .btn { padding-inline: 1rem }
+  #bas .ozet { order: 2 } #bas p:last-child { order: 3 }
+  #ic { margin-top: 95svh } #rontgen { margin-top: 135svh }
+  .duz .masa { display: none } .duz main { margin-top: var(--bar) } .duz section { margin-top: 0 !important }
+}
 /* foldables: machine on one half, text on the other, nothing on the hinge */
 @media (horizontal-viewport-segments: 2) {
   body { grid-template-columns: env(viewport-segment-width 0 0) env(viewport-segment-width 1 0); column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0)) }
 }
 @media (vertical-viewport-segments: 2) {
-  :root { --stage: env(viewport-segment-height 0 0) }
+  :root { --sheets: 0; --stage: env(viewport-segment-height 0 0) }
   body { display: block }
   .masa { height: var(--stage); border-bottom: 0 }
-  section { min-height: env(viewport-segment-height 0 1) }
+  main { margin-top: 0 }
+  section, #bas { margin-top: 0; min-height: env(viewport-segment-height 0 1) }
+  #ic, #rontgen { margin-top: 45svh }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
-@media print { .masa { display: none } section { min-height: 0 } }
+@media print { .masa, .kose { display: none } main { margin-top: 0 } section { min-height: 0; margin-top: 0 !important } }
