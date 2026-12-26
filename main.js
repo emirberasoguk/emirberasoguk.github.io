@@ -471,18 +471,18 @@ const SCAN = (() => {
 })()
 const WALLC = ['#ffd84a', '#5fe3ff', '#ff9ad0', '#8dff9a', '#ffffff', '#ff8a4a']
 
+const BOOT_MS = 2200
 const ROUTE = [[24.4, 11.5], [23.2, 11.5], [22.6, 9.75], [18.6, 9.75], [14, 9.75], [14, 6.6], [14, 4.8], [18.8, 4.8]]
 function effects(now, lift) {
   fx = []
   const b = state.boot
   if (b && state.near.disk > 0) {
-    const t = calm.matches ? 1 : clamp((now - b.start) / 2200), al = state.near.disk
+    const t = calm.matches ? 1 : clamp((now - b.start) / BOOT_MS), al = state.near.disk
     let left = ROUTE.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - ROUTE[i][0], p[1] - ROUTE[i][1]), 0) * t
     const run = [ROUTE[0]]
     for (let i = 1; i < ROUTE.length && left > 0; i++) { const [a, p] = [ROUTE[i - 1], ROUTE[i]], d = Math.hypot(p[0] - a[0], p[1] - a[1]), k = Math.min(1, left / d); run.push([a[0] + (p[0] - a[0]) * k, a[1] + (p[1] - a[1]) * k]); left -= d }
     const col = b.done && !b.ok ? C.hot : C.green, z = 1.55
     strip(run, .9, col, al * .25, z); strip(run, .3, col, al, z + .01); dot(...run.at(-1), .42, '#ffffff', al, z + .02)
-    if (t === 1 && !b.done) { b.done = true; print.ic(); bootText() }
   }
   const w = state.near.wifi, zw = 1.15 + lift.wifi
   if (w > 0) {
@@ -728,7 +728,13 @@ document.addEventListener('change', e => {
   if (n === 'tarama') scanText()
   wake()
 })
-$('baslat').addEventListener('click', e => { show(e.target); state.boot = { start: performance.now(), ok: picked('modul') === 'var', done: false }; print.ic(); bootText(); wake() })
+$('baslat').addEventListener('click', e => {
+  show(e.target)
+  const b = state.boot = { start: performance.now(), ok: picked('modul') === 'var', done: false }
+  print.ic(); bootText(); wake()
+  // finish on a timer: nothing is drawn once the section is out of view or without WebGL
+  setTimeout(() => { if (state.boot !== b) return; b.done = true; print.ic(); bootText(); wake() }, calm.matches ? 0 : BOOT_MS)
+})
 $('dil').addEventListener('click', () => {
   root.lang = root.lang === 'tr' ? 'en' : 'tr'
   try { localStorage.lang = root.lang } catch {}
