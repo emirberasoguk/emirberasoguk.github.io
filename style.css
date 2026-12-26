@@ -109,6 +109,8 @@ dt { font-weight: 800 } dd { margin: 0 0 .875rem }
   h1 { font-size: clamp(3rem, min(9.6vw, 19svh), 12rem) }
   #bas { gap: 1rem }
   h2 { font-size: clamp(3rem, 6.4vw, 7rem) }
+  /* one long word: KULLANDIKLARIM has to fit the column */
+  #bellek h2[lang=tr] { font-size: min(5.9vw, 5.8rem) }
   .mail { font-size: clamp(2rem, 4.6vw, 4.75rem) }
 }
 @media (min-width: 1700px) { section { padding-left: 7vw } }
