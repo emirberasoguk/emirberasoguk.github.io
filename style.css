@@ -28,6 +28,9 @@ a:hover { color: var(--hot) }
 :focus-visible, :focus-visible + span { outline: 3px solid var(--hot); outline-offset: 3px }
 
 .masa { position: sticky; top: 0; z-index: 1; height: var(--stage); background: var(--mat); overflow: hidden }
+/* no WebGL: a still of the open machine instead of an empty panel */
+.duz .masa { background: url(img/sokuk.webp) center / cover }
+@media (prefers-color-scheme: dark) { .duz .masa { background-image: url(img/sokuk-koyu.webp) } }
 #masa { display: block; width: 100%; height: 100%; touch-action: pan-y }
 .kose { position: fixed; z-index: 2; top: max(.5rem, env(safe-area-inset-top)); right: max(.5rem, env(safe-area-inset-right)); display: flex; gap: 2px }
 .kose > * { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 0; background: var(--ink); color: var(--page); font-weight: 700; text-decoration: none; cursor: pointer }
