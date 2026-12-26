@@ -1,4 +1,4 @@
-# Emir Bera Soğuk - Portfolyö Web Sitesi
+# Emir Bera Soğuk - Portfolyo Web Sitesi
 
 [emirberasoguk.github.io](https://emirberasoguk.github.io/) adresindeki kişisel sitem. Kısa bir özetle başlar, kaydırdıkça bir dizüstünü söker; her parçasında bir proje var. Sonda ziyaretçinin kendi cihazının röntgenini çeker.
 
